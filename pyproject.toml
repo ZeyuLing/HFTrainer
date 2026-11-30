@@ -12,6 +12,7 @@ license-files = [
     "hftrainer/models/stylegan2/LICENSE.nvidia",
     "hftrainer/models/wan/LICENSE.apache-2.0",
     "hftrainer/models/ltx_video/LICENSE.ltx-2.x",
+    "hftrainer/models/magi2_preview/LICENSE.apache-2.0",
     "hftrainer/models/minimax_h3/LICENSE.minimax-h3",
     "hftrainer/models/minimax_h3/LICENSE.apache-2.0",
     "hftrainer/models/minimax_h3/NOTICE.minimax-h3",
@@ -129,6 +130,7 @@ namespaces = true
     "NOTICE.minimax-h3",
     "UPSTREAM.md",
 ]
+"hftrainer.models.magi2_preview" = ["LICENSE.apache-2.0", "UPSTREAM.md"]
 "tools" = ["*.sh"]
 
 [tool.pytest.ini_options]

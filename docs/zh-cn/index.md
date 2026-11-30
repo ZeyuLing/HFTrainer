@@ -44,3 +44,5 @@ trainer 与 pipeline 共享同一份本地组件图；Accelerate 负责分布式
 
 随包 LTX 实现是固定到一个源码 revision 的修改版快照。本地 config/API 合约和
 tiny Gemma 路径已经测试；仓库测试环境没有执行 gated 22B 工作流。
+
+- [MAGI-2 Preview 114B 复现进度](models/magi2_preview.md)

@@ -62,3 +62,10 @@ non-commercial research/evaluation restriction. The repository's general
 license does not replace those terms. See the
 [license](hftrainer/models/stylegan2/LICENSE.nvidia) and
 [provenance](hftrainer/models/stylegan2/UPSTREAM.md).
+
+## MAGI-2 Preview
+
+The Preview denoiser, latent layout and flow sampler under
+`hftrainer/models/magi2_preview/` adapt Apache-2.0 SandAI source. See the
+[provenance](hftrainer/models/magi2_preview/UPSTREAM.md) and
+[license](hftrainer/models/magi2_preview/LICENSE.apache-2.0).

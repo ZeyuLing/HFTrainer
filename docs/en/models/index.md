@@ -13,6 +13,10 @@ Eight local implementations share a common release contract: a processed Hugging
 | [LTX-Video · 2.5 22B Dev](ltx_video_2_5.md) | Video + audio | CREMA-D audio-video | LoRA loss; official base comparison |
 | [MiniMax-H3 · Base FL2VA](minimax_h3.md) | Video + audio | CREMA-D audio-video | LoRA/held-out loss; official T2VA comparison |
 
+## In progress
+
+[MAGI-2 Preview 114B](magi2_preview.md) has a local latent denoiser and sampler.
+
 ## Read the evidence precisely
 
 **Short training** verifies real inputs, optimizer updates and saved checkpoints. All public recipes run 20 steps; this does not establish convergence. Raw traces remain unsmoothed, including fluctuations.

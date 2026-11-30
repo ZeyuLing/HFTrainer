@@ -1,0 +1,22 @@
+# MAGI-2 Preview source provenance
+
+The Preview backbone, packed T2V-with-audio latent layout, and Flow UniPC math
+are adapted from SandAI's
+[MAGI-2-preview](https://github.com/SandAI-org/MAGI-2-preview/tree/f68a0f9bbccbea56e0177a9bd912abc3b18ffe61)
+at commit `f68a0f9bbccbea56e0177a9bd912abc3b18ffe61`. The corresponding official
+weight snapshot is
+[`2dea51b64db47ee5b4402d36fd90829a0c58913b`](https://huggingface.co/sand-ai/MAGI-2-preview/tree/2dea51b64db47ee5b4402d36fd90829a0c58913b).
+
+- `inference/model/magi2_preview.py` and `inference/flash_mh_moe/` inform the
+  local eager PyTorch model. The local checkpoint names and tensor layout
+  follow the upstream Preview denoiser. Attention, mHC, and the routed
+  expert forward use PyTorch operations with autograd support.
+- `inference/pipeline/preview_data_proxy.py` informs the local packed
+  text-conditioned latent layout.
+- `inference/pipeline/sampler.py` supplies the order-two, BH2 flow UniPC
+  formulation. The local scheduler implements the fixed flow-prediction
+  configuration used by Preview.
+- The strict shard reader and cached-feature rectified-flow trainer are
+  HFTrainer contributions. The training objective is experimental.
+
+See the [Apache 2.0 license](LICENSE.apache-2.0).

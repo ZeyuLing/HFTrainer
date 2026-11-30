@@ -50,6 +50,10 @@ _BUILTIN_METHOD_MODULES = (
     'hftrainer.trainers.minimax_h3.trainer',
     'hftrainer.pipelines.minimax_h3.pipeline',
     'hftrainer.datasets.synchronized_audio_video.minimax_h3_cached',
+    # MAGI-2 Preview latent training and sampling
+    'hftrainer.models.magi2_preview.bundle',
+    'hftrainer.trainers.magi2_preview.trainer',
+    'hftrainer.pipelines.magi2_preview.pipeline',
     # StyleGAN2
     'hftrainer.models.stylegan2.network',
     'hftrainer.models.stylegan2.bundle',

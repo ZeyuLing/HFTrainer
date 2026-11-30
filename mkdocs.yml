@@ -35,6 +35,7 @@ nav:
     - Wan T2V: models/wan.md
     - LTX-Video 2.5: models/ltx_video_2_5.md
     - MiniMax-H3: models/minimax_h3.md
+    - MAGI-2 Preview (in progress): models/magi2_preview.md
     - Demo data: models/demo-data.md
     - Validation evidence: models/evidence/index.md
     - Card standard: models/standard.md
