@@ -30,3 +30,9 @@ python experiments/studio_vlm/train_studio_vlm.py train --datasets "$GAME_AGENT_
 Studio 会话全部进入训练候选池，训练读取器使用通过准入的样本。评测集由用户另行准备。比较原始基座、LoRA 和全量模型，分别统计该改却跳过、无需修改却执行的比例、工具调用可执行率、宿主验收率、盲审前后偏好和运行成本。用完整 Studio 作业验证规划、实际启动、最终 FBX/BLEND 和握持或次级骨骼回读。只在独立评测作业的成功率提升且过度编辑没有增加时推广。D06 已经进入训练，不得作为独立泛化评测。当前单样本不能估计收益。
 
 方案参考 [Qwen2.5-VL Technical Report](https://arxiv.org/abs/2502.13923) 和 [LoRA](https://arxiv.org/abs/2106.09685)。具体长度、学习率和评测选择是本项目的试验起点。
+
+## 完整步骤轨迹的多轮 SFT
+
+`experiments/studio_vlm/train_studio_full_steps.py` 在四卡上按层放置 Qwen3.8-27B，以显式传入的每个 `--dataset` 训练一次，使用相同的 AdamW 状态连续更新。该入口用于用户授权的低质量实验数据，逐项复核发布文件及当前排除原因。每条输入保留步骤归档中的图像与完整消息。标签覆盖已配对工具调用的名字、参数及最终答复，跳过已识别的失败调用。监督位置与视觉处理器展开后的 token ID 逐项对齐。
+
+传入本机模型目录 `--checkpoint`、四条记录各自的 `--dataset` 和新目录 `--output`。本配置只训练最后一个全注意力层的 Q/K/V/O LoRA，rank 16，alpha 32，学习率 1e-4。每次更新后写出 `step-N.pt` 与累积的 `receipt.json`。加载时从检查点的 base 创建原模型，在 `model.language_model.layers[layer].self_attn` 上按记录的参数调用 `apply_lora`，再以 `set_lora_state_dict` 恢复权重。一个样本对应一个 Studio 步骤的轨迹，业务评估需要独立的完整作业回放。
