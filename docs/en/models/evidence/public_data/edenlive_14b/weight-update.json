@@ -1,0 +1,13 @@
+{
+  "proj_out.weight": {
+    "total": 327680,
+    "changed": 45962,
+    "max_change": 0.0003662109375
+  },
+  "patch_embedding.bias": {
+    "total": 5120,
+    "changed": 808,
+    "max_change": 0.0006103515625
+  },
+  "denoiser_parameter_count": 16415851328
+}

@@ -1,0 +1,13 @@
+{
+  "hub_revision": "f20996cd619ef4616c75c87bd1b4eb002a431930",
+  "gpu": "NVIDIA H200",
+  "input": "validation/videos/1005_ITS_NEU_XX.mp4",
+  "frames": 9,
+  "height": 128,
+  "width": 128,
+  "seed": 42,
+  "steps": 8,
+  "base_decoded_rgb_sha256": "767676ef2a580c939a4754718f9a49186af4a028bba9e657a063c6508231c550",
+  "hub_decoded_rgb_sha256": "767676ef2a580c939a4754718f9a49186af4a028bba9e657a063c6508231c550",
+  "decoded_rgb_rmse_0_255": 0.0
+}

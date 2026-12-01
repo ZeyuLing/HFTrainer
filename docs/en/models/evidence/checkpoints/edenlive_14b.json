@@ -1,0 +1,28 @@
+{
+  "repo_id": "ZeyuLing/HFTrainer-EdenLive-14B-Bidirectional",
+  "access": "Public, anonymous read",
+  "source": {
+    "repo_id": "VAST-AI/EdenLive",
+    "revision": "4efc2c4c33af7863f6048e36c2bceb2c30bfae97"
+  },
+  "settings": {
+    "base": {
+      "revision": "625a0647ae4649adc9824db0bcc105eb2019a9af",
+      "files": 22,
+      "total_bytes": 47191126854,
+      "sha256_manifest": "../public_data/edenlive_14b/base-files.json",
+      "anonymous_hub_integrity": "Compared all regular file bytes and all Hub LFS SHA-256 object IDs and sizes against the H200 export.",
+      "anonymous_cli_replay": "../public_data/edenlive_14b/hub14-base-625a0647ae4649adc9824db0bcc105eb2019a9af.json",
+      "anonymous_full_download": "../public_data/edenlive_14b/anonymous-base.json"
+    },
+    "crema-d-step20": {
+      "revision": "f20996cd619ef4616c75c87bd1b4eb002a431930",
+      "files": 22,
+      "total_bytes": 47191126854,
+      "sha256_manifest": "../public_data/edenlive_14b/trained-files.json",
+      "anonymous_hub_integrity": "Compared all regular file bytes and all Hub LFS SHA-256 object IDs and sizes against the H200 export.",
+      "anonymous_cli_replay": "../public_data/edenlive_14b/hub14-trained-f20996cd619ef4616c75c87bd1b4eb002a431930.json",
+      "anonymous_full_download": "../public_data/edenlive_14b/anonymous-trained.json"
+    }
+  }
+}

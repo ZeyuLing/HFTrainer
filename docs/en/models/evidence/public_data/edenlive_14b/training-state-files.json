@@ -1,0 +1,26 @@
+{
+  "optimizer.bin": {
+    "size": 64735764,
+    "sha256": "aa29bbe71aff938e59a88b609410e5d76e039adbcea17ed42482db6f68c612b0"
+  },
+  "custom_checkpoint_0.pkl": {
+    "size": 1568,
+    "sha256": "f71b5bd01b7963a07f0d475ba4f36d2cc65707f2896408022d4fbda2342e833e"
+  },
+  "meta.pt": {
+    "size": 980,
+    "sha256": "9fb63a0bef3c590b52264f141f07996df9c2eeafd5554125fddb357f8fc6e673"
+  },
+  "random_states_0.pkl": {
+    "size": 14408,
+    "sha256": "376f45590eedb9cdf0d65eb37eb350cf333876268de16697e1950f6c0d978264"
+  },
+  "model.pt": {
+    "size": 32832185912,
+    "sha256": "8beef8336a30767f5d109ea9d0217bea71d0c3afc2f3de7deeb07a3d37f367fb"
+  },
+  "model.safetensors": {
+    "size": 32831839848,
+    "sha256": "f259fcd98b244c7403296095dc52e5e6951be2db565ded5729b3169e3f9c481f"
+  }
+}

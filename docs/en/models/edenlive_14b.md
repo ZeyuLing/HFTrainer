@@ -14,7 +14,7 @@ The native 14B denoiser combines noisy video latents, a first-frame mask, masked
 
 ## Settings and checkpoints
 
-The bidirectional profile targets 832 × 480 with a 16-channel latent, spatial compression of eight, UniPC with shift 3, guidance 3 and 40 sampling steps. The [ZeyuLing/HFTrainer-EdenLive-14B-Bidirectional pretrained base](https://huggingface.co/ZeyuLing/HFTrainer-EdenLive-14B-Bidirectional/tree/625a0647ae4649adc9824db0bcc105eb2019a9af) is public. The launcher pins revision `625a0647ae4649adc9824db0bcc105eb2019a9af`. The base and fine-tuned weights use the same inference entry point.
+The bidirectional profile targets 832 × 480 with a 16-channel latent, spatial compression of eight, UniPC with shift 3, guidance 3 and 40 sampling steps. The [ZeyuLing/HFTrainer-EdenLive-14B-Bidirectional pretrained base](https://huggingface.co/ZeyuLing/HFTrainer-EdenLive-14B-Bidirectional/tree/625a0647ae4649adc9824db0bcc105eb2019a9af) is public. The launcher pins revision `625a0647ae4649adc9824db0bcc105eb2019a9af`. The [CREMA-D step-20 checkpoint](https://huggingface.co/ZeyuLing/HFTrainer-EdenLive-14B-Bidirectional/tree/f20996cd619ef4616c75c87bd1b4eb002a431930) pins revision `f20996cd619ef4616c75c87bd1b4eb002a431930`. Both checkpoints load through the same inference command. [Release and integrity record](evidence/checkpoints/edenlive_14b.json)
 
 ## Setup
 
@@ -59,11 +59,25 @@ python -m tools.validation.export_edenlive --model-size 14b \
 
 ## Evidence and loss
 
+On one NVIDIA H200 with PyTorch 2.6.0a0 (NGC 25.01) and CUDA 12.8, BF16 Adafactor updated the complete 16,415,851,328-parameter denoiser. A second trainer process loaded the step-10 optimizer and model state and continued from step 11 to 20. All 20 losses were finite. The output projection changed in 45,962 of 327,680 entries. The public training launcher also completed an uninterrupted 20-step run. The two logged loss traces differ from step 3, before the restart. The published step-20 checkpoint comes from the resumed run. [Resumed trace](evidence/public_data/edenlive_14b/loss.csv) · [Public launcher trace](evidence/public_data/edenlive_14b/public-launcher.csv) · [Parameter differences](evidence/public_data/edenlive_14b/weight-update.json) · [Training state](evidence/public_data/edenlive_14b/training-state-files.json)
+
+![Velocity prediction loss by optimizer step](evidence/public_data/edenlive_14b/loss.png)
+
+With matched noise and timestep draws on eight held-out clips, mean velocity MSE changed from 0.153359 to 0.112789 (26.5% lower). Both native checkpoints rendered a nine-frame 128 × 128 clip. Loading the immutable releases by Hub ID from a fresh anonymous cache gave decoded RGB RMSE of 0 for the base and 0 for step 20 against their respective local renders on a 0–255 scale. [Per-clip loss](evidence/public_data/edenlive_14b/heldout.json) · [Base replay](evidence/public_data/edenlive_14b/hub14-base-625a0647ae4649adc9824db0bcc105eb2019a9af.json) · [Step-20 replay](evidence/public_data/edenlive_14b/hub14-trained-f20996cd619ef4616c75c87bd1b4eb002a431930.json)
+
 Strict shape and parameter-name checks matched all 1,304 denoiser tensors, 520 CLIP tensors and 194 Wan2.1 VAE tensors with the release. For a deterministic tiny model, the maximum absolute denoiser difference against Diffusers was 3.58 × 10⁻⁷. CLIP penultimate states matched Transformers exactly for the tested tiny input. A seeded 25-update single-sample test checks the training objective and image cross-attention gradients. [Reference comparison](https://github.com/ZeyuLing/HFTrainer/blob/main/tests/reference/compare_edenlive_14b_components.py)
 
 ## Demos
 
-The target for normal-resolution validation is the public [Cryo Crossing recording and cover](https://github.com/VAST-AI-Research/EdenLive/tree/2ea01626e6eaa32592a3b466d99d9739ceca35b0/examples/samples/cryo-crossing). Independent 14B renders are pending.
+**Cryo Crossing.** The native base and the independently installed VAST implementation rendered 25 frames at 832 × 480, 16 fps, with 40 UniPC steps, guidance 3, seed 42 and an empty negative prompt. Both used the same crop of the official cover image and the same proxy frames from the 24 fps recording. The lava cavern, distant arch and ice effect align across the sampled frames. Pre-encoding RGB RMSE on [0, 1] was 0.01976 (PSNR 34.09 dB). [Official input](https://github.com/VAST-AI-Research/EdenLive/tree/2ea01626e6eaa32592a3b466d99d9739ceca35b0/examples/samples/cryo-crossing) · [Native video](evidence/public_data/edenlive_14b/cryo-base.mp4) · [Upstream video](evidence/public_data/edenlive_14b/cryo-official.mp4) · [Per-frame measurements](evidence/public_data/edenlive_14b/comparison.json)
+
+<video aria-label="EdenLive 14B Cryo Crossing render" controls playsinline preload="metadata" width="832" style="max-width: 100%; height: auto;" src="../evidence/public_data/edenlive_14b/cryo-base.mp4"></video>
+
+![Native and upstream Cryo Crossing frames 1, 13 and 25](evidence/public_data/edenlive_14b/cryo.jpg)
+
+**CREMA-D, held-out actor 1005.** The base and step-20 exports rendered the same grayscale proxy and first color frame with eight sampling steps. In this clip the base loses facial detail and develops block artifacts. The step-20 render keeps a more recognizable face and backdrop, with visible blur and blocks late in the clip. This example and the eight-clip validation set establish short-run behavior only. [Base video](evidence/public_data/edenlive_14b/base.mp4) · [Step-20 video](evidence/public_data/edenlive_14b/trained.mp4)
+
+![Base and fine-tuned CREMA-D frames 1, 5 and 9](evidence/public_data/edenlive_14b/crema.jpg)
 
 ## Limitations
 

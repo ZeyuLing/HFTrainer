@@ -29,7 +29,7 @@ instruction records; Wan used synthetic video tensors. These are not demo
 quality results or loss-decrease curves. H3/LTX retain the separately recorded
 real-video 20-step traces and official inference comparisons.
 
-The [EdenLive release record](edenlive.json) pins the pretrained base and the standalone CREMA-D step-20 checkpoint. Both have public, revision-specific file manifests.
+The [EdenLive release record](edenlive.json) pins the pretrained base and the standalone CREMA-D step-20 checkpoint. Both have public, revision-specific file manifests. The [14B release record](edenlive_14b.json) gives the corresponding 14B revisions, file hashes and Hub inference replays.
 
 ## Reproducibility boundary
 

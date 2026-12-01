@@ -99,6 +99,8 @@ The reference ran the pinned VAST adapter and diffusion strategy independently w
 
 **Cryo Crossing, original 5B base.** The upstream prompt describes a volcanic cavern, glowing lava and a first-person cryo-blaster. Both renderers use the supplied cover and proxy recording. The preview contains frames 1, 13 and 25. Both videos preserve the camera framing, lava field and timing of the cyan discharge. Fine textures and the shape of the discharge differ. [HFTrainer video](evidence/public_data/edenlive/cryo-crossing-base.mp4) · [Upstream video](evidence/public_data/edenlive/cryo-crossing-official.mp4) · [Exact prompt and settings](evidence/public_data/edenlive/cryo-crossing-run.json) · [Source inputs](https://github.com/VAST-AI-Research/EdenLive/tree/2ea01626e6eaa32592a3b466d99d9739ceca35b0/examples/samples/cryo-crossing)
 
+<video aria-label="EdenLive 5B Cryo Crossing render" controls playsinline preload="metadata" width="832" style="max-width: 100%; height: auto;" src="../evidence/public_data/edenlive/cryo-crossing-base.mp4"></video>
+
 ![Frames 1, 13 and 25 of Cryo Crossing from HFTrainer and the upstream renderer](evidence/public_data/edenlive/cryo.jpg)
 
 **CREMA-D, held-out actor 1005.** “A person speaks with a neutral expression.” Both checkpoints used seed 42, eight steps and the same grayscale proxy and color reference. The first frame shows the speaker. Subsequent frames have severe color blocks and lose recognizable facial detail. This short run demonstrates an optimizer update and checkpoint reuse. The generated clips have poor visual quality. [Base video](evidence/public_data/edenlive/base.mp4) · [Step-20 video](evidence/public_data/edenlive/trained.mp4) · [Upstream base video](evidence/public_data/edenlive/official-preview.mp4)

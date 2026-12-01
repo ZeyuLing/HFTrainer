@@ -62,6 +62,7 @@ not only documented as a convention.
 | [LTX-Video 2.5 Dev](docs/en/models/ltx_video_2_5.md) | Video + audio | CREMA-D audio-video | 20-step LoRA; independent official base comparison |
 | [MiniMax-H3 Base](docs/en/models/minimax_h3.md) | Video + audio | CREMA-D audio-video | 20-step LoRA; independent official T2VA comparison |
 | [EdenLive 5B bidirectional](docs/en/models/edenlive.md) | Proxy and reference to video | CREMA-D video | 20-step fine-tuning, checkpoint reload and 1280 × 704 upstream comparison |
+| [EdenLive 14B bidirectional](docs/en/models/edenlive_14b.md) | Proxy and reference to video | CREMA-D video | 20-step fine-tuning, checkpoint reload and 832 × 480 upstream comparison |
 | [MAGI-2 Preview 114B](docs/en/models/magi2_preview.md) | Text or first frame to video + audio | CREMA-D audio-video | 20-step output-head fine-tuning and resume, official 8-H200 comparison, 1080p refiner |
 
 “Reference aligned” refers to isolated development-time numerical checks. The

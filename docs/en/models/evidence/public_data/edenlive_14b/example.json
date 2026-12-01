@@ -1,0 +1,10 @@
+{
+  "video": "validation/videos/1005_ITS_NEU_XX.mp4",
+  "caption": "A person speaks with a neutral expression.",
+  "text": "A person speaks with a neutral expression.",
+  "actor": "1005",
+  "source_file": "VideoFlash/1005_ITS_NEU_XX.flv",
+  "source_sha256": "0867d82f3c7f1ac8c30a3c22af224d75a323ea2026eb8c6422fb62f3e175e1aa",
+  "split": "validation",
+  "duration_seconds": 2.5
+}
