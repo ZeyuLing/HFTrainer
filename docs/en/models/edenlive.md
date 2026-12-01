@@ -105,7 +105,7 @@ The reference ran the pinned VAST adapter and diffusion strategy independently w
 
 ## Limitations
 
-The packaged profile covers a single static prompt and a caller-provided styled first frame. Upstream 14B, chunk-causal streaming, timeline prompts and FLUX first-frame generation use additional execution paths. The visual backbone and projection are subject to the [DINOv3 license](https://huggingface.co/VAST-AI/EdenLive/blob/4efc2c4c33af7863f6048e36c2bceb2c30bfae97/vision-encoder/LICENSE.md). The decoder and transformer weights use Apache-2.0. Research using the vision components should acknowledge DINOv3.
+The packaged profile covers a single static prompt and a caller-provided styled first frame. The [14B bidirectional profile](edenlive_14b.md) uses Wan2.1 image conditioning. Chunk-causal streaming, timeline prompts and FLUX first-frame generation use additional execution paths. The visual backbone and projection are subject to the [DINOv3 license](https://huggingface.co/VAST-AI/EdenLive/blob/4efc2c4c33af7863f6048e36c2bceb2c30bfae97/vision-encoder/LICENSE.md). The decoder and transformer weights use Apache-2.0. Research using the vision components should acknowledge DINOv3.
 
 ## Citation
 

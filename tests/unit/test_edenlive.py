@@ -132,3 +132,29 @@ def test_checkpoint_only_dispatch(tmp_path):
     cfg = config_from_pretrained(tmp_path, device="cpu")
     assert cfg.model.root == str(tmp_path) and cfg.model.type == "EdenLiveBundle"
     assert cfg.pipeline.type == "EdenLivePipeline" and cfg.inference.task == "proxy_to_video"
+
+
+def test_14b_mask_channels_clip_and_full_frame_objective():
+    from hftrainer.models.edenlive import EdenLive14BBundle
+
+    torch.manual_seed(42)
+    bundle = EdenLive14BBundle(transformer_config=dict(
+        control_dim=3, in_channels=12, out_channels=4, added_kv_proj_dim=32,
+        image_dim=12, num_attention_heads=2, attention_head_dim=16, ffn_dim=64,
+        freq_dim=16, num_layers=1, text_dim=16,
+    ))
+    batch = dict(latents=torch.randn(1, 4, 3, 4, 4), first=torch.randn(1, 8, 3, 4, 4),
+                 text=torch.randn(1, 8, 16), proxy=torch.randn(1, 3, 3, 4, 4), clip=torch.randn(1, 5, 12))
+    trainer = EdenLiveTrainer(bundle)
+    optimizer = torch.optim.AdamW(bundle.transformer.parameters(), lr=0.005)
+    trace = []
+    for _ in range(25):
+        torch.manual_seed(17)
+        loss = trainer.train_step(batch)['loss']
+        optimizer.zero_grad()
+        loss.backward()
+        optimizer.step()
+        trace.append(loss.item())
+    assert all(torch.isfinite(torch.tensor(trace)))
+    assert trace[-1] < trace[0] * 0.35
+    assert bundle.transformer.blocks[0].attn2.add_k_proj.weight.grad.abs().sum() > 0

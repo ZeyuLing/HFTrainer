@@ -28,6 +28,25 @@ def _json(root, name):
 
 @MODEL_BUNDLES.register_module()
 class EdenLiveBundle(ModelBundle):
+    model_size = '5b'
+    transformer_class = EdenLiveTransformer
+    proxy_resize_mode = 'bilinear'
+    vae_filename = 'Wan2.2_VAE.pth'
+
+    def component_manifest(self):
+        return official_manifest(self.model_size)
+
+    @property
+    def format_name(self):
+        return f"edenlive-{self.model_size}-bidir-v1"
+
+    def make_vae(self, codec):
+        from .network.vae import WanVAE_
+        return WanVAE_(dim=160, z_dim=48, temperal_downsample=[False, True, True])
+
+    def vae_state_dict(self, state):
+        return state
+
     def __init__(
         self, *, root=None, transformer_config=None, device="cpu", dtype="float32"
     ):
@@ -42,7 +61,7 @@ class EdenLiveBundle(ModelBundle):
                 )
             if (self.root / "edenlive.json").exists():
                 manifest = _json(self.root, "edenlive.json")
-                if manifest["format"] != "edenlive-5b-bidir-v1":
+                if manifest["format"] != self.format_name:
                     raise ValueError("Unsupported artifact")
                 verify(
                     self.root,
@@ -54,28 +73,28 @@ class EdenLiveBundle(ModelBundle):
                 transformer_config = _json(self.root, "transformer.json")
                 state = load_file(str(self.root / "transformer.safetensors"))
                 if manifest["media"]:
-                    self._load_media(official_manifest(), verify_files=True)
+                    self._load_media(self.component_manifest(), verify_files=True)
             else:
-                files = official_manifest()
+                files = self.component_manifest()
                 verify(self.root, files)
                 transformer_config = {
                     k: v
-                    for k, v in _json(self.root, "dit-5b-bidir/config.json").items()
+                    for k, v in _json(self.root, f"dit-{self.model_size}-bidir/config.json").items()
                     if not k.startswith("_")
                 }
                 transformer_config["control_dim"] = 1024
                 state = load_file(
-                    str(self.root / "dit-5b-bidir/diffusion_pytorch_model.safetensors")
+                    str(self.root / f"dit-{self.model_size}-bidir/diffusion_pytorch_model.safetensors")
                 )
                 self._load_media(files, verify_files=False)
         if not transformer_config:
             raise ValueError("Missing transformer configuration")
         self.transformer_config = dict(transformer_config)
         if state is None:
-            model = EdenLiveTransformer(**self.transformer_config)
+            model = self.transformer_class(**self.transformer_config)
         else:
             with torch.device("meta"):
-                model = EdenLiveTransformer(**self.transformer_config)
+                model = self.transformer_class(**self.transformer_config)
             model.load_state_dict(state, strict=True, assign=True)
         self.attach_trainable_module("transformer", model)
         self._save_ckpt_modules.append("transformer")
@@ -89,21 +108,17 @@ class EdenLiveBundle(ModelBundle):
             self.latent_invstd = self.latent_invstd.to(device=device, dtype=model_dtype)
 
     def _load_media(self, files, *, verify_files):
-        from .network.vae import WanVAE_
-
         if verify_files:
             verify(
                 self.root, {k: v for k, v in files.items() if not k.startswith("dit-")}
             )
         config = _json(self.root, "vision-encoder/backbone/config.json")
         text_config = _json(self.root, "umt5/text_encoder/config.json")
-        codec = _json(self.root, "vae-5b/config.json")
+        codec = _json(self.root, f"vae-{self.model_size}/config.json")
         with torch.device("meta"):
             self.proxy = DINOv3CheckpointEncoder(DinoBackbone(config))
             self.text_encoder = UMT5EncoderModel(**text_config)
-            self.vae = WanVAE_(
-                dim=160, z_dim=48, temperal_downsample=[False, True, True]
-            )
+            self.vae = self.make_vae(codec)
         # The published projection contains the full fine-tuned backbone.
         weights = load_file(str(self.root / "vision-encoder/projection.safetensors"))
         self.proxy.load_state_dict(
@@ -118,12 +133,12 @@ class EdenLiveBundle(ModelBundle):
         self.text_encoder.load_state_dict(weights, assign=True, strict=True)
         self.text_encoder.encoder.embed_tokens = self.text_encoder.shared
         self.vae.load_state_dict(
-            torch.load(
-                self.root / "vae-5b/Wan2.2_VAE.pth",
+            self.vae_state_dict(torch.load(
+                self.root / f"vae-{self.model_size}" / self.vae_filename,
                 map_location="cpu",
                 weights_only=True,
                 mmap=True,
-            ),
+            )),
             assign=True,
             strict=True,
         )
@@ -167,6 +182,7 @@ class EdenLiveBundle(ModelBundle):
                 self.proxy,
                 frame.float(),
                 image_size=(480, 832),
+                resize_mode=self.proxy_resize_mode,
                 projection_autocast=True,
             )
             for frame in frames[:, :, ::4].unbind(2)
@@ -187,7 +203,7 @@ class EdenLiveBundle(ModelBundle):
             str(root / "transformer.safetensors"),
         )
         if self.media:
-            for name in official_manifest():
+            for name in self.component_manifest():
                 if not name.startswith("dit-"):
                     (root / name).parent.mkdir(parents=True, exist_ok=True)
                     shutil.copy2(self.root / name, root / name)
@@ -202,7 +218,7 @@ class EdenLiveBundle(ModelBundle):
             )
         (root / "edenlive.json").write_text(
             json.dumps(
-                dict(format="edenlive-5b-bidir-v1", media=self.media, files=manifest)
+                dict(format=self.format_name, media=self.media, files=manifest)
             )
         )
         if self.media:

@@ -18,6 +18,8 @@ class EdenLiveFeatureDataset(Dataset):
 
     def __getitem__(self, index):
         data = load_file(str(self.files[index]))
+        if set(data) == {"latents", "proxy", "text", "first", "clip"}:
+            return data
         if set(data) not in ({"latents", "proxy", "text"}, {"latents", "proxy", "text", "first"}):
             raise ValueError(f"Invalid EdenLive sample {self.files[index]}")
         data.setdefault("first", data["latents"][:, :1])

@@ -7,13 +7,15 @@ from pathlib import Path
 import torch
 from safetensors.torch import load_file
 
-from hftrainer.models.edenlive import EdenLiveBundle
+from hftrainer.models.edenlive import EdenLiveBundle, EdenLive14BBundle
 from hftrainer.trainers.edenlive import EdenLiveTrainer
 
 
 @torch.inference_mode()
 def evaluate(root, clips, seed):
-    bundle = EdenLiveBundle(root=root, device="cuda", dtype="bfloat16").eval()
+    family = json.loads((Path(root) / "config.json").read_text())["_hftrainer"]["family"]
+    bundle_cls = EdenLive14BBundle if family == "edenlive_14b" else EdenLiveBundle
+    bundle = bundle_cls(root=root, device="cuda", dtype="bfloat16").eval()
     trainer = EdenLiveTrainer(bundle)
     result = {}
     for i, path in enumerate(clips):

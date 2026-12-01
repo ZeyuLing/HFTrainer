@@ -23,5 +23,8 @@ def verify(root, manifest):
             raise ValueError(f"Invalid digest for {name}")
 
 
-def official_manifest():
-    return json.loads(Path(__file__).with_name("official.json").read_text())
+def official_manifest(model_size="5b"):
+    if model_size not in {"5b", "14b"}:
+        raise ValueError(f"Unknown EdenLive model size: {model_size}")
+    name = "official.json" if model_size == "5b" else "official_14b.json"
+    return json.loads(Path(__file__).with_name(name).read_text())

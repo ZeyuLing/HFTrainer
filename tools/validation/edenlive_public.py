@@ -8,7 +8,7 @@ import torch
 from PIL import Image
 from safetensors.torch import save_file
 
-from hftrainer.models.edenlive import EdenLiveBundle
+from hftrainer.models.edenlive import EdenLiveBundle, EdenLive14BBundle
 from hftrainer.pipelines.edenlive.media import read_video, write_video
 
 
@@ -20,18 +20,21 @@ def decode_pair(path):
 
 
 @torch.inference_mode()
-def prepare(checkpoint, data, output):
+def prepare(checkpoint, data, output, *, model_size="5b"):
     """Publish the entire cache atomically. Frozen media weights are release-pinned."""
     data, output = Path(data), Path(output)
     rows = [json.loads(line) for line in (data / "manifest.jsonl").read_text().splitlines()]
     record = dict(version=1, videos=[row["video"] for row in rows])
+    if model_size == "14b":
+        record["model_size"] = model_size
     if output.is_dir():
         if (output / "complete.json").is_file() and json.loads((output / "complete.json").read_text()) == record and all(
             (output / row["split"] / (Path(row["video"]).stem + ".safetensors")).is_file() for row in rows
         ):
             return output
         raise ValueError(f"Incomplete or incompatible EdenLive cache at {output}")
-    bundle = EdenLiveBundle(root=checkpoint, device="cuda", dtype="bfloat16").eval()
+    bundle_type = {"5b": EdenLiveBundle, "14b": EdenLive14BBundle}[model_size]
+    bundle = bundle_type(root=checkpoint, device="cuda", dtype="bfloat16").eval()
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output.parent) as tmp:
         cache = Path(tmp) / "edenlive"
@@ -43,6 +46,8 @@ def prepare(checkpoint, data, output):
                 text=bundle.encode_text([row["caption"]]),
                 latents=bundle.vae.encode(target.to(bundle.latent_mean) * 2 - 1, bundle.scale),
             )
+            if model_size == "14b":
+                features["first"], features["clip"] = bundle.image_conditions(target[:, :, 0], target.shape[2])
             dst = cache / split / (Path(row["video"]).stem + ".safetensors")
             dst.parent.mkdir(parents=True, exist_ok=True)
             save_file({k: v[0].cpu().contiguous() for k, v in features.items()}, str(dst))

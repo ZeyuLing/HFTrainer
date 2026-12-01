@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TASK_DATA = {
     "edenlive": "crema_d_mini",
+    "edenlive_14b": "crema_d_mini",
     "vit": "beans",
     "llama": "wikitext2",
     "qwen3_8": "wikitext2",
@@ -185,9 +186,9 @@ def main():
                 local_dir=ROOT / record["local_dir"],
             )
         ).resolve()
-    if args.model == "edenlive":
+    if args.model in {"edenlive", "edenlive_14b"}:
         from tools.validation.edenlive_public import prepare
-        prepare(checkpoint, data, data / ".cache/edenlive")
+        prepare(checkpoint, data, data / ".cache" / args.model, model_size="14b" if args.model == "edenlive_14b" else "5b")
     if args.model in {"minimax_h3", "ltx_video"}:
         prepare_video_features(args.model, checkpoint, data)
     if not args.prepare_only:

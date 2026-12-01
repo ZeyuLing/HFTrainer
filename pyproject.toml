@@ -134,7 +134,7 @@ include = ["hftrainer*", "tools*", "configs*"]
 namespaces = true
 
 [tool.setuptools.package-data]
-"hftrainer.models.edenlive" = ["LICENSE", "NOTICE", "DINOv3-*.md", "UPSTREAM.md", "official.json"]
+"hftrainer.models.edenlive" = ["LICENSE", "NOTICE", "DINOv3-*.md", "UPSTREAM.md", "official.json", "official_14b.json", "NOTICE-14B"]
 "hftrainer.models.qwen3_8" = ["LICENSE"]
 "hftrainer.models.deepseek_v41" = ["LICENSE", "LICENSE.apache-2.0"]
 "configs.pretrained" = ["checkpoints.json"]

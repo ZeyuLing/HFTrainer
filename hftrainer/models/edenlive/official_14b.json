@@ -1,0 +1,66 @@
+{
+  "umt5/text_encoder/config.json": {
+    "size": 855,
+    "digest": "ab4a73bce055c6e32e66133032dcb3adfb26ee8d"
+  },
+  "umt5/text_encoder/model.safetensors": {
+    "size": 11361851224,
+    "digest": "accacb722db35bffffd823d8a610fe224b5e0a1f624f0e21d5d34efd5455bb7d"
+  },
+  "vision-encoder/backbone/config.json": {
+    "size": 745,
+    "digest": "ab2a8b183fd4fd5213e9898a7f499c7c857b1a86"
+  },
+  "vision-encoder/projection.safetensors": {
+    "size": 1220969504,
+    "digest": "cfa99b6b80d525bde4d8f000be4918a3bb03eefde2f7caeb3604307b36533c07"
+  },
+  "umt5/tokenizer/spiece.model": {
+    "size": 4548313,
+    "digest": "e3909a67b780650b35cf529ac782ad2b6b26e6d1f849d3fbb6a872905f452458"
+  },
+  "umt5/tokenizer/tokenizer_config.json": {
+    "size": 61758,
+    "digest": "09d434f9457238f697f4c208aab47f58caa15bfe"
+  },
+  "clip/LICENSE.md": {
+    "size": 1229,
+    "digest": "5bfbf6c09daad743dbf9a98d303c0402e4099a27"
+  },
+  "clip/NOTICE.md": {
+    "size": 708,
+    "digest": "438f032dce24eb1013d8890224447de0edfbff92"
+  },
+  "clip/image_encoder/config.json": {
+    "size": 582,
+    "digest": "3be9aa15022880cec03c998d71d0b48ffeff18e2"
+  },
+  "clip/image_encoder/model.safetensors": {
+    "size": 1264217760,
+    "digest": "f5c0bbf4f43f319a80335387d371742333807589c5bb4130a1a2a5d4abf6bf72"
+  },
+  "clip/image_processor/preprocessor_config.json": {
+    "size": 478,
+    "digest": "ae07b4c27c8e8d50505ee232210ef38d1e1cb2a2"
+  },
+  "dit-14b-bidir/config.json": {
+    "size": 466,
+    "digest": "998a7ae19a6151f25b78801bfde3ac1c2372d086"
+  },
+  "dit-14b-bidir/diffusion_pytorch_model.safetensors": {
+    "size": 65663541608,
+    "digest": "a4f30cb21840fb2b0fa30ced5db3a123d2fd51a7d8acfc6080fcdcd8a0f83e55"
+  },
+  "scheduler-14b/scheduler_config.json": {
+    "size": 487,
+    "digest": "f3e53e743b0985aed0faad7015b3c44d6a0b9981"
+  },
+  "vae-14b/Wan2.1_VAE.pth": {
+    "size": 507609880,
+    "digest": "38071ab59bd94681c686fa51d75a1968f64e470262043be31f7a094e442fd981"
+  },
+  "vae-14b/config.json": {
+    "size": 724,
+    "digest": "fe988ee53511225fb2fd0a01004d6e19524df75f"
+  }
+}

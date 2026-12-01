@@ -64,7 +64,7 @@ def run_cli(pipeline, args):
         args.prompt,
         proxy,
         first,
-        steps=args.num_steps or 48,
+        steps=args.num_steps or (40 if pipeline.bundle.model_size == "14b" else 48),
         seed=42 if args.seed is None else args.seed,
         negative_prompt=args.negative_prompt or "",
     )

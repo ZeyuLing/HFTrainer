@@ -28,6 +28,7 @@ nav:
   - Models:
     - Overview: models/index.md
     - EdenLive 5B: models/edenlive.md
+    - EdenLive 14B: models/edenlive_14b.md
     - ViT classification: models/vit.md
     - LLaMA causal LM: models/llama.md
     - Qwen3.8-27B: models/qwen3_8.md

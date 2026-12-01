@@ -13,6 +13,9 @@ class EdenLiveTrainer(BaseTrainer):
         noise = torch.randn_like(clean)
         sigma = torch.rand(clean.shape[0], device=clean.device)
         mixed = torch.lerp(clean, noise, sigma[:, None, None, None, None].to(clean))
+        if "clip" in batch:
+            velocity = self.bundle.transformer(mixed, sigma * 1000, batch["text"], batch["proxy"], batch["first"], batch["clip"])
+            return {"loss": F.mse_loss(velocity.float(), (noise - clean).float())}
         velocity = self.bundle.transformer(
             mixed, sigma * 1000, batch["text"], batch["proxy"], batch.get("first", clean[:, :, :1])
         )

@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 
 FAMILIES = {
+    "edenlive_14b": ("EdenLive14BBundle", "EdenLive14BPipeline", "proxy_to_video", "hftrainer.pipelines.edenlive"),
     "edenlive": ("EdenLiveBundle", "EdenLivePipeline", "proxy_to_video", "hftrainer.pipelines.edenlive"),
     "vit": (
         "ViTBundle",
@@ -131,7 +132,7 @@ def config_from_pretrained(model, *, revision=None, device=None):
     elif family == "ltx_video":
         import hftrainer.models.ltx_video
         import hftrainer.pipelines.ltx_video
-    elif family == "edenlive":
+    elif family in {"edenlive", "edenlive_14b"}:
         import hftrainer.models.edenlive
         import hftrainer.pipelines.edenlive
     elif family == "magi2_preview":
@@ -148,7 +149,7 @@ def config_from_pretrained(model, *, revision=None, device=None):
     if family in {"minimax_h3", "magi2_preview"}:
         # Place complete components sequentially; all weights remain local.
         pipeline_cfg["cpu_offload_device"] = device
-    elif family == "edenlive":
+    elif family in {"edenlive", "edenlive_14b"}:
         model_cfg = dict(type=bundle, root=str(root), device=device, dtype="bfloat16")
     elif family == "wan":
         model_cfg["shared_pretrained_kwargs"] = {"torch_dtype": "bf16"}
