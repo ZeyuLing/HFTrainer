@@ -1,0 +1,90 @@
+{
+  "edenlive.json": {
+    "size": 302,
+    "sha256": "95b4b8057c207be2b36a8496e7ea40f6693a9d0daefc6bace7962348a35f17a3"
+  },
+  "transformer.json": {
+    "size": 357,
+    "sha256": "c6a9064ea08abe322c5be72871ddafa460d48e2b7a9faf33edc16a505f76263c"
+  },
+  "transformer.safetensors": {
+    "size": 32831839824,
+    "sha256": "6e050840650507f9b6e60518c28026b0edcbaf9c2382561307c3b901aeaf9c2d"
+  },
+  "DINOv3-NOTICE.md": {
+    "size": 514,
+    "sha256": "6c4065c7cab1597e9d77f2cf2ac1f2eb55c7ebfa8bbc4ef9036b64f8c251317d"
+  },
+  "config.json": {
+    "size": 184,
+    "sha256": "030d3def76273af8fcebb23d9fe0165b52a41aeb9a2e147ed0614e7527051d88"
+  },
+  "DINOv3-LICENSE.md": {
+    "size": 7503,
+    "sha256": "25d122eb8f5b880fd23c736fb6ea8018ee45c12237e00b8a86d14c653904999e"
+  },
+  "NOTICE": {
+    "size": 2565,
+    "sha256": "bf69e04d5ac38e8e2a0fdf3c900c0ae18a32a777ba6fbcde128887745d5c855d"
+  },
+  "LICENSE": {
+    "size": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  "vae-14b/Wan2.1_VAE.pth": {
+    "size": 507609880,
+    "sha256": "38071ab59bd94681c686fa51d75a1968f64e470262043be31f7a094e442fd981"
+  },
+  "vae-14b/config.json": {
+    "size": 724,
+    "sha256": "f0c1cc1d7decb5badc384f54691746a27a9aeff49f7ebca974e583389342d527"
+  },
+  "scheduler-14b/scheduler_config.json": {
+    "size": 487,
+    "sha256": "09a7dda14cefac26a199c68b6bfa992315c23658b0b7ac4aae341bca05811b92"
+  },
+  "clip/LICENSE.md": {
+    "size": 1229,
+    "sha256": "4a5b4f13ea4792a8211a69f32d2b460b6d520e57cd23c6301e707c76a6e97a55"
+  },
+  "clip/NOTICE.md": {
+    "size": 708,
+    "sha256": "705829d52c5e0c62bdf6612d0592dc9496bf6d63ca03d3d88f10e72a0a478bb2"
+  },
+  "vision-encoder/projection.safetensors": {
+    "size": 1220969504,
+    "sha256": "cfa99b6b80d525bde4d8f000be4918a3bb03eefde2f7caeb3604307b36533c07"
+  },
+  "umt5/tokenizer/tokenizer_config.json": {
+    "size": 61758,
+    "sha256": "1d8d2a216bf8e70ac15b7ddcea566c4dd0433c024b39a58ca5e4c66bd78defbd"
+  },
+  "umt5/tokenizer/spiece.model": {
+    "size": 4548313,
+    "sha256": "e3909a67b780650b35cf529ac782ad2b6b26e6d1f849d3fbb6a872905f452458"
+  },
+  "umt5/text_encoder/model.safetensors": {
+    "size": 11361851224,
+    "sha256": "accacb722db35bffffd823d8a610fe224b5e0a1f624f0e21d5d34efd5455bb7d"
+  },
+  "umt5/text_encoder/config.json": {
+    "size": 855,
+    "sha256": "a2bcb24699f6c009a2427432bdd483ef8b2b42a712abc9503759cdc77d171f07"
+  },
+  "clip/image_encoder/model.safetensors": {
+    "size": 1264217760,
+    "sha256": "f5c0bbf4f43f319a80335387d371742333807589c5bb4130a1a2a5d4abf6bf72"
+  },
+  "clip/image_encoder/config.json": {
+    "size": 582,
+    "sha256": "e8f874059bfc3b819410eaf4a3e7753b04dadeb1ef8e2a20825c96739f4ec2d5"
+  },
+  "clip/image_processor/preprocessor_config.json": {
+    "size": 478,
+    "sha256": "b832cbb47ae2ad80b428b7f31ae0a856137f3e465e6622d03e27754ec2f1aace"
+  },
+  "vision-encoder/backbone/config.json": {
+    "size": 745,
+    "sha256": "135ecd23e34a70b6fbed8b083fdecb319b7e3a54e3d849258bbe4ddcf1783bb5"
+  }
+}

@@ -1,6 +1,6 @@
 # EdenLive 14B bidirectional
 
-The HFTrainer Wan2.1 I2V profile renders a proxy recording from a supplied styled first frame and a static prompt. Full-size execution evidence and processed weight revisions are being collected.
+The HFTrainer Wan2.1 I2V profile renders a proxy recording from a supplied styled first frame and a static prompt. The public base contains the BF16 denoiser and frozen conditioning components.
 
 ## At a glance
 
@@ -14,7 +14,7 @@ The native 14B denoiser combines noisy video latents, a first-frame mask, masked
 
 ## Settings and checkpoints
 
-The bidirectional profile targets 832 × 480 with a 16-channel latent, spatial compression of eight, UniPC with shift 3, guidance 3 and 40 sampling steps. The pretrained and fine-tuned weights use the same native inference entry point.
+The bidirectional profile targets 832 × 480 with a 16-channel latent, spatial compression of eight, UniPC with shift 3, guidance 3 and 40 sampling steps. The [ZeyuLing/HFTrainer-EdenLive-14B-Bidirectional pretrained base](https://huggingface.co/ZeyuLing/HFTrainer-EdenLive-14B-Bidirectional/tree/625a0647ae4649adc9824db0bcc105eb2019a9af) is public. The launcher pins revision `625a0647ae4649adc9824db0bcc105eb2019a9af`. The base and fine-tuned weights use the same inference entry point.
 
 ## Setup
 
@@ -33,7 +33,7 @@ The public [CREMA-D mini release](https://huggingface.co/datasets/ZeyuLing/hftra
 The [14B recipe](https://github.com/ZeyuLing/HFTrainer/blob/main/configs/public_data/edenlive_14b.py) uses batch size one, seed 42 and 20 updates at learning rate 0.001. Flow-matching loss covers all latent frames. 14B first-frame conditioning is a separate input and CLIP context.
 
 ```bash
-python tools/run_public_demo.py edenlive_14b --checkpoint /path/to/native-14b-base
+python tools/run_public_demo.py edenlive_14b
 ```
 
 The work directory is `work_dirs/public_data/edenlive_14b/`. Feature caches are isolated from the 5B recipe under `.cache/edenlive_14b/`. To resume, set `HFTRAINER_CHECKPOINT` to the native base, then run the normal trainer in the same work directory with `--auto-resume`.
@@ -41,16 +41,21 @@ The work directory is `work_dirs/public_data/edenlive_14b/`. Feature caches are 
 ## Infer
 
 ```bash
-python -m tools.validation.export_edenlive --model-size 14b \
-  --root /path/to/pinned-upstream --output checkpoints/hftrainer/edenlive_14b
-
-python tools/infer.py --model checkpoints/hftrainer/edenlive_14b \
+python tools/infer.py --model ZeyuLing/HFTrainer-EdenLive-14B-Bidirectional \
+  --revision 625a0647ae4649adc9824db0bcc105eb2019a9af \
   --input proxy.mp4 --first-frame styled.png --prompt 'A volcanic cavern' \
   --height 480 --width 832 --num-frames 25 --num-steps 40 --seed 42 \
   --output outputs/edenlive_14b.mp4
 ```
 
-The upstream FP32 denoiser file is 65.66 GB. The native export stores the denoiser in its BF16 execution precision and includes the frozen components and root dispatch metadata. After fine-tuning, add `--training-checkpoint work_dirs/public_data/edenlive_14b/checkpoint-iter_20` to the export command with a new destination.
+The upstream FP32 denoiser file is 65.66 GB. The native export stores the denoiser in its BF16 execution precision and includes the frozen components and root dispatch metadata. After fine-tuning, export the standalone checkpoint.
+
+```bash
+python -m tools.validation.export_edenlive --model-size 14b \
+  --root checkpoints/hftrainer/edenlive_14b \
+  --training-checkpoint work_dirs/public_data/edenlive_14b/checkpoint-iter_20 \
+  --output checkpoints/edenlive_14b_finetuned
+```
 
 ## Evidence and loss
 

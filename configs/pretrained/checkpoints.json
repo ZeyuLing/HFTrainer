@@ -75,5 +75,12 @@
     "bundle": "DeepSeekV41Bundle",
     "local_dir": "checkpoints/hftrainer/deepseek_v41/base",
     "access": "Public"
+  },
+  "edenlive_14b": {
+    "repo_id": "ZeyuLing/HFTrainer-EdenLive-14B-Bidirectional",
+    "revision": "625a0647ae4649adc9824db0bcc105eb2019a9af",
+    "bundle": "EdenLive14BBundle",
+    "local_dir": "checkpoints/hftrainer/edenlive_14b",
+    "access": "Public"
   }
 }
