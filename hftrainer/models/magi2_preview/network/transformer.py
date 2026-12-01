@@ -1,5 +1,6 @@
 # Copyright (c) 2026 SandAI. All Rights Reserved.
 # Adapted from SandAI MAGI-2-preview (Apache-2.0). See ../UPSTREAM.md.
+from contextlib import nullcontext
 from dataclasses import dataclass
 from math import sqrt
 
@@ -120,6 +121,10 @@ class TransformerBlock(nn.Module):
 
     def forward(self, x, sizes, order, inverse, rope, lengths):
         for layer in self.layers:
+            device = next(layer.parameters()).device
+            if x.device != device:
+                x, order, inverse = x.to(device), order.to(device), inverse.to(device)
+                rope = tuple(value.to(device) for value in rope)
             x = layer(x, sizes, order, inverse, rope, lengths)
         return x
 
@@ -134,6 +139,19 @@ class Magi2PreviewTransformer(nn.Module):
         self.pre_adapter = PreAdapter(self.config)
         self.block = TransformerBlock(self.config)
         self.post_adapter = PostAdapter(self.config)
+
+    def place_layers(self, devices):
+        """Place contiguous layer groups on devices in this process."""
+        devices = tuple(torch.device(device) for device in devices)
+        if not devices:
+            raise ValueError("At least one denoiser device is required")
+        self.pre_adapter.to(devices[0])
+        last_device = devices[0]
+        for index, layer in enumerate(self.block.layers):
+            last_device = devices[index * len(devices) // len(self.block.layers)]
+            layer.to(last_device)
+        self.post_adapter.to(last_device)
+        return self
 
     @classmethod
     def from_pretrained(cls, directory, config=None, *, use_router_ema=False):
@@ -159,7 +177,9 @@ class Magi2PreviewTransformer(nn.Module):
         order = modalities.argsort()
         inverse = order.argsort()
         sizes = tuple(modalities.bincount(minlength=3).tolist())
-        x, rope = self.pre_adapter(features, coords, sizes, order)
-        x = torch.cat((packed.time_embedding[order].to(x.dtype), x[:, self.config.time_channels:]), dim=-1)
-        x = self.block(x.to(self.config.dtype), sizes, order, inverse, rope, packed.lengths)
-        return self.post_adapter(x, sizes, inverse)
+        context = torch.no_grad() if getattr(self, "freeze_backbone", False) else nullcontext()
+        with context:
+            x, rope = self.pre_adapter(features, coords, sizes, order)
+            x = torch.cat((packed.time_embedding[order].to(x.dtype), x[:, self.config.time_channels:]), dim=-1)
+            x = self.block(x.to(self.config.dtype), sizes, order, inverse, rope, packed.lengths)
+        return self.post_adapter(x, sizes, inverse.to(x.device)).to(features.device)

@@ -35,6 +35,7 @@ def pack_t2av(
     text: torch.Tensor,
     timestep: torch.Tensor,
     text_lengths: tuple[int, ...] | None = None,
+    reference_images=(),
 ) -> PackedMagi2Tokens:
     """Pack T2V-with-audio latents and cached text features using the Preview layout.
 
@@ -49,8 +50,8 @@ def pack_t2av(
         config.video_in_channels, config.audio_in_channels, config.text_in_channels
     ):
         raise ValueError("MAGI-2 latent and text channels must match the transformer config")
-    if min(frames, height, width, audio.shape[1]) <= 0:
-        raise ValueError("Video and audio require a nonempty latent grid")
+    if min(frames, height, width) <= 0:
+        raise ValueError("Video requires a nonempty latent grid")
     if text_lengths is None:
         text_lengths = (text.shape[1],) * batch
     if len(text_lengths) != batch or any(not 0 <= size <= text.shape[1] for size in text_lengths):
@@ -64,6 +65,13 @@ def pack_t2av(
     audio_grid = _grid(
         (audio_length, 1, 1), ((audio_length - 1) // 8 + 1, 1, 1), video.device, video.dtype
     )
+    for image, marker in reference_images:
+        if image.ndim != 3 or image.shape[0] != video_channels or min(image.shape[1:]) < 1:
+            raise ValueError("A reference image latent must be [channels, height, width]")
+        if marker.shape != (text.shape[-1],):
+            raise ValueError("Reference marker channels must match the text encoder")
+        if image.device != video.device or marker.device != video.device:
+            raise ValueError("Reference image latents and markers must share the video device")
     feature_width = max(video_channels, audio.shape[-1], text.shape[-1])
     features, coordinates, modalities, time, lengths = [], [], [], [], []
     for index, text_length in enumerate(text_lengths):
@@ -78,7 +86,24 @@ def pack_t2av(
             modalities.append(torch.full((count,), modality, dtype=torch.long, device=video.device))
             t = timestep[index].to(video.dtype)
             time.append(t.expand(count) if modality < 2 else t.new_zeros(count))
-        lengths.append(video_tokens.shape[0] + audio_length + text_length)
+        sample_length = video_tokens.shape[0] + audio_length + text_length
+        for ref_index, (image, marker) in enumerate(reference_images):
+            _, ref_h, ref_w = image.shape
+            offset = frames + 2 + ref_index
+            coordinates.append(video.new_tensor([[offset, -1, -1, 1, ref_h, ref_w, 1, ref_h, ref_w]]))
+            coordinates.append(_grid((1, ref_h, ref_w), (1, ref_h, ref_w), video.device, video.dtype, offset))
+            image_tokens = image.flatten(1).T.to(video.dtype)
+            features.extend((
+                F.pad(marker.to(video.dtype)[None], (0, feature_width - marker.shape[-1])),
+                F.pad(image_tokens, (0, feature_width - video_channels)),
+            ))
+            modalities.extend((
+                torch.full((1,), 2, dtype=torch.long, device=video.device),
+                torch.zeros(image_tokens.shape[0], dtype=torch.long, device=video.device),
+            ))
+            time.append(video.new_zeros(1 + image_tokens.shape[0]))
+            sample_length += 1 + image_tokens.shape[0]
+        lengths.append(sample_length)
     return PackedMagi2Tokens(
         torch.cat(features), torch.cat(coordinates), torch.cat(modalities),
         tuple(lengths), _time_embedding(torch.cat(time), config.time_channels)

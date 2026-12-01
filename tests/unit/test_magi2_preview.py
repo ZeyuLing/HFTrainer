@@ -128,3 +128,45 @@ def test_preview_seeded_two_stream_sampling():
     for actual, expected, shape in zip(first, second, ((1, 4, 1, 2, 2), (1, 3, 6))):
         assert actual.shape == shape and torch.isfinite(actual).all()
         torch.testing.assert_close(actual, expected, atol=0, rtol=0)
+
+
+def test_media_conditioner_uses_reference_hidden_state():
+    from hftrainer.models.magi2_preview.network.text_encoder import Magi2PreviewTextEncoder
+
+    config = dict(
+        vocab_size=16, hidden_size=8, head_dim=4, intermediate_size=16,
+        num_attention_heads=2, num_key_value_heads=1, rms_norm_eps=1e-6,
+        layer_types=["full_attention"] * 4,
+        rope_parameters=dict(partial_rotary_factor=1.0, rope_theta=10000),
+    )
+    model = Magi2PreviewTextEncoder(config)
+    ids = torch.tensor([[1, 2, 4]])
+    captured = []
+    hook = model.layers[1].register_forward_hook(lambda module, args, result: captured.append(result))
+    try:
+        result = model(ids)
+    finally:
+        hook.remove()
+    torch.testing.assert_close(result, captured[0], atol=0, rtol=0)
+
+
+def test_turbo_decoder_loads_published_alignment_heads(tmp_path):
+    from hftrainer.models.magi2_preview.network.codecs import Magi2PreviewVideoDecoder
+
+    class TinyDecoder(Magi2PreviewVideoDecoder):
+        def __init__(self):
+            torch.nn.Module.__init__(self)
+            self.decoder = torch.nn.Linear(2, 3)
+
+    (tmp_path / "TurboV3-Wan22-TinyShallow_7_7.json").write_text("{}")
+    checkpoint = tmp_path / "checkpoint.ckpt"
+    state = TinyDecoder().state_dict()
+    state["aligned_feature_projection_heads.0.0.conv.weight"] = torch.ones(1)
+    torch.save({"ema_state_dict": state}, checkpoint)
+    loaded = TinyDecoder.from_pretrained(tmp_path)
+    torch.testing.assert_close(loaded.decoder.weight, state["decoder.weight"])
+
+    del state["decoder.bias"]
+    torch.save({"ema_state_dict": state}, checkpoint)
+    with pytest.raises(ValueError, match="decoder.bias"):
+        TinyDecoder.from_pretrained(tmp_path)

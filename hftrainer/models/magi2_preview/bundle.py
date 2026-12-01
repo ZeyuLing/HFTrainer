@@ -28,11 +28,11 @@ class Magi2PreviewDenoiserBundle(ModelBundle):
             raise ValueError("The Preview denoiser requires unwrapped weights with their configured dtypes")
         self._build_modules({"transformer": transformer})
 
-    def predict_velocity(self, video, audio, text, timestep, text_lengths=None):
+    def predict_velocity(self, video, audio, text, timestep, text_lengths=None, reference_images=()):
         # The denoiser controls mixed precision explicitly. In particular, its
         # mHC maps and expert routing run in FP32 even under runner autocast.
         with torch.autocast(device_type=video.device.type, enabled=False):
-            packed = pack_t2av(self.transformer.config, video, audio, text, timestep, text_lengths)
+            packed = pack_t2av(self.transformer.config, video, audio, text, timestep, text_lengths, reference_images)
             return unpack_t2av(self.transformer(packed), packed, video.shape, audio.shape)
 
     def forward(self, video, audio, text, timestep, text_lengths=None):

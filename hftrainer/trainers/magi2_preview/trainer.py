@@ -46,3 +46,30 @@ class Magi2PreviewDenoiserTrainer(BaseTrainer):
         # Draw the same noise and timesteps on repeated evaluations of a batch.
         device = next(self.bundle.parameters()).device
         return self._loss(batch, torch.Generator(device=device).manual_seed(42))
+
+
+@TRAINERS.register_module()
+class Magi2PreviewPublicRunner:
+    """Single-process model-parallel training of the two published output heads."""
+
+    def __init__(self, cfg):
+        self.cfg = cfg
+
+    @classmethod
+    def build_framework_runner(cls, cfg):
+        if cfg.get("load_from"):
+            raise ValueError("Resume the MAGI-2 head checkpoint using --auto-resume and its work directory")
+        return cls(cfg)
+
+    def train(self):
+        from pathlib import Path
+
+        from tools.validation.magi2_preview_public import train_public
+
+        cfg = self.cfg
+        train_public(
+            model=cfg.model.checkpoint, data=cfg.get("dataset_root"),
+            work_dir=cfg.work_dir, steps=cfg.train_cfg.max_iters,
+            resume=cfg.get("auto_resume", False) and (Path(cfg.work_dir) / "training_state.pt").is_file(),
+            out_model=cfg.get("export_directory"), lr=cfg.optimizer.lr, seed=cfg.randomness.seed,
+        )

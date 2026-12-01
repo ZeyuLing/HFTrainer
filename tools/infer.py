@@ -419,6 +419,31 @@ def _run_proxy_to_video(pipeline, args):
     return run_cli(pipeline, args)
 
 
+def _run_magi2_preview(pipeline, args):
+    if args.last_frame or getattr(args, "_ordered_references", ()) or args.num_frames:
+        raise ValueError("MAGI-2 Preview accepts one first-frame image and a fixed 10-second duration")
+    kwargs = {
+        name: value
+        for name, value in {
+            "negative_prompt": args.negative_prompt,
+            "first_frame": args.first_frame,
+            "duration": args.duration,
+            "height": args.height,
+            "width": args.width,
+            "num_inference_steps": args.num_steps,
+            "seed": args.seed,
+        }.items()
+        if value is not None
+    }
+    result = pipeline(args.prompt or "A cinematic scene with synchronized natural sound.", **kwargs)
+    output = _save_audio_video(
+        result.videos, result.audio, args.output or "outputs/inference/magi2_preview.mp4",
+        result.fps, result.sampling_rate,
+    )
+    print(f"Saved synchronized audio/video to: {output}")
+    return {"videos": result.videos, "audio": result.audio, "output_path": output}
+
+
 _TASK_RUNNERS = {
     'proxy_to_video': _run_proxy_to_video,
     'image_classification': _run_image_classification,
@@ -427,6 +452,7 @@ _TASK_RUNNERS = {
     'unconditional_image_generation': _run_unconditional_image,
     'text_to_video': _run_text_to_video,
     'multimodal_to_audio_video': _run_multimodal_to_audio_video,
+    'magi2_preview_audio_video': _run_magi2_preview,
 }
 
 

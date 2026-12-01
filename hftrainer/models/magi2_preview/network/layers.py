@@ -76,6 +76,16 @@ def attention_with_sinks(q, k, v, sinks, lengths):
     groups = q.shape[1] // k.shape[1]
     outputs = []
     for query, key, value in zip(q.split(lengths), k.split(lengths), v.split(lengths)):
+        if q.is_cuda and q.dtype == torch.bfloat16 and torch.cuda.get_device_capability(q.device)[0] >= 8 and not torch.is_grad_enabled():
+            query = query.transpose(0, 1).unsqueeze(0)
+            key = key.transpose(0, 1).repeat_interleave(groups, dim=0).unsqueeze(0)
+            value = value.transpose(0, 1).repeat_interleave(groups, dim=0).unsqueeze(0)
+            out, log_sum, *_ = torch.ops.aten._scaled_dot_product_flash_attention(
+                query, key, value, dropout_p=0.0, is_causal=False,
+            )
+            probability = (log_sum[..., :out.shape[-2]].float() - sinks.float().logsumexp(dim=0)[None, :, None]).sigmoid()
+            outputs.append((out.float() * probability[..., None]).to(q.dtype)[0].transpose(0, 1))
+            continue
         query = query.transpose(0, 1)
         key = key.transpose(0, 1).repeat_interleave(groups, dim=0).float()
         value = value.transpose(0, 1).repeat_interleave(groups, dim=0).float()
@@ -174,8 +184,23 @@ class HeadMoE(nn.Module):
         expert_ids = (selected + offsets).flatten()
         sorted_ids, order = expert_ids.sort(stable=True)
         token_ids = order // config.top_k % x.shape[0]
+        counts = torch.bincount(sorted_ids, minlength=self.gate.shape[0])
+        if (
+            x.is_cuda and x.dtype == torch.bfloat16 and not torch.is_grad_enabled()
+            and torch.cuda.get_device_capability(x.device)[0] >= 9
+            and heads.shape[-1] % 64 == 0 and self.W_down.shape[1] % 32 == 0
+        ):
+            from .moe_kernel import mh_moe_fwd_func
+
+            offsets = F.pad(counts.cumsum(0), (1, 0))
+            with torch.cuda.device(x.device):
+                output = mh_moe_fwd_func(
+                    heads, token_ids.to(torch.int32), weights.flatten()[order].float(), offsets,
+                    self.W_gate, self.W_up, self.W_down, deterministic=True,
+                )
+            return output.reshape_as(x)
         head_ids = sorted_ids // config.num_experts
-        sizes = torch.bincount(sorted_ids, minlength=self.gate.shape[0]).tolist()
+        sizes = counts.tolist()
         positions = token_ids * config.moe_heads + head_ids
         routed = heads[token_ids, head_ids]
         result = []

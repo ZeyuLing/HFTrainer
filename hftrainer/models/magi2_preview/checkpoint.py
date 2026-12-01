@@ -14,11 +14,11 @@ INDEX_NAME = "model.safetensors.index.json"
 OFFICIAL_WEIGHTS_REVISION = "2dea51b64db47ee5b4402d36fd90829a0c58913b"
 
 
-def load_transformer(directory, config, *, use_router_ema=False):
+def load_transformer(directory, config, *, use_router_ema=False, transformer_type=Magi2PreviewTransformer):
     root = Path(directory)
     weight_map = json.loads((root / INDEX_NAME).read_text())["weight_map"]
     with torch.device("meta"):
-        model = Magi2PreviewTransformer(config)
+        model = transformer_type(config)
     expected = model.state_dict()
     if weight_map.keys() != expected.keys():
         missing = sorted(expected.keys() - weight_map.keys())

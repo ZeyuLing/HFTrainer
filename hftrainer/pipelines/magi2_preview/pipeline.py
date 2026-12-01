@@ -22,6 +22,8 @@ class Magi2PreviewLatentPipeline(BasePipeline):
         shift: float = 7.0,
         video_guidance: float = 5.0,
         audio_guidance: float = 7.0,
+        reference_images=(),
+        generator=None,
     ) -> tuple[torch.Tensor, torch.Tensor]:
         """Sample a single clip as video BCTHW and audio BLC latent tensors."""
         config = self.bundle.transformer.config
@@ -37,7 +39,7 @@ class Magi2PreviewLatentPipeline(BasePipeline):
             for prompt in (prompt_embeds, negative_prompt_embeds)
         ])
 
-        generator = torch.Generator(device=device).manual_seed(seed)
+        generator = generator if generator is not None else torch.Generator(device=device).manual_seed(seed)
         video = torch.randn(1, config.video_in_channels, *video_grid, generator=generator, device=device)
         audio = torch.randn(1, audio_length, config.audio_in_channels, generator=generator, device=device)
         video_scheduler = Magi2PreviewFlowUniPC(num_inference_steps, shift)
@@ -50,6 +52,7 @@ class Magi2PreviewLatentPipeline(BasePipeline):
                 text,
                 time,
                 lengths,
+                reference_images,
             )
             video_cond, video_null = video_flow[:1], video_flow[1:]
             audio_cond, audio_null = audio_flow[:1], audio_flow[1:]

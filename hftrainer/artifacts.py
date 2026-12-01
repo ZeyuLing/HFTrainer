@@ -39,6 +39,12 @@ FAMILIES = {
         "text_to_video",
         "hftrainer.pipelines.ltx_video",
     ),
+    "magi2_preview": (
+        "Magi2PreviewMediaBundle",
+        "Magi2PreviewMediaPipeline",
+        "magi2_preview_audio_video",
+        "hftrainer.pipelines.magi2_preview.media_pipeline",
+    ),
     "minimax_h3": (
         "MiniMaxH3Bundle",
         "MiniMaxH3Pipeline",
@@ -120,13 +126,16 @@ def config_from_pretrained(model, *, revision=None, device=None):
     elif family == "edenlive":
         import hftrainer.models.edenlive
         import hftrainer.pipelines.edenlive
+    elif family == "magi2_preview":
+        import hftrainer.models.magi2_preview.media_bundle
+        import hftrainer.pipelines.magi2_preview.media_pipeline
     elif family == "minimax_h3":
         import hftrainer.models.minimax_h3
         import hftrainer.pipelines.minimax_h3  # noqa: F401 — registers the local implementation
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
     model_cfg = {"type": bundle, "from_pretrained": str(root)}
     pipeline_cfg = {"type": pipeline}
-    if family == "minimax_h3":
+    if family in {"minimax_h3", "magi2_preview"}:
         # Place complete components sequentially; all weights remain local.
         pipeline_cfg["cpu_offload_device"] = device
     elif family == "edenlive":

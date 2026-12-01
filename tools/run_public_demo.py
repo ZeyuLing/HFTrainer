@@ -21,6 +21,7 @@ TASK_DATA = {
     "wan": "crema_d_mini",
     "ltx_video": "crema_d_mini",
     "minimax_h3": "crema_d_mini",
+    "magi2_preview": "crema_d_mini",
 }
 
 
@@ -168,6 +169,18 @@ def main():
         (ROOT / "configs/pretrained/checkpoints.json").read_text()
     ):
         checkpoint = prepare_edenlive_base()
+    elif args.model == "magi2_preview" and args.model not in json.loads(
+        (ROOT / "configs/pretrained/checkpoints.json").read_text()
+    ):
+        from huggingface_hub import snapshot_download
+
+        from hftrainer.models.magi2_preview.checkpoint import OFFICIAL_WEIGHTS_REVISION
+        from hftrainer.models.magi2_preview.media_bundle import Magi2PreviewMediaBundle
+
+        checkpoint = ROOT / "checkpoints/hftrainer/magi2_preview" / OFFICIAL_WEIGHTS_REVISION
+        if not checkpoint.exists():
+            upstream = snapshot_download("sand-ai/MAGI-2-preview", revision=OFFICIAL_WEIGHTS_REVISION)
+            Magi2PreviewMediaBundle.from_upstream(upstream).save_pretrained(checkpoint)
     else:
         from huggingface_hub import snapshot_download
 

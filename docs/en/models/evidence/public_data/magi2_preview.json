@@ -1,0 +1,189 @@
+{
+  "seed": 42,
+  "optimizer": "AdamW",
+  "learning_rate": 1e-05,
+  "device": "2 x NVIDIA H200",
+  "torch": "2.8.0+cu128",
+  "weights_revision": "2dea51b64db47ee5b4402d36fd90829a0c58913b",
+  "dataset_revision": "1188c5d5fac3e69ea014831ab4409f729f8eda81",
+  "split_clips": {
+    "train": 24,
+    "validation": 8
+  },
+  "train": [
+    {
+      "step": 1,
+      "loss": 2.0031094551086426,
+      "video_loss": 0.9162092208862305,
+      "audio_loss": 1.0869001150131226
+    },
+    {
+      "step": 2,
+      "loss": 2.4973199367523193,
+      "video_loss": 0.7636873126029968,
+      "audio_loss": 1.7336325645446777
+    },
+    {
+      "step": 3,
+      "loss": 3.1847214698791504,
+      "video_loss": 1.1127455234527588,
+      "audio_loss": 2.0719759464263916
+    },
+    {
+      "step": 4,
+      "loss": 2.0603973865509033,
+      "video_loss": 0.919040858745575,
+      "audio_loss": 1.1413564682006836
+    },
+    {
+      "step": 5,
+      "loss": 3.0157971382141113,
+      "video_loss": 1.2122266292572021,
+      "audio_loss": 1.8035706281661987
+    },
+    {
+      "step": 6,
+      "loss": 1.9501817226409912,
+      "video_loss": 0.7563475966453552,
+      "audio_loss": 1.1938340663909912
+    },
+    {
+      "step": 7,
+      "loss": 3.022675037384033,
+      "video_loss": 2.112478733062744,
+      "audio_loss": 0.9101961851119995
+    },
+    {
+      "step": 8,
+      "loss": 2.025744915008545,
+      "video_loss": 0.9188483357429504,
+      "audio_loss": 1.1068966388702393
+    },
+    {
+      "step": 9,
+      "loss": 2.4941015243530273,
+      "video_loss": 1.4267425537109375,
+      "audio_loss": 1.0673588514328003
+    },
+    {
+      "step": 10,
+      "loss": 1.9354267120361328,
+      "video_loss": 0.7233173251152039,
+      "audio_loss": 1.2121093273162842
+    },
+    {
+      "step": 11,
+      "loss": 2.746701717376709,
+      "video_loss": 1.364272117614746,
+      "audio_loss": 1.3824297189712524
+    },
+    {
+      "step": 12,
+      "loss": 9.564653396606445,
+      "video_loss": 8.909942626953125,
+      "audio_loss": 0.6547102928161621
+    },
+    {
+      "step": 13,
+      "loss": 2.4864511489868164,
+      "video_loss": 0.829285204410553,
+      "audio_loss": 1.6571660041809082
+    },
+    {
+      "step": 14,
+      "loss": 2.648467540740967,
+      "video_loss": 1.5047346353530884,
+      "audio_loss": 1.143733024597168
+    },
+    {
+      "step": 15,
+      "loss": 1.8050949573516846,
+      "video_loss": 0.6192818284034729,
+      "audio_loss": 1.185813069343567
+    },
+    {
+      "step": 16,
+      "loss": 1.9919769763946533,
+      "video_loss": 0.7362948060035706,
+      "audio_loss": 1.255682110786438
+    },
+    {
+      "step": 17,
+      "loss": 1.957875370979309,
+      "video_loss": 0.6069654226303101,
+      "audio_loss": 1.350909948348999
+    },
+    {
+      "step": 18,
+      "loss": 2.0960328578948975,
+      "video_loss": 0.6214755177497864,
+      "audio_loss": 1.4745573997497559
+    },
+    {
+      "step": 19,
+      "loss": 3.2600009441375732,
+      "video_loss": 1.2803258895874023,
+      "audio_loss": 1.979675054550171
+    },
+    {
+      "step": 20,
+      "loss": 7.129807472229004,
+      "video_loss": 6.529160022735596,
+      "audio_loss": 0.6006476879119873
+    }
+  ],
+  "held_out": {
+    "5": {
+      "steps": 5,
+      "loss": 2.844104290008545,
+      "video_loss": 1.0013930797576904,
+      "audio_loss": 1.8427114486694336
+    },
+    "20": {
+      "steps": 20,
+      "loss": 2.836792469024658,
+      "video_loss": 1.0008116960525513,
+      "audio_loss": 1.8359806537628174
+    }
+  },
+  "updates": {
+    "5": {
+      "state_sha256": "76d75374117d17ba2c991cd6b8a8dd91a95e79c3f2b22b4c0e3b102307b42836",
+      "heads": {
+        "final_linear_video.weight": {
+          "parameters": 589824,
+          "max_abs_delta_from_base": 5.021621473133564e-05,
+          "changed_elements": 589822
+        },
+        "final_linear_audio.weight": {
+          "parameters": 786432,
+          "max_abs_delta_from_base": 5.0187110900878906e-05,
+          "changed_elements": 786420
+        }
+      },
+      "adam_steps": [
+        5,
+        5
+      ]
+    },
+    "20": {
+      "state_sha256": "9da660efa3eacebf847451f43e00085095bc16696ba0264dc5d6ce7f518c926b",
+      "heads": {
+        "final_linear_video.weight": {
+          "parameters": 589824,
+          "max_abs_delta_from_base": 0.00018314365297555923,
+          "changed_elements": 589822
+        },
+        "final_linear_audio.weight": {
+          "parameters": 786432,
+          "max_abs_delta_from_base": 0.00018609105609357357,
+          "changed_elements": 786428
+        }
+      },
+      "adam_steps": [
+        20,
+        20
+      ]
+    }
+  }
+}

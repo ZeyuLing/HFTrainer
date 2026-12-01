@@ -104,6 +104,14 @@ minimax-h3-fa3 = [
     "kernels>=0.10",
 ]
 
+magi2-preview = [
+    "torch>=2.8,<3",
+    "einops>=0.8,<1",
+    "av>=14,<17",
+    "scipy>=1.11,<2",
+    "huggingface-hub>=0.34,<2",
+]
+
 [project.scripts]
 hftrainer-train = "tools.train:main"
 hftrainer-infer = "tools.infer:main"
