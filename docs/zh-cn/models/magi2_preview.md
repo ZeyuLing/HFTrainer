@@ -13,3 +13,9 @@ HFTrainer 已接入原生文本编码器、首帧图像条件、音视频编解�
 [官方对照数据与微调权重重载记录](../../en/models/evidence/public_data/magi2_preview_reference.json)
 
 [英文模型卡、训练与推理命令、逐步损失记录](../../en/models/magi2_preview.md)
+
+## 视频样片
+
+<video controls preload="metadata" width="448" style="max-width: 100%; height: auto;" src="https://huggingface.co/ZeyuLing/hftrainer_magi2_preview/resolve/main/demo/magi2_preview.mp4"></video>
+
+[打开 100 步双声道 MP4](https://huggingface.co/ZeyuLing/hftrainer_magi2_preview/resolve/main/demo/magi2_preview.mp4)。基础权重生成了 10 秒、448 × 256 的视频，种子为 42。

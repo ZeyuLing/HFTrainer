@@ -146,9 +146,9 @@ python -m tools.validation.magi2_preview_parity compare --native outputs/magi2-n
 
 ## Demos
 
-![First, middle and final frame from the 100-step base-checkpoint video](evidence/public_data/magi2_preview_poster.jpg)
+<video controls preload="metadata" width="448" style="max-width: 100%; height: auto;" src="https://huggingface.co/ZeyuLing/hftrainer_magi2_preview/resolve/main/demo/magi2_preview.mp4"></video>
 
-[Play the 100-step sample with audio](evidence/public_data/magi2_preview_demo.mp4). The unmodified processed base generated 125 frames at 448 × 256 and stereo audio at 44.1 kHz, using seed 42, 100 UniPC steps and the following prompt.
+[Open the 100-step MP4 with stereo audio](https://huggingface.co/ZeyuLing/hftrainer_magi2_preview/resolve/main/demo/magi2_preview.mp4). The unmodified processed base generated 125 frames at 448 × 256 and stereo audio at 44.1 kHz, using seed 42, 100 UniPC steps and the following prompt.
 
 > A medium shot of a woman in a light blue shirt standing in a sunlit room. She looks at the camera and says hello in a clear, warm voice. Daylight illuminates her face. The camera remains still.
 
