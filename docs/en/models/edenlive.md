@@ -91,6 +91,8 @@ On CREMA-D, all 20 training losses were finite. Step 1 measured 1.8348 and step 
 
 The public launcher also completed an uninterrupted 20-step run with the verified dataset and exported base already present. Its final loss was 0.3302. Resumed and uninterrupted trajectories differed after step 10. [Uninterrupted training losses](evidence/public_data/edenlive/launcher.csv)
 
+On a second H200 machine, the standard inference CLI loaded both immutable public Hub revisions from a fresh anonymous cache. Decoded RGB matched the corresponding original nine-frame renders pixel for pixel (RMSE 0 on the 0–255 scale). [Base replay](evidence/public_data/edenlive/hub-base-6d0583177a211e84ae25c4180481099edc37bb8e.json) · [Step-20 replay](evidence/public_data/edenlive/hub-trained-deeb1ed214b4e81ec128038661aa5382de2edd68.json)
+
 The reference ran the pinned VAST adapter and diffusion strategy independently with Diffusers 0.39.0 and Transformers 4.57.3. The measured differences include the full conditioning, sampling and decoding paths. The reference runner and the separate tiny transformer and scheduler comparison live in [tests/reference](https://github.com/ZeyuLing/HFTrainer/tree/main/tests/reference). File-level SHA-256 manifests identify the [base export](evidence/public_data/edenlive/base-files.json), [resumable training state](evidence/public_data/edenlive/checkpoint-iter_20-files.json) and [trained export](evidence/public_data/edenlive/trained-files.json).
 
 ## Demos
