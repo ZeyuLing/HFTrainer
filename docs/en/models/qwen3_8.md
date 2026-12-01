@@ -61,7 +61,7 @@ python tools/infer.py --model exports/qwen3_8 --image /path/to/bean-leaf.jpg \
 
 ## Evidence and loss
 
-An anonymous client verified all 18 public shard sizes and SHA-256 identifiers against the pinned upstream release, then read and matched the first and last 64 bytes of every shard. The architecture, tokenizer, processor assets and weight index match the Koala base used in the measured runs. [Hub verification](https://github.com/ZeyuLing/HFTrainer/blob/main/docs/validation/qwen38_hub.json).
+An anonymous client verified all 18 public shard sizes and SHA-256 identifiers against the pinned upstream release, then read and matched the first and last 64 bytes of every shard. The architecture, tokenizer, processor assets and weight index match the Koala base used in the measured runs. The anonymous Hub-ID CLI fetched 13 metadata files, reused 18 verified weight shards in a read-only cache, and reproduced the four-token continuation ` Paris.\nThe` on a Koala H200. [Hub verification](https://github.com/ZeyuLing/HFTrainer/blob/main/docs/validation/qwen38_hub.json).
 
 Each real-weight run used seed 42, batch size one and 20 optimizer updates on one Koala H200. With WikiText-2, full BF16 SGD ended at a minibatch loss of 2.9103, and rank-16 LoRA AdamW ended at 4.2055. The full Beans image-supervision run ended at 0.1217. Both text runs used a maximum length of 128 tokens. Beans loss covers the target label and turn ending. The traces describe these short runs and their respective training samples.
 

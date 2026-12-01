@@ -26,5 +26,53 @@
     "weights/model.safetensors.index.json": "77042094076611b69791a610065f28b7013b8c621795fa86ddccc8bac7d1b9df",
     "weights/config.json": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab"
   },
-  "public_card_sha256": "fb2f0e03c70d33804f329ed02c2ad0d0a57e58a987329403c354f6b1707a7752"
+  "public_card_sha256": "fb2f0e03c70d33804f329ed02c2ad0d0a57e58a987329403c354f6b1707a7752",
+  "native_inference": {
+    "repo_id": "ZeyuLing/HFTrainer-Qwen3.8-27B",
+    "revision": "9a088a29fe832d5c48a2b5700ca9d581b2c79528",
+    "upstream_revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+    "metadata_files": 13,
+    "metadata_downloaded_bytes": 12967960,
+    "weights_downloaded_bytes": 0,
+    "reused_weight_shards": 18,
+    "reused_methods": {
+      "verified_local_copy": 18
+    },
+    "shard_digest_basis": "Matched every public LFS SHA256 to the verified official local SHA256; fallback byte copies also hash during copy.",
+    "source_index_sha256": "77042094076611b69791a610065f28b7013b8c621795fa86ddccc8bac7d1b9df",
+    "all_cache_files_and_directories_readonly": true,
+    "code_archive_sha256": "d013eaec66158947124b31fc213760f34f38c923102388751755c50b659616cc",
+    "command": [
+      "tools/infer.py",
+      "--model",
+      "ZeyuLing/HFTrainer-Qwen3.8-27B",
+      "--revision",
+      "9a088a29fe832d5c48a2b5700ca9d581b2c79528",
+      "--device",
+      "cuda",
+      "--prompt",
+      "The capital of France is",
+      "--seed",
+      "42",
+      "--max-new-tokens",
+      "4"
+    ],
+    "prompt": "The capital of France is",
+    "seed": 42,
+    "max_new_tokens": 4,
+    "output": " Paris.\nThe",
+    "standard_local_base_output": " Paris.\nThe",
+    "outputs_equal": true,
+    "hf_hub_version": "1.12.0",
+    "anonymous_token_absent": true,
+    "online_resolution": true,
+    "cache_unchanged_during_cli": true,
+    "cli_exit": 0,
+    "seconds_including_model_load": 25.161889411509037,
+    "gpu": "NVIDIA H200",
+    "torch": "2.6.0a0+ecf3bae40a.nv25.01",
+    "koala_task": "20c1dd7d-d0c7-40e3-a343-a44478d10260",
+    "worker": "zeyuling-vipe-watch-pilot1-1112-worker-0",
+    "stdout_sha256": "46005a4e1dd16e97d9fe111347ebbbac915c534462dfc84e2ca1357a8c1128cc"
+  }
 }

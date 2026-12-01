@@ -23,5 +23,51 @@
     "weights/config.json": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
     "weights/model.safetensors.index.json": "74b0686a3d2891980d5e303251b075a3bccae2c2ff650747db2620a649b98fa8"
   },
-  "public_card_sha256": "c023616bf7be94cc66e08fc5a452dd92db7b4eca01d206940259eccf3e21fe9f"
+  "public_card_sha256": "c023616bf7be94cc66e08fc5a452dd92db7b4eca01d206940259eccf3e21fe9f",
+  "native_inference": {
+    "repo_id": "ZeyuLing/HFTrainer-DeepSeek-V4.1-Flash",
+    "revision": "3776c0f749fd8801d8bac1e6952391f352eb9882",
+    "upstream_revision": "314113f8a7dadb388215396ba5fbee2c610a04d6",
+    "metadata_files": 10,
+    "metadata_downloaded_bytes": 13872730,
+    "weights_downloaded_bytes": 0,
+    "reused_weight_shards": 48,
+    "reused_methods": {
+      "verified_local_copy": 48
+    },
+    "shard_digest_basis": "Matched every public LFS SHA256 to the verified official local SHA256; fallback byte copies also hash during copy.",
+    "source_index_sha256": "74b0686a3d2891980d5e303251b075a3bccae2c2ff650747db2620a649b98fa8",
+    "all_cache_files_and_directories_readonly": true,
+    "code_archive_sha256": "d013eaec66158947124b31fc213760f34f38c923102388751755c50b659616cc",
+    "command": [
+      "tools/infer.py",
+      "--model",
+      "ZeyuLing/HFTrainer-DeepSeek-V4.1-Flash",
+      "--revision",
+      "3776c0f749fd8801d8bac1e6952391f352eb9882",
+      "--device",
+      "cuda",
+      "--prompt",
+      "Homarus gammarus , known as the European lobster or common",
+      "--seed",
+      "42",
+      "--max-new-tokens",
+      "4"
+    ],
+    "prompt": "Homarus gammarus , known as the European lobster or common",
+    "seed": 42,
+    "max_new_tokens": 4,
+    "output": " lobster, is a",
+    "standard_local_base_output": " lobster, is a",
+    "outputs_equal": true,
+    "hf_hub_version": "1.12.0",
+    "anonymous_token_absent": true,
+    "online_resolution": true,
+    "cache_unchanged_during_cli": true,
+    "cli_exit": 0,
+    "seconds_including_model_load": 92.14580344688147,
+    "gpu": "NVIDIA H200",
+    "torch": "2.6.0a0+ecf3bae40a.nv25.01",
+    "stdout_sha256": "cf7476c9cf68254b5b9ee889c387496c8e99d544eb2e83cbaa0590358b2de49a"
+  }
 }

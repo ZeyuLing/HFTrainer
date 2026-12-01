@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 import torch
+from safetensors import safe_open
 
 from hftrainer.datasets.instruction_sft import PlainTextDataset
 from hftrainer.models.deepseek_v41.checkpoint import OFFICIAL_REVISION, _dequantize, _rows_per_scale
@@ -27,7 +28,22 @@ def common_engram_rows(base, data, config):
             for layer, counter in zip(config.engram_layer_ids, counts, strict=True)}
 
 
-def compare(base, checkpoint, data):
+def compare_export_rows(export, state, samples):
+    index = json.loads((export / "model.safetensors.index.json").read_text())["weight_map"]
+    elements = 0
+    for name, positions in samples.items():
+        with safe_open(export / index[name], framework="pt", device="cpu") as shard:
+            matrix = shard.get_slice(name)
+            for row in positions:
+                saved = state[name][row:row + 1]
+                external = matrix[row:row + 1]
+                if saved.dtype != external.dtype or not torch.equal(saved, external):
+                    raise ValueError(f"Standalone export differs from trainer state at {name} row {row}")
+                elements += saved.numel()
+    return {"matching_sampled_tensors": len(samples), "matching_sampled_elements": elements}
+
+
+def compare(base, checkpoint, data, export=None):
     official = base / "weights" if (base / "weights").is_dir() else base
     config = DecoderConfig.from_checkpoint(json.loads((official / "config.json").read_text()))
     index = json.loads((official / "model.safetensors.index.json").read_text())["weight_map"]
@@ -62,10 +78,13 @@ def compare(base, checkpoint, data):
             changed += delta.count_nonzero().item()
             largest = max(largest, delta.max().item())
         results[name] = dict(rows=list(positions), elements=count, changed=changed, max_abs_delta=largest)
-    return dict(revision=OFFICIAL_REVISION, data_revision="e9aaa6354f59bf18cb8d0fe53cd2e0dce1dd9aa4",
+    record = dict(revision=OFFICIAL_REVISION, data_revision="e9aaa6354f59bf18cb8d0fe53cd2e0dce1dd9aa4",
                 expert_selection="First eight W1 rows of the first 24 experts in layers 0, 20 and 39",
                 engram_selection="64 most frequent hash rows per table in the first 256 WikiText training prefixes",
                 results=results)
+    if export is not None:
+        record["export_comparison"] = compare_export_rows(export, state, rows)
+    return record
 
 
 if __name__ == "__main__":
@@ -73,7 +92,8 @@ if __name__ == "__main__":
     parser.add_argument("--base", type=Path, required=True)
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--data", type=Path, required=True)
+    parser.add_argument("--export", type=Path, help="Also verify each sampled row of the standalone export")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    report = compare(args.base, args.checkpoint, args.data)
+    report = compare(args.base, args.checkpoint, args.data, args.export)
     args.output.write_text(json.dumps(report, indent=2) + "\n")

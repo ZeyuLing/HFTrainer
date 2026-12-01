@@ -1,6 +1,6 @@
 # DeepSeek-V4.1-Flash
 
-Native multimodal autoregressive generation and fine-tuning. The base and merged LoRA export have been exercised on Koala H200 hardware. The processed base is publicly available on Hugging Face.
+Native multimodal autoregressive generation and fine-tuning. The official base, a merged LoRA export and standalone full-training exports have all run on Koala H200 hardware. The processed base is publicly available on Hugging Face.
 
 ## At a glance
 
@@ -85,13 +85,17 @@ python tools/infer.py --model exports/deepseek_v41 --image /path/to/bean-leaf.jp
 
 An anonymous client verified all 48 public shard sizes and SHA-256 identifiers against the pinned upstream release, then read and matched the first and last 64 bytes of every shard. The architecture, tokenizer, processor assets and weight index match the Koala base used in the measured runs. [Hub verification](https://github.com/ZeyuLing/HFTrainer/blob/main/docs/validation/deepseek_v41_hub.json).
 
+The official checkpoint completed all 20 WikiText-2 full SGD updates on one Koala H200. The optimizer contained 748,936,406,128 of 748,979,922,544 backbone parameters. With a 16-token limit and learning rate 2e-4, raw minibatch losses ranged from 3.8890 to 13.4255 and ended at 9.8843. The plotted values use the individual training batches. In a comparison of fixed slices against the official quantized base, 238,758 of 2,949,120 sampled routed-expert elements changed across 50 of 72 probed matrices. Both Engram tables changed (61 of 32,768 sampled elements), as did all three probed attention matrices. All 3,104,768 sampled elements from the 77 tensors matched the standalone export exactly. [Fixed row selections and elementwise measurements](https://github.com/ZeyuLing/HFTrainer/blob/main/docs/validation/deepseek_v41_full_updates.json).
+
+The standalone full export contained 47,272 tensors in 561 shards. On four matched WikiText-2 validation prefixes (60 next-token targets in total), perplexity increased from 157.66 to 27,127.85. Greedy inference from the export on `The capital of France is` produced only commas and spaces. The 20-step full recipe exercises the training and export paths, but its language-model quality degraded on this check.
+
 On one NVIDIA H200 with PyTorch 2.6.0a0, the WikiText-2 LoRA recipe completed 20 AdamW updates with seed 42, batch size one, maximum length 128 and learning rate 1e-5. Minibatch loss ranged from 1.7322 to 7.8916. The 88 target modules contained 26,574,848 adapter parameters. All 80 attention B matrices changed, while all eight hard-indexer B matrices remained zero. Two independently recomputed slices from layers 0 and 39 matched the merged export exactly.
 
 [![Raw optimizer-step losses from the DeepSeek-V4.1-Flash reproduction runs](evidence/public_data/deepseek_v41_loss.png)](evidence/public_data/deepseek_v41_loss.png)
 
 [Per-step loss, learning rates, source revisions, merge checks and evaluation](evidence/public_data/deepseek_v41_training.json).
 
-The official-weight Beans run completed one full SGD update on the first training image, labeled `angular leaf spot`. The example contained 1,521 image patches and 217 input tokens, with four supervised label and turn-ending tokens. Its cross-entropy was 1.0569324493.
+The official-weight Beans run completed one full SGD update on the first training image, labeled `angular leaf spot`. The example contained 1,521 image patches and 217 input tokens, with four supervised label and turn-ending tokens. Its cross-entropy was 1.0569324493. In the reloaded full checkpoint, 183,297 of 602,112 vision patch-projection elements changed, as did 245,383 and 270,760 elements of the two image-to-text projector matrices. A language shared-expert matrix also changed. All four audited tensors matched their counterparts in the standalone export by SHA-256.
 
 On the first 128 nonempty WikiText validation lines, independently truncated to 256 tokens, the base scored NLL 1.942645 and perplexity 6.977180. After 20 LoRA updates the scores were 1.972721 and 7.190215. Both evaluations used the same 13,007 shifted targets, independently checked against the pinned tokenizer. The earlier two-line check (167 targets) also showed higher post-LoRA perplexity, 2.5233 versus 2.4514.
 
@@ -107,7 +111,9 @@ Three image-conditioned updates on real Beans images were also checked with a re
 
 ## Demos
 
-On one Koala H200, the official base completed the held-out WikiText prefix `Homarus gammarus , known as the European lobster or common` with ` lobster, is a` (four greedy tokens). The standalone merged LoRA export gave the same continuation. With the official carrots JPEG and the prompt `Name the vegetable. Answer in English.`, the base returned `Carrot` using greedy decoding, seed 42 and a three-token limit. [Input image](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/examples/images/carrots.jpeg).
+On one Koala H200, the official base completed the held-out WikiText prefix `Homarus gammarus , known as the European lobster or common` with ` lobster, is a` (four greedy tokens). The public Hub ID with its pinned revision and the standalone merged LoRA export both gave the same continuation. The Hub-ID test fetched 10 metadata files anonymously and reused 48 independently verified shards in a read-only cache. With the official carrots JPEG and the prompt `Name the vegetable. Answer in English.`, the base returned `Carrot` using greedy decoding, seed 42 and a three-token limit. [Input image](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/examples/images/carrots.jpeg).
+
+The one-step full Beans export returned `angular leaf spot` for its training image using only the exported checkpoint, image and classification prompt (seed 42, four generated tokens allowed). This checks reloading and image-conditioned generation on the supervised example. Held-out Beans accuracy was not measured.
 
 ## Limitations
 

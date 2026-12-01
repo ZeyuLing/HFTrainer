@@ -15,7 +15,7 @@ Released model settings include a processed Hugging Face checkpoint, public trai
 | [EdenLive · 5B bidirectional](edenlive.md) | Proxy and reference to video | CREMA-D video | Held-out velocity MSE, checkpoint reload and 1280 × 704 upstream comparison |
 | [EdenLive · 14B bidirectional](edenlive_14b.md) | Proxy and reference to video | CREMA-D video | Held-out velocity MSE, checkpoint reload and 832 × 480 upstream comparison |
 | [Qwen3.8-27B](qwen3_8.md) | Text and image generation | WikiText-2 and Beans | Full text, LoRA and image training, held-out evaluation and native reload |
-| [DeepSeek-V4.1-Flash](deepseek_v41.md) | Text and image generation | WikiText-2 and Beans | Official base and merged LoRA inference, full SGD validation in progress |
+| [DeepSeek-V4.1-Flash](deepseek_v41.md) | Text and image generation | WikiText-2 and Beans | 20-step full and LoRA WikiText training, one-step full Beans training, text and image export inference |
 | [MAGI-2 · Preview 114B](magi2_preview.md) | Text or first frame to video + audio | CREMA-D audio-video | Output-head training and resume, official 8-H200 comparison, 1080p refiner |
 
 ## Read the evidence precisely

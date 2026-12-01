@@ -51,9 +51,232 @@
       "max_new_tokens": 4,
       "output": " lobster, is a",
       "seconds_including_load": 66.85840542428195
+    },
+    "full_text": {
+      "prompt": "The capital of France is",
+      "max_new_tokens": 4,
+      "seed": 42,
+      "cli_stdout": ", , \n"
     }
   },
   "training": {
+    "full": {
+      "dataset": "ZeyuLing/hftrainer_wikitext2",
+      "dataset_revision": "e9aaa6354f59bf18cb8d0fe53cd2e0dce1dd9aa4",
+      "source_archive_sha256": "208b47fb09abef10438079637941045c2f7a976d313ac67f9df8171b396fe665",
+      "tensorboard_event_sha256": "c8f0fa6bf8eec8f583e95605e9ec973f33a24b0b327e9d929a6bb222b7ff9c7f",
+      "seed": 42,
+      "batch_size": 1,
+      "max_length": 16,
+      "config": "configs/deepseek_v41/train_offload.py",
+      "optimizer": "SGD",
+      "total_parameters": 748979922544,
+      "optimizer_parameters": 748936406128,
+      "steps": [
+        {
+          "step": 1,
+          "loss": 3.8890199661254883,
+          "lr": 0.00019999999494757503
+        },
+        {
+          "step": 2,
+          "loss": 5.649693965911865,
+          "lr": 0.00019999999494757503
+        },
+        {
+          "step": 3,
+          "loss": 7.273242473602295,
+          "lr": 0.00019999999494757503
+        },
+        {
+          "step": 4,
+          "loss": 6.937243938446045,
+          "lr": 0.00019999999494757503
+        },
+        {
+          "step": 5,
+          "loss": 5.784183979034424,
+          "lr": 0.00019999999494757503
+        },
+        {
+          "step": 6,
+          "loss": 9.864293098449707,
+          "lr": 0.00019999999494757503
+        },
+        {
+          "step": 7,
+          "loss": 13.42551326751709,
+          "lr": 0.00019999999494757503
+        },
+        {
+          "step": 8,
+          "loss": 9.321487426757812,
+          "lr": 0.00019999999494757503
+        },
+        {
+          "step": 9,
+          "loss": 11.839977264404297,
+          "lr": 0.00019999999494757503
+        },
+        {
+          "step": 10,
+          "loss": 10.290401458740234,
+          "lr": 0.00019999999494757503
+        },
+        {
+          "step": 11,
+          "loss": 11.128884315490723,
+          "lr": 0.00019999999494757503
+        },
+        {
+          "step": 12,
+          "loss": 10.352590560913086,
+          "lr": 0.00019999999494757503
+        },
+        {
+          "step": 13,
+          "loss": 8.814128875732422,
+          "lr": 0.00019999999494757503
+        },
+        {
+          "step": 14,
+          "loss": 10.240832328796387,
+          "lr": 0.00019999999494757503
+        },
+        {
+          "step": 15,
+          "loss": 9.694347381591797,
+          "lr": 0.00019999999494757503
+        },
+        {
+          "step": 16,
+          "loss": 11.1517333984375,
+          "lr": 0.00019999999494757503
+        },
+        {
+          "step": 17,
+          "loss": 11.402237892150879,
+          "lr": 0.00019999999494757503
+        },
+        {
+          "step": 18,
+          "loss": 10.7777099609375,
+          "lr": 0.00019999999494757503
+        },
+        {
+          "step": 19,
+          "loss": 8.593494415283203,
+          "lr": 0.00019999999494757503
+        },
+        {
+          "step": 20,
+          "loss": 9.884256362915039,
+          "lr": 0.00019999999494757503
+        }
+      ],
+      "sampled_updates": {
+        "engram": {
+          "changed_elements": 61,
+          "sampled_elements": 32768,
+          "tensors_with_changed_samples": 2,
+          "sampled_tensors": 2
+        },
+        "experts": {
+          "changed_elements": 238758,
+          "sampled_elements": 2949120,
+          "tensors_with_changed_samples": 50,
+          "sampled_tensors": 72
+        },
+        "attn": {
+          "changed_elements": 2656,
+          "sampled_elements": 122880,
+          "tensors_with_changed_samples": 3,
+          "sampled_tensors": 3
+        }
+      },
+      "update_record_sha256": "d670b1013103ea724c0203dd9e3c87dda70b06ac222c7fabb25330635c662738",
+      "checkpoint_files": {
+        "model.pt": 1498251512570,
+        "meta.pt": 980,
+        "optimizer.bin": 142440,
+        "scheduler.bin": 1000,
+        "custom_checkpoint_0.pkl": 912,
+        "random_states_0.pkl": 14408
+      },
+      "standalone_export": {
+        "count": 47272,
+        "shards": 561,
+        "tensor_bytes": 1498232740288,
+        "config_sha256": "6120bd6a6a126296093f1d2df59f1266cd5008ba3ecfe6e105deb68decc6114b",
+        "index_sha256": "c30abf8e78f5506dc7e6e5ac2e253b7222fd62861eef1ae59e41dcf00f2642ef",
+        "shard_bytes": 1498238039888
+      },
+      "export_comparison": {
+        "matching_sampled_tensors": 77,
+        "matching_sampled_elements": 3104768
+      },
+      "heldout_4": {
+        "revision": "e9aaa6354f59bf18cb8d0fe53cd2e0dce1dd9aa4",
+        "split": "validation",
+        "source_lines": [
+          1,
+          3,
+          4,
+          5
+        ],
+        "max_tokens": 16,
+        "seed": 42,
+        "base": [
+          {
+            "target_tokens": 15,
+            "nll": 4.966860294342041
+          },
+          {
+            "target_tokens": 15,
+            "nll": 4.705254554748535
+          },
+          {
+            "target_tokens": 15,
+            "nll": 4.475947856903076
+          },
+          {
+            "target_tokens": 15,
+            "nll": 6.093726634979248
+          }
+        ],
+        "full": [
+          {
+            "target_tokens": 15,
+            "nll": 10.934961318969727
+          },
+          {
+            "target_tokens": 15,
+            "nll": 10.186674118041992
+          },
+          {
+            "target_tokens": 15,
+            "nll": 9.717524528503418
+          },
+          {
+            "target_tokens": 15,
+            "nll": 9.994104385375977
+          }
+        ],
+        "selection": "First four validation lines with at least 12 whitespace-delimited words, zero-based line numbers.",
+        "token_weighted": {
+          "base": {
+            "target_tokens": 60,
+            "mean_nll": 5.060447335243225,
+            "perplexity": 157.66102788529395
+          },
+          "full": {
+            "target_tokens": 60,
+            "mean_nll": 10.208316087722778,
+            "perplexity": 27127.84818989339
+          }
+        }
+      }
+    },
     "lora": {
       "entrypoint": "tools/run_public_demo.py deepseek_v41 --mode lora",
       "config": "configs/deepseek_v41/train_lora.py",
@@ -705,7 +928,84 @@
           "cpu_bf16_sha256": "51dbea9c606d2a6c485cb0726115aabd0934f1895844d13343a5ff225e3d1cc8",
           "cuda_bf16_sha256": "51dbea9c606d2a6c485cb0726115aabd0934f1895844d13343a5ff225e3d1cc8"
         }
-      ]
+      ],
+      "tensor_updates": {
+        "vision.patch_embed.proj.weight": {
+          "changed_elements": 183297,
+          "total_elements": 602112,
+          "max_abs_change": 0.00048828125,
+          "delta_l2": 0.017100627653956466,
+          "original_sha256": "74564bd0fabd7c2e869a501ebce9ea783af0879fc23d1cc32c5ea1c6945f42d8",
+          "training_checkpoint_sha256": "edf82c98127a88bfe5782f3d346315eda437a97bba003ed323faf347ca404f06"
+        },
+        "aligner.w1.weight": {
+          "changed_elements": 245383,
+          "total_elements": 47185920,
+          "max_abs_change": 1.52587890625e-05,
+          "delta_l2": 0.0006053981859450476,
+          "original_sha256": "c9d35561de3ec5c044a12fcc22729b9e00bdc9363765e04cce301982b509b46d",
+          "training_checkpoint_sha256": "8968a62fae8bd665d8909d268b7b1daa6a41d3025b37d82be705a2acbeb5592c"
+        },
+        "aligner.w2.weight": {
+          "changed_elements": 270760,
+          "total_elements": 26214400,
+          "max_abs_change": 3.0517578125e-05,
+          "delta_l2": 0.0010960664269911962,
+          "original_sha256": "ed34e0abd5592ac1db46ec9c9a8eb648f8127b2939745dfc7e2cd571480c35fb",
+          "training_checkpoint_sha256": "e2fc16993d6e01c7b0c8b3d631807d618f432ee61901f3da672a73a07c87411c"
+        },
+        "layers.0.ffn.shared_experts.w1.weight": {
+          "changed_elements": 36329,
+          "total_elements": 11796480,
+          "max_abs_change": 7.62939453125e-06,
+          "delta_l2": 0.0001596942257897012,
+          "original_sha256": "eff0aee0d60a7ee1f02f727a07e2057abd72021be1ceff5357f9e932f954cb79",
+          "training_checkpoint_sha256": "3c4584bae45a677aa1031d870c483b81d82d49562f5de7b4f2e86d75e31da507"
+        }
+      },
+      "checkpoint_files": {
+        "meta.pt": 980,
+        "optimizer.bin": 142440,
+        "scheduler.bin": 1000,
+        "model.pt": 1498251512570,
+        "random_states_0.pkl": 14408,
+        "custom_checkpoint_0.pkl": 912
+      },
+      "standalone_export": {
+        "shards": 561,
+        "tensors": 47272,
+        "tensor_bytes": 1498232740288,
+        "shard_file_bytes": 1498238039888,
+        "index_sha256": "c30abf8e78f5506dc7e6e5ac2e253b7222fd62861eef1ae59e41dcf00f2642ef",
+        "native_layout": "dense_offloaded_v1",
+        "schema_sha256": "ca6393d1a824877faea9563cf70369810af833df6f6462042abdc3c2870e343a",
+        "direct_files": true,
+        "file_sha256": {
+          "config.json": "6120bd6a6a126296093f1d2df59f1266cd5008ba3ecfe6e105deb68decc6114b",
+          "tokenizer.json": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b",
+          "tokenizer_config.json": "6ac8c8dc065ed118161d02dd532749ae3f52c243deac27872134fae2f50d8547"
+        }
+      },
+      "exported_tensor_sha256": {
+        "visual.vision.patch_embed.proj.weight": "edf82c98127a88bfe5782f3d346315eda437a97bba003ed323faf347ca404f06",
+        "visual.aligner.w1.weight": "8968a62fae8bd665d8909d268b7b1daa6a41d3025b37d82be705a2acbeb5592c",
+        "visual.aligner.w2.weight": "e2fc16993d6e01c7b0c8b3d631807d618f432ee61901f3da672a73a07c87411c",
+        "layers.0.ffn.shared_experts.w1.weight": "3c4584bae45a677aa1031d870c483b81d82d49562f5de7b4f2e86d75e31da507"
+      },
+      "checkpoint_only_image_generation": {
+        "model": "trained-standalone-export",
+        "device": "cuda",
+        "seed": 42,
+        "greedy": true,
+        "max_new_tokens": 4,
+        "image": "angular_leaf_spot/00000.jpg",
+        "image_sha256": "581604b273ba420fb821f558c036ccfcdffa128b80c688e5c46288b4482ab534",
+        "prompt": "Classify the bean leaf in the image. Answer with one label: angular leaf spot, bean rust, or healthy.",
+        "returncode": 0,
+        "output_sha256": "3f7fc9fc8cc2a130ec1ce3f860bf7d8c80670aef003331f2ab7e9a4b88747e90",
+        "final_label": "angular leaf spot",
+        "scope": "Same training image as the single full SGD update."
+      }
     }
   }
 }
