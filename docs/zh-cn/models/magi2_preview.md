@@ -16,6 +16,10 @@ HFTrainer 已接入原生文本编码器、首帧图像条件、音视频编解�
 
 ## 视频样片
 
-<video controls preload="metadata" width="448" style="max-width: 100%; height: auto;" src="https://huggingface.co/ZeyuLing/hftrainer_magi2_preview/resolve/main/demo/magi2_preview.mp4"></video>
+<video controls preload="metadata" width="896" style="max-width: 100%; height: auto;" src="https://huggingface.co/ZeyuLing/hftrainer_magi2_preview/resolve/771400b5aeb12132b0c23d84e2051a3f2871407a/demo/hftrainer_workshop.mp4"></video>
 
-[打开 100 步双声道 MP4](https://huggingface.co/ZeyuLing/hftrainer_magi2_preview/resolve/main/demo/magi2_preview.mp4)。基础权重生成了 10 秒、448 × 256 的视频，种子为 42。
+[打开 HFTrainer 工坊 MP4](https://huggingface.co/ZeyuLing/hftrainer_magi2_preview/resolve/771400b5aeb12132b0c23d84e2051a3f2871407a/demo/hftrainer_workshop.mp4) · [完整提示词](https://huggingface.co/ZeyuLing/hftrainer_magi2_preview/resolve/771400b5aeb12132b0c23d84e2051a3f2871407a/demo/hftrainer_workshop_prompt.txt)
+
+这段 10 秒样片由公开基础权重生成，分辨率为 896 × 512，共 125 帧，带 44.1 kHz 双声道音轨。两张 H200 以种子 42 运行了 100 步。镜头展示了机器人和运行中的微缩火车，随后切到 HFTrainer 招牌特写，音轨中有 “Welcome to HFTrainer”。提示词要求一镜到底，实际输出包含一次切镜。
+
+[原 100 步人像样片](https://huggingface.co/ZeyuLing/hftrainer_magi2_preview/resolve/771400b5aeb12132b0c23d84e2051a3f2871407a/demo/magi2_preview.mp4)用于上面的官方对照。

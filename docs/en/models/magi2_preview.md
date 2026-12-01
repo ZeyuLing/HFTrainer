@@ -123,7 +123,7 @@ The diagnostic prompt was “A person speaks with a sad expression.” Both pipe
 
 After the fix, decoded RGB differed by 0.255 on average on the 0–255 scale. Raw audio latents moved closer to the reference, and the decoded waveform retained low sample-wise correlation. As a control, the native and upstream audio decoders received the same official audio latent on CPU. All 1,024,000 FP32 waveform values matched exactly before resampling and encoding.
 
-A second independent run used the default eight-way context and expert parallelism on eight H200s. The four-step row uses the diagnostic prompt above. The 100-step row uses the daylight portrait prompt in Demos and the same native clip linked there.
+A second independent run used the default eight-way context and expert parallelism on eight H200s. The four-step row uses the diagnostic prompt above. The 100-step row uses the daylight portrait prompt in Demos and the original daylight portrait clip linked there.
 
 | Steps | Video latent cosine | Audio latent cosine | Decoded video PSNR | Decoded waveform cosine | Waveform RMSE |
 | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -146,9 +146,13 @@ python -m tools.validation.magi2_preview_parity compare --native outputs/magi2-n
 
 ## Demos
 
-<video controls preload="metadata" width="448" style="max-width: 100%; height: auto;" src="https://huggingface.co/ZeyuLing/hftrainer_magi2_preview/resolve/main/demo/magi2_preview.mp4"></video>
+<video controls preload="metadata" width="896" style="max-width: 100%; height: auto;" src="https://huggingface.co/ZeyuLing/hftrainer_magi2_preview/resolve/771400b5aeb12132b0c23d84e2051a3f2871407a/demo/hftrainer_workshop.mp4"></video>
 
-[Open the 100-step MP4 with stereo audio](https://huggingface.co/ZeyuLing/hftrainer_magi2_preview/resolve/main/demo/magi2_preview.mp4). The unmodified processed base generated 125 frames at 448 × 256 and stereo audio at 44.1 kHz, using seed 42, 100 UniPC steps and the following prompt.
+[Open the HFTrainer workshop MP4](https://huggingface.co/ZeyuLing/hftrainer_magi2_preview/resolve/771400b5aeb12132b0c23d84e2051a3f2871407a/demo/hftrainer_workshop.mp4) · [Full generation prompt](https://huggingface.co/ZeyuLing/hftrainer_magi2_preview/resolve/771400b5aeb12132b0c23d84e2051a3f2871407a/demo/hftrainer_workshop_prompt.txt)
+
+The public base checkpoint generated this 10-second workshop sample at 896 × 512 with 125 frames and 44.1 kHz stereo audio. It used seed 42 and 100 UniPC steps on two H200s. The robot, moving miniature train, sign reading “HFTrainer,” and the line “Welcome to HFTrainer” are generated. The sample cuts to the sign close-up, although the prompt requests one continuous shot.
+
+The [original 100-step portrait MP4](https://huggingface.co/ZeyuLing/hftrainer_magi2_preview/resolve/771400b5aeb12132b0c23d84e2051a3f2871407a/demo/magi2_preview.mp4) is the clip used in the official comparison. It is 448 × 256 and uses seed 42 and the following prompt.
 
 > A medium shot of a woman in a light blue shirt standing in a sunlit room. She looks at the camera and says hello in a clear, warm voice. Daylight illuminates her face. The camera remains still.
 
