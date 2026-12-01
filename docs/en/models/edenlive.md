@@ -97,6 +97,8 @@ On a second H200 machine, the standard inference CLI loaded both immutable publi
 
 The reference ran the pinned VAST adapter and diffusion strategy independently with Diffusers 0.39.0 and Transformers 4.57.3. The measured differences include the full conditioning, sampling and decoding paths. The reference runner and the separate tiny transformer and scheduler comparison live in [tests/reference](https://github.com/ZeyuLing/HFTrainer/tree/main/tests/reference). File-level SHA-256 manifests identify the [base export](evidence/public_data/edenlive/base-files.json), [resumable training state](evidence/public_data/edenlive/checkpoint-iter_20-files.json) and [trained export](evidence/public_data/edenlive/trained-files.json).
 
+**Reduced-resolution training check.** The nine-frame 128 × 128 CREMA-D speech reconstruction uses a grayscale proxy, a color reference and eight sampling steps. It differs from the upstream rendering profile in resolution, input domain and sampling budget. The 5B base and step-20 outputs develop severe color blocks after the first frame. The clip documents checkpoint reload and short-run behavior. [Base clip](evidence/public_data/edenlive/base.mp4) · [Step-20 clip](evidence/public_data/edenlive/trained.mp4) · [Upstream base clip](evidence/public_data/edenlive/official-preview.mp4) · [Frame sheet](evidence/public_data/edenlive/contact.jpg)
+
 ## Demos
 
 **Cryo Crossing** · [Play HFTrainer MP4](https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@b826efe6336b6756d2e301b6e1f328703047d072/docs/en/models/evidence/public_data/edenlive/cryo-crossing-base.mp4) · [Play upstream MP4](https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@b826efe6336b6756d2e301b6e1f328703047d072/docs/en/models/evidence/public_data/edenlive/cryo-crossing-official.mp4)
@@ -104,13 +106,6 @@ The reference ran the pinned VAST adapter and diffusion strategy independently w
 <video aria-label="EdenLive 5B Cryo Crossing" controls playsinline preload="metadata" width="832" style="max-width: 100%; height: auto;" src="../evidence/public_data/edenlive/cryo-crossing-base.mp4"></video>
 
 The upstream prompt describes a volcanic cavern, glowing lava and a first-person cryo-blaster. Both renderers use the supplied cover and proxy recording. The preview contains frames 1, 13 and 25. Both videos preserve the camera framing, lava field and timing of the cyan discharge. Fine textures and the shape of the discharge differ. [Exact prompt and settings](evidence/public_data/edenlive/cryo-crossing-run.json) · [Source inputs](https://github.com/VAST-AI-Research/EdenLive/tree/2ea01626e6eaa32592a3b466d99d9739ceca35b0/examples/samples/cryo-crossing) · [Frame sheet](evidence/public_data/edenlive/cryo.jpg)
-
-**CREMA-D, held-out actor 1005** · [Play base MP4](https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@b826efe6336b6756d2e301b6e1f328703047d072/docs/en/models/evidence/public_data/edenlive/base.mp4) · [Play step-20 MP4](https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@b826efe6336b6756d2e301b6e1f328703047d072/docs/en/models/evidence/public_data/edenlive/trained.mp4) · [Play upstream base MP4](https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@b826efe6336b6756d2e301b6e1f328703047d072/docs/en/models/evidence/public_data/edenlive/official-preview.mp4)
-
-<video aria-label="EdenLive 5B CREMA-D base" controls playsinline preload="metadata" width="256" style="max-width: 100%; height: auto;" src="../evidence/public_data/edenlive/base.mp4"></video>
-<video aria-label="EdenLive 5B CREMA-D step 20" controls playsinline preload="metadata" width="256" style="max-width: 100%; height: auto;" src="../evidence/public_data/edenlive/trained.mp4"></video>
-
-“A person speaks with a neutral expression.” Both checkpoints used seed 42, eight steps and the same grayscale proxy and color reference. The first frame shows the speaker. Subsequent frames have severe color blocks and lose recognizable facial detail. This short run demonstrates an optimizer update and checkpoint reuse. The generated clips have poor visual quality. The frame sheet shows proxy input, base and step-20 output from top to bottom, and zero-based frames 0, 4 and 8 from left to right. [Frame sheet](evidence/public_data/edenlive/contact.jpg)
 
 ## Limitations
 

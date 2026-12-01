@@ -69,6 +69,8 @@ With matched noise and timestep draws on eight held-out clips, mean velocity MSE
 
 Strict shape and parameter-name checks matched all 1,304 denoiser tensors, 520 CLIP tensors and 194 Wan2.1 VAE tensors with the release. For a deterministic tiny model, the maximum absolute denoiser difference against Diffusers was 3.58 × 10⁻⁷. CLIP penultimate states matched Transformers exactly for the tested tiny input. A seeded 25-update single-sample test checks the training objective and image cross-attention gradients. [Reference comparison](https://github.com/ZeyuLing/HFTrainer/blob/main/tests/reference/compare_edenlive_14b_components.py)
 
+**Reduced-resolution training check.** The nine-frame 128 × 128 CREMA-D speech reconstruction uses a grayscale proxy, a color reference and eight sampling steps. It differs from the upstream rendering profile in resolution, input domain and sampling budget. The 14B base loses facial detail after the first frame. The step-20 output retains more detail, with blur and block artifacts late in the clip. The clip documents checkpoint reload and short-run behavior. [Base clip](evidence/public_data/edenlive_14b/base.mp4) · [Step-20 clip](evidence/public_data/edenlive_14b/trained.mp4) · [Frame sheet](evidence/public_data/edenlive_14b/crema.jpg)
+
 ## Demos
 
 **Cryo Crossing** · [Play HFTrainer MP4](https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@b826efe6336b6756d2e301b6e1f328703047d072/docs/en/models/evidence/public_data/edenlive_14b/cryo-base.mp4) · [Play upstream MP4](https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@b826efe6336b6756d2e301b6e1f328703047d072/docs/en/models/evidence/public_data/edenlive_14b/cryo-official.mp4)
@@ -76,13 +78,6 @@ Strict shape and parameter-name checks matched all 1,304 denoiser tensors, 520 C
 <video aria-label="EdenLive 14B Cryo Crossing" controls playsinline preload="metadata" width="832" style="max-width: 100%; height: auto;" src="../evidence/public_data/edenlive_14b/cryo-base.mp4"></video>
 
 The native base and the independently installed VAST implementation rendered 25 frames at 832 × 480, 16 fps, with 40 UniPC steps, guidance 3, seed 42 and an empty negative prompt. Both used the same crop of the official cover image and the same proxy frames from the 24 fps recording. The lava cavern, distant arch and ice effect align across the sampled frames. Pre-encoding RGB RMSE on [0, 1] was 0.01976 (PSNR 34.09 dB). [Official input](https://github.com/VAST-AI-Research/EdenLive/tree/2ea01626e6eaa32592a3b466d99d9739ceca35b0/examples/samples/cryo-crossing) · [Per-frame measurements](evidence/public_data/edenlive_14b/comparison.json) · [Frame sheet](evidence/public_data/edenlive_14b/cryo.jpg)
-
-**CREMA-D, held-out actor 1005** · [Play base MP4](https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@b826efe6336b6756d2e301b6e1f328703047d072/docs/en/models/evidence/public_data/edenlive_14b/base.mp4) · [Play step-20 MP4](https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@b826efe6336b6756d2e301b6e1f328703047d072/docs/en/models/evidence/public_data/edenlive_14b/trained.mp4)
-
-<video aria-label="EdenLive 14B CREMA-D base" controls playsinline preload="metadata" width="256" style="max-width: 100%; height: auto;" src="../evidence/public_data/edenlive_14b/base.mp4"></video>
-<video aria-label="EdenLive 14B CREMA-D step 20" controls playsinline preload="metadata" width="256" style="max-width: 100%; height: auto;" src="../evidence/public_data/edenlive_14b/trained.mp4"></video>
-
-The base and step-20 exports rendered the same grayscale proxy and first color frame with eight sampling steps. In this clip the base loses facial detail and develops block artifacts. The step-20 render keeps a more recognizable face and backdrop, with visible blur and blocks late in the clip. This example and the eight-clip validation set establish short-run behavior only. [Frame sheet](evidence/public_data/edenlive_14b/crema.jpg)
 
 ## Limitations
 
