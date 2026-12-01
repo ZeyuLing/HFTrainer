@@ -82,5 +82,12 @@
     "bundle": "EdenLive14BBundle",
     "local_dir": "checkpoints/hftrainer/edenlive_14b",
     "access": "Public"
+  },
+  "magi2_preview": {
+    "repo_id": "ZeyuLing/hftrainer_magi2_preview",
+    "revision": "3d7bf9b069407ee5e1d817b196e647c046dbfa3f",
+    "bundle": "Magi2PreviewMediaBundle",
+    "local_dir": "checkpoints/hftrainer/magi2_preview",
+    "access": "Public"
   }
 }

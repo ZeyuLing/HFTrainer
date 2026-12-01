@@ -64,7 +64,7 @@ not only documented as a convention.
 | [EdenLive 5B bidirectional](docs/en/models/edenlive.md) | Proxy and reference to video | CREMA-D video | 20-step fine-tuning, checkpoint reload and 1280 × 704 upstream comparison |
 
 
-[MAGI-2 Preview 114B](docs/en/models/magi2_preview.md) has a full native checkpoint conversion, synchronized audio/video inference and a 20-step CREMA-D head-training run. The model card reports four-step and 100-step comparisons against the official eight-H200 configuration, plus a four-H200 diagnostic. The processed Hub release is pending.
+[MAGI-2 Preview 114B](docs/en/models/magi2_preview.md) has a full native checkpoint conversion, synchronized audio/video inference and a 20-step CREMA-D head-training run. The model card reports four-step and 100-step comparisons against the official eight-H200 configuration, plus a four-H200 diagnostic. The [processed base checkpoint](https://huggingface.co/ZeyuLing/hftrainer_magi2_preview/tree/3d7bf9b069407ee5e1d817b196e647c046dbfa3f) is publicly available.
 
 “Reference aligned” refers to isolated development-time numerical checks. The
 reference packages are not installed as product dependencies and are not

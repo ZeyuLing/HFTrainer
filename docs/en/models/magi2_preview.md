@@ -24,7 +24,7 @@ video and audio. The released weights passed native conversion and strict reload
 | :--- | :--- | :--- | :--- |
 | 114B Preview denoiser | Upstream snapshot `preview/` | Public | Strict local import with the EMA router bias. Published tensor schema verified. |
 | Preview plus refiner | Upstream snapshot `refiner/` and auxiliary components | Public | All three shards loaded. The 1080p run decoded 249 frames at 1920 × 1088 and 25 fps. |
-| HFTrainer processed bundle | Local conversion | Private Hub revision pending for `ZeyuLing/hftrainer_magi2_preview` | The full denoiser, text encoder, tokenizer, audio/video codecs and refiner reloaded from the converted directory. |
+| HFTrainer processed bundle | [ZeyuLing/hftrainer_magi2_preview](https://huggingface.co/ZeyuLing/hftrainer_magi2_preview/tree/3d7bf9b069407ee5e1d817b196e647c046dbfa3f) | Public, revision `3d7bf9b069407ee5e1d817b196e647c046dbfa3f` | The full denoiser, text encoder, tokenizer, audio/video codecs and refiner reloaded from the converted directory. |
 
 The upstream distribution includes roughly 307 GB across the denoiser, refiner,
 Qwen3.5 text encoder and audio/video codecs. Its documented reference setup uses
@@ -59,7 +59,7 @@ The public training tool verifies the pinned checksums, samples 17 video frames 
 `Magi2PreviewDenoiserTrainer` consumes clean video latents `[B,C,T,H,W]`, clean
 audio latents `[B,L,C]`, and cached prompt embeddings `[B,N,C]` with optional
 `text_lengths`. It uses a shared uniform timestep and separate flow losses for
-audio and video. The public recipe downloads the pinned upstream weights, converts them once, and verifies CREMA-D. Allow space for both the upstream snapshot and the processed bundle (roughly 615 GB combined). The measured run used PyTorch 2.8.0+cu128 and two H200 GPUs visible to one process.
+audio and video. The public recipe downloads the pinned HFTrainer base checkpoint and verifies CREMA-D. Allow about 307 GB for the checkpoint, plus space for feature caches and training outputs. The measured run used PyTorch 2.8.0+cu128 and two H200 GPUs visible to one process.
 
 ```bash
 python tools/run_public_demo.py magi2_preview --work-dir work_dirs/magi2-public
@@ -78,10 +78,10 @@ The runner writes `training_state.pt` (both heads, AdamW and random-generator st
 
 `Magi2PreviewLatentPipeline` takes positive and negative text embeddings and
 returns jointly denoised audio and video latents. The published defaults use
-100 steps, shift 7, and guidance scales 5 for video and 7 for audio. Run the checkpoint-only media CLI with a converted bundle:
+100 steps, shift 7, and guidance scales 5 for video and 7 for audio. Run the checkpoint-only media CLI with the public base model. A complete local model directory is also supported.
 
 ```bash
-python tools/infer.py --model weights/magi2-native --device cuda --prompt "A person speaks with a sad expression." --seed 42 --output outputs/magi2.mp4
+python tools/infer.py --model ZeyuLing/hftrainer_magi2_preview --revision 3d7bf9b069407ee5e1d817b196e647c046dbfa3f --device cuda --prompt "A person speaks with a sad expression." --seed 42 --output outputs/magi2.mp4
 ```
 
 Use `--first-frame image.png` to condition on an image. The base preset uses
