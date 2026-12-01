@@ -261,5 +261,246 @@
     "base_steps": 100,
     "corrected_tokenizer": true,
     "sha256": "f6d1fccabbbb08461971992e89bbf9d0d7c7d540adc0b7a99eea03b0b0c6b57a"
+  },
+  "official_eight_gpu": {
+    "context_parallel": 8,
+    "expert_parallel": 8,
+    "resolution": [
+      448,
+      256
+    ],
+    "samples": {
+      "4": {
+        "prompt": "A person speaks with a sad expression.",
+        "seed": 42,
+        "latents": {
+          "native_sha256": "f639e8077009003f287876cb8434abf27913d4ee4ea57aedf8d2554d54c0678f",
+          "official_sha256": "e7b5c98070344f4a5f7a091d5eaa8e4a2fc7cad4a6a57abc3c8d2a230d6f601c",
+          "streams": {
+            "video": {
+              "native_shape": [
+                1,
+                48,
+                32,
+                16,
+                28
+              ],
+              "reference_shape": [
+                1,
+                48,
+                32,
+                16,
+                28
+              ],
+              "max_abs": 0.3484148383140564,
+              "rmse": 0.05897850017921605,
+              "relative_l2": 0.036314867116432455,
+              "cosine": 0.9993548469527036
+            },
+            "audio": {
+              "native_shape": [
+                1,
+                250,
+                64
+              ],
+              "reference_shape": [
+                1,
+                250,
+                64
+              ],
+              "max_abs": 1.160367488861084,
+              "rmse": 0.1376315346186046,
+              "relative_l2": 0.1783983348193491,
+              "cosine": 0.9840702074756045
+            }
+          }
+        },
+        "decoded": {
+          "shape_frames_h_w_c": [
+            125,
+            256,
+            448,
+            3
+          ],
+          "pixel_mae_0_255": 0.27968916296958923,
+          "psnr_db": 50.611601724474575,
+          "native_mean_rgb": 3.8774540318080355,
+          "reference_mean_rgb": 3.9122678803943454,
+          "native_rate": 44100,
+          "reference_rate": 44100,
+          "audio_cosine_decoded": 0.10684217402554913,
+          "audio_rmse_decoded": 0.0076125040695583495
+        }
+      },
+      "100": {
+        "prompt": "A medium shot of a woman in a light blue shirt standing in a sunlit room. She looks at the camera and says hello in a clear, warm voice. Daylight illuminates her face. The camera remains still.",
+        "seed": 42,
+        "latents": {
+          "native_sha256": "7f73274ad7546212d6823a97d22a8199e0000e28764061d423e6b56a99f8ef0a",
+          "official_sha256": "360619db97a594a1cda5cf39475acd4f54fc411ba7bc39e29e5203b4ab23f98c",
+          "streams": {
+            "video": {
+              "native_shape": [
+                1,
+                48,
+                32,
+                16,
+                28
+              ],
+              "reference_shape": [
+                1,
+                48,
+                32,
+                16,
+                28
+              ],
+              "max_abs": 3.648185610771179,
+              "rmse": 0.260132176559644,
+              "relative_l2": 0.22132930943825352,
+              "cosine": 0.9753941133316758
+            },
+            "audio": {
+              "native_shape": [
+                1,
+                250,
+                64
+              ],
+              "reference_shape": [
+                1,
+                250,
+                64
+              ],
+              "max_abs": 1.521390438079834,
+              "rmse": 0.09490266209535608,
+              "relative_l2": 0.0925998276739676,
+              "cosine": 0.9957268422387946
+            }
+          }
+        },
+        "decoded": {
+          "shape_frames_h_w_c": [
+            125,
+            256,
+            448,
+            3
+          ],
+          "pixel_mae_0_255": 5.798593044281006,
+          "psnr_db": 27.151098171206563,
+          "native_mean_rgb": 90.27569389415923,
+          "reference_mean_rgb": 90.49906322079613,
+          "native_rate": 44100,
+          "reference_rate": 44100,
+          "audio_cosine_decoded": 0.9894944605433603,
+          "audio_rmse_decoded": 0.005562113673171963
+        },
+        "official_media": {
+          "video": {
+            "codec": "h264",
+            "width": 448,
+            "height": 256,
+            "fps": "25/2",
+            "duration_s": 10.0,
+            "frames": 125,
+            "pixel_mean": 90.49906322079615
+          },
+          "audio": {
+            "codec": "aac",
+            "channels": 2,
+            "sample_rate": 44100,
+            "duration_s": 10.0,
+            "rms": 0.037432867670998224
+          },
+          "sha256": "db62d0a2b51db2a3894d63a5f14158f0d2a48685bb20f149244fc52c4f6bc127"
+        }
+      }
+    }
+  },
+  "official_four_vs_eight": {
+    "latents": {
+      "native_sha256": "6ad763a8311607f4b1ef0bfc663aede02e0375ade4206e3072a256e70ef55ea4",
+      "official_sha256": "e7b5c98070344f4a5f7a091d5eaa8e4a2fc7cad4a6a57abc3c8d2a230d6f601c",
+      "streams": {
+        "video": {
+          "native_shape": [
+            1,
+            48,
+            32,
+            16,
+            28
+          ],
+          "reference_shape": [
+            1,
+            48,
+            32,
+            16,
+            28
+          ],
+          "max_abs": 0.36222225427627563,
+          "rmse": 0.05341107954437951,
+          "relative_l2": 0.03288683588605347,
+          "cosine": 0.9994647995797981
+        },
+        "audio": {
+          "native_shape": [
+            1,
+            250,
+            64
+          ],
+          "reference_shape": [
+            1,
+            250,
+            64
+          ],
+          "max_abs": 1.0642859935760498,
+          "rmse": 0.14725158922070036,
+          "relative_l2": 0.1908678733349292,
+          "cosine": 0.9820897668681778
+        }
+      }
+    },
+    "decoded": {
+      "shape_frames_h_w_c": [
+        125,
+        256,
+        448,
+        3
+      ],
+      "pixel_mae_0_255": 0.2560354471206665,
+      "psnr_db": 50.91659282200213,
+      "native_mean_rgb": 3.712240257626488,
+      "reference_mean_rgb": 3.9122678803943454,
+      "native_rate": 44100,
+      "reference_rate": 44100,
+      "audio_cosine_decoded": 0.10971473891076747,
+      "audio_rmse_decoded": 0.007142118618811852
+    }
+  },
+  "official_velocity_native_scheduler": {
+    "video": {
+      "noise_sha256": "52923b1296c189ed63ef42871df89648c5d69377bec73200639291750df4bc0c",
+      "max_abs_before_each_step": [
+        0.0,
+        0.0,
+        2.384185791015625e-07,
+        4.76837158203125e-07
+      ],
+      "final_max_abs": 4.76837158203125e-07,
+      "final_rmse": 1.0580567533224894e-08
+    },
+    "audio": {
+      "noise_sha256": "25b8d25c4c6f7e1a27b43f1fd3594ee7dc5d8d0f47c3907bc2d8fead4c7852fa",
+      "max_abs_before_each_step": [
+        0.0,
+        0.0,
+        2.384185791015625e-07,
+        1.1920928955078125e-07
+      ],
+      "final_max_abs": 4.76837158203125e-07,
+      "final_rmse": 1.2775986490964897e-08
+    }
+  },
+  "native_initial_noise_sha256": {
+    "video": "52923b1296c189ed63ef42871df89648c5d69377bec73200639291750df4bc0c",
+    "audio": "25b8d25c4c6f7e1a27b43f1fd3594ee7dc5d8d0f47c3907bc2d8fead4c7852fa"
   }
 }

@@ -1,7 +1,7 @@
 # MAGI-2 Preview 114B
 
 HFTrainer implements text- and first-frame-conditioned generation of synchronized
-video and audio. The released weights passed native conversion and strict reload. Two H200s ran text-to-video, first-frame-conditioned generation, the 1080p refiner and training of both output heads on CREMA-D. The four-step comparison below measures agreement with an independent upstream run.
+video and audio. The released weights passed native conversion and strict reload. Two H200s ran text-to-video, first-frame-conditioned generation, the 1080p refiner and training of both output heads on CREMA-D. Four-step and 100-step samples were compared with independent upstream runs.
 
 ## At a glance
 
@@ -123,6 +123,17 @@ The diagnostic prompt was “A person speaks with a sad expression.” Both pipe
 
 After the fix, decoded RGB differed by 0.255 on average on the 0–255 scale. Raw audio latents moved closer to the reference, and the decoded waveform retained low sample-wise correlation. As a control, the native and upstream audio decoders received the same official audio latent on CPU. All 1,024,000 FP32 waveform values matched exactly before resampling and encoding.
 
+A second independent run used the default eight-way context and expert parallelism on eight H200s. The four-step row uses the diagnostic prompt above. The 100-step row uses the daylight portrait prompt in Demos and the same native clip linked there.
+
+| Steps | Video latent cosine | Audio latent cosine | Decoded video PSNR | Decoded waveform cosine | Waveform RMSE |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 4 | 0.999355 | 0.984070 | 50.61 dB | 0.1068 | 0.00761 |
+| 100 | 0.975394 | 0.995727 | 27.15 dB | 0.9895 | 0.00556 |
+
+![First, middle and final frames of the same 100-step clip, with the official eight-GPU output above the HFTrainer two-GPU output](evidence/public_data/magi2_preview_100step_comparison.jpg)
+
+Changing only upstream parallelism from four to eight on the diagnostic prompt gave 50.92 dB video PSNR, 0.98209 audio latent cosine and 0.1097 decoded waveform cosine between the two official runs. The native and eight-GPU runs drew identical initial noise in both modalities (SHA-256). Replaying the four official per-step velocity tensors through the native scheduler reproduced the final latents within 4.77e-7 maximum absolute error.
+
 The independent reference used the pinned upstream repository in its official image on four H200s, with context and expert parallelism both set to four. To reproduce the comparison, run each capture in its own environment. The default upstream configuration uses eight processes. For four processes, set `engine_config.cp_size` and `engine_config.ep_size` to 4 in a copy of the upstream configuration and pass it using `--config`.
 
 ```bash
@@ -145,7 +156,7 @@ A separate 100-step first-frame-conditioned run used a held-out CREMA-D frame an
 
 ## Limitations
 
-Twenty output-head updates establish that training, checkpointing and validation execute on the public split. The independent comparison covers one prompt and seed at four steps with four-way upstream parallelism. Audio waveform agreement, 100-step reference comparisons, refiner quality and training convergence remain open. The upstream inference code carries an Apache 2.0 license. See the data card for the separate restrictions on CREMA-D.
+Twenty output-head updates establish that training, checkpointing and validation execute on the public split. The eight-GPU comparison covers two prompts with one seed and one clip per setting. Waveform agreement varied by prompt and sampling length. Refiner quality and training convergence require separate evaluation. The upstream inference code carries an Apache 2.0 license. See the data card for the separate restrictions on CREMA-D.
 
 ## Citation
 
