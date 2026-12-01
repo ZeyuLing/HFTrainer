@@ -99,15 +99,18 @@ The reference ran the pinned VAST adapter and diffusion strategy independently w
 
 ## Demos
 
-**Cryo Crossing, original 5B base.** The upstream prompt describes a volcanic cavern, glowing lava and a first-person cryo-blaster. Both renderers use the supplied cover and proxy recording. The preview contains frames 1, 13 and 25. Both videos preserve the camera framing, lava field and timing of the cyan discharge. Fine textures and the shape of the discharge differ. [HFTrainer video](evidence/public_data/edenlive/cryo-crossing-base.mp4) · [Upstream video](evidence/public_data/edenlive/cryo-crossing-official.mp4) · [Exact prompt and settings](evidence/public_data/edenlive/cryo-crossing-run.json) · [Source inputs](https://github.com/VAST-AI-Research/EdenLive/tree/2ea01626e6eaa32592a3b466d99d9739ceca35b0/examples/samples/cryo-crossing)
+**Cryo Crossing** · [Play HFTrainer MP4](https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@b826efe6336b6756d2e301b6e1f328703047d072/docs/en/models/evidence/public_data/edenlive/cryo-crossing-base.mp4) · [Play upstream MP4](https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@b826efe6336b6756d2e301b6e1f328703047d072/docs/en/models/evidence/public_data/edenlive/cryo-crossing-official.mp4)
 
-<video aria-label="EdenLive 5B Cryo Crossing render" controls playsinline preload="metadata" width="832" style="max-width: 100%; height: auto;" src="../evidence/public_data/edenlive/cryo-crossing-base.mp4"></video>
+<video aria-label="EdenLive 5B Cryo Crossing" controls playsinline preload="metadata" width="832" style="max-width: 100%; height: auto;" src="../evidence/public_data/edenlive/cryo-crossing-base.mp4"></video>
 
-![Frames 1, 13 and 25 of Cryo Crossing from HFTrainer and the upstream renderer](evidence/public_data/edenlive/cryo.jpg)
+The upstream prompt describes a volcanic cavern, glowing lava and a first-person cryo-blaster. Both renderers use the supplied cover and proxy recording. The preview contains frames 1, 13 and 25. Both videos preserve the camera framing, lava field and timing of the cyan discharge. Fine textures and the shape of the discharge differ. [Exact prompt and settings](evidence/public_data/edenlive/cryo-crossing-run.json) · [Source inputs](https://github.com/VAST-AI-Research/EdenLive/tree/2ea01626e6eaa32592a3b466d99d9739ceca35b0/examples/samples/cryo-crossing) · [Frame sheet](evidence/public_data/edenlive/cryo.jpg)
 
-**CREMA-D, held-out actor 1005.** “A person speaks with a neutral expression.” Both checkpoints used seed 42, eight steps and the same grayscale proxy and color reference. The first frame shows the speaker. Subsequent frames have severe color blocks and lose recognizable facial detail. This short run demonstrates an optimizer update and checkpoint reuse. The generated clips have poor visual quality. [Base video](evidence/public_data/edenlive/base.mp4) · [Step-20 video](evidence/public_data/edenlive/trained.mp4) · [Upstream base video](evidence/public_data/edenlive/official-preview.mp4)
+**CREMA-D, held-out actor 1005** · [Play base MP4](https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@b826efe6336b6756d2e301b6e1f328703047d072/docs/en/models/evidence/public_data/edenlive/base.mp4) · [Play step-20 MP4](https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@b826efe6336b6756d2e301b6e1f328703047d072/docs/en/models/evidence/public_data/edenlive/trained.mp4) · [Play upstream base MP4](https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@b826efe6336b6756d2e301b6e1f328703047d072/docs/en/models/evidence/public_data/edenlive/official-preview.mp4)
 
-![Held-out speech clip rendered with base and step-20 weights](evidence/public_data/edenlive/contact.jpg)
+<video aria-label="EdenLive 5B CREMA-D base" controls playsinline preload="metadata" width="256" style="max-width: 100%; height: auto;" src="../evidence/public_data/edenlive/base.mp4"></video>
+<video aria-label="EdenLive 5B CREMA-D step 20" controls playsinline preload="metadata" width="256" style="max-width: 100%; height: auto;" src="../evidence/public_data/edenlive/trained.mp4"></video>
+
+“A person speaks with a neutral expression.” Both checkpoints used seed 42, eight steps and the same grayscale proxy and color reference. The first frame shows the speaker. Subsequent frames have severe color blocks and lose recognizable facial detail. This short run demonstrates an optimizer update and checkpoint reuse. The generated clips have poor visual quality. The frame sheet shows proxy input, base and step-20 output from top to bottom, and zero-based frames 0, 4 and 8 from left to right. [Frame sheet](evidence/public_data/edenlive/contact.jpg)
 
 ## Limitations
 

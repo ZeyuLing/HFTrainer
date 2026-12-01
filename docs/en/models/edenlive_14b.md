@@ -71,15 +71,18 @@ Strict shape and parameter-name checks matched all 1,304 denoiser tensors, 520 C
 
 ## Demos
 
-**Cryo Crossing.** The native base and the independently installed VAST implementation rendered 25 frames at 832 × 480, 16 fps, with 40 UniPC steps, guidance 3, seed 42 and an empty negative prompt. Both used the same crop of the official cover image and the same proxy frames from the 24 fps recording. The lava cavern, distant arch and ice effect align across the sampled frames. Pre-encoding RGB RMSE on [0, 1] was 0.01976 (PSNR 34.09 dB). [Official input](https://github.com/VAST-AI-Research/EdenLive/tree/2ea01626e6eaa32592a3b466d99d9739ceca35b0/examples/samples/cryo-crossing) · [Native video](evidence/public_data/edenlive_14b/cryo-base.mp4) · [Upstream video](evidence/public_data/edenlive_14b/cryo-official.mp4) · [Per-frame measurements](evidence/public_data/edenlive_14b/comparison.json)
+**Cryo Crossing** · [Play HFTrainer MP4](https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@b826efe6336b6756d2e301b6e1f328703047d072/docs/en/models/evidence/public_data/edenlive_14b/cryo-base.mp4) · [Play upstream MP4](https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@b826efe6336b6756d2e301b6e1f328703047d072/docs/en/models/evidence/public_data/edenlive_14b/cryo-official.mp4)
 
-<video aria-label="EdenLive 14B Cryo Crossing render" controls playsinline preload="metadata" width="832" style="max-width: 100%; height: auto;" src="../evidence/public_data/edenlive_14b/cryo-base.mp4"></video>
+<video aria-label="EdenLive 14B Cryo Crossing" controls playsinline preload="metadata" width="832" style="max-width: 100%; height: auto;" src="../evidence/public_data/edenlive_14b/cryo-base.mp4"></video>
 
-![Native and upstream Cryo Crossing frames 1, 13 and 25](evidence/public_data/edenlive_14b/cryo.jpg)
+The native base and the independently installed VAST implementation rendered 25 frames at 832 × 480, 16 fps, with 40 UniPC steps, guidance 3, seed 42 and an empty negative prompt. Both used the same crop of the official cover image and the same proxy frames from the 24 fps recording. The lava cavern, distant arch and ice effect align across the sampled frames. Pre-encoding RGB RMSE on [0, 1] was 0.01976 (PSNR 34.09 dB). [Official input](https://github.com/VAST-AI-Research/EdenLive/tree/2ea01626e6eaa32592a3b466d99d9739ceca35b0/examples/samples/cryo-crossing) · [Per-frame measurements](evidence/public_data/edenlive_14b/comparison.json) · [Frame sheet](evidence/public_data/edenlive_14b/cryo.jpg)
 
-**CREMA-D, held-out actor 1005.** The base and step-20 exports rendered the same grayscale proxy and first color frame with eight sampling steps. In this clip the base loses facial detail and develops block artifacts. The step-20 render keeps a more recognizable face and backdrop, with visible blur and blocks late in the clip. This example and the eight-clip validation set establish short-run behavior only. [Base video](evidence/public_data/edenlive_14b/base.mp4) · [Step-20 video](evidence/public_data/edenlive_14b/trained.mp4)
+**CREMA-D, held-out actor 1005** · [Play base MP4](https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@b826efe6336b6756d2e301b6e1f328703047d072/docs/en/models/evidence/public_data/edenlive_14b/base.mp4) · [Play step-20 MP4](https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@b826efe6336b6756d2e301b6e1f328703047d072/docs/en/models/evidence/public_data/edenlive_14b/trained.mp4)
 
-![Base and fine-tuned CREMA-D frames 1, 5 and 9](evidence/public_data/edenlive_14b/crema.jpg)
+<video aria-label="EdenLive 14B CREMA-D base" controls playsinline preload="metadata" width="256" style="max-width: 100%; height: auto;" src="../evidence/public_data/edenlive_14b/base.mp4"></video>
+<video aria-label="EdenLive 14B CREMA-D step 20" controls playsinline preload="metadata" width="256" style="max-width: 100%; height: auto;" src="../evidence/public_data/edenlive_14b/trained.mp4"></video>
+
+The base and step-20 exports rendered the same grayscale proxy and first color frame with eight sampling steps. In this clip the base loses facial detail and develops block artifacts. The step-20 render keeps a more recognizable face and backdrop, with visible blur and blocks late in the clip. This example and the eight-clip validation set establish short-run behavior only. [Frame sheet](evidence/public_data/edenlive_14b/crema.jpg)
 
 ## Limitations
 
