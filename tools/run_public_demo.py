@@ -12,6 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TASK_DATA = {
+    "edenlive": "crema_d_mini",
     "vit": "beans",
     "llama": "wikitext2",
     "sd15": "smithsonian_butterflies",
@@ -134,6 +135,20 @@ def prepare_video_features(model, checkpoint, data):
             marker.touch()
 
 
+def prepare_edenlive_base():
+    from huggingface_hub import snapshot_download
+    from hftrainer.models.edenlive.checkpoint import official_manifest
+    from tools.validation.export_edenlive import export
+
+    revision = "4efc2c4c33af7863f6048e36c2bceb2c30bfae97"
+    output = ROOT / "checkpoints/hftrainer/edenlive" / revision
+    if not output.exists():
+        upstream = snapshot_download("VAST-AI/EdenLive", revision=revision,
+                                     allow_patterns=list(official_manifest()))
+        export(upstream, output)
+    return output
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model", choices=TASK_DATA)
@@ -144,9 +159,15 @@ def main():
     parser.add_argument("--prepare-only", action="store_true")
     args = parser.parse_args()
     os.chdir(ROOT)
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
     data = download_dataset(TASK_DATA[args.model])
     if args.checkpoint:
         checkpoint = args.checkpoint.expanduser().resolve(strict=True)
+    elif args.model == "edenlive" and args.model not in json.loads(
+        (ROOT / "configs/pretrained/checkpoints.json").read_text()
+    ):
+        checkpoint = prepare_edenlive_base()
     else:
         from huggingface_hub import snapshot_download
 
@@ -160,6 +181,9 @@ def main():
                 local_dir=ROOT / record["local_dir"],
             )
         ).resolve()
+    if args.model == "edenlive":
+        from tools.validation.edenlive_public import prepare
+        prepare(checkpoint, data, data / ".cache/edenlive")
     if args.model in {"minimax_h3", "ltx_video"}:
         prepare_video_features(args.model, checkpoint, data)
     if not args.prepare_only:

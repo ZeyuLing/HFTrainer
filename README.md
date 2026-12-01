@@ -60,7 +60,7 @@ not only documented as a convention.
 | [LTX-Video 2.5 Dev](docs/en/models/ltx_video_2_5.md) | Video + audio | CREMA-D audio-video | 20-step LoRA; independent official base comparison |
 | [MiniMax-H3 Base](docs/en/models/minimax_h3.md) | Video + audio | CREMA-D audio-video | 20-step LoRA; independent official T2VA comparison |
 
-In progress: [MAGI-2 Preview 114B](docs/en/models/magi2_preview.md).
+Under validation: [EdenLive 5B bidirectional](docs/en/models/edenlive.md) and [MAGI-2 Preview 114B](docs/en/models/magi2_preview.md).
 
 “Reference aligned” refers to isolated development-time numerical checks. The
 reference packages are not installed as product dependencies and are not

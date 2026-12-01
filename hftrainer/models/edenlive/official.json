@@ -1,0 +1,42 @@
+{
+  "dit-5b-bidir/config.json": {
+    "size": 450,
+    "digest": "33ccb29ceb2fdcd82c9dda77029259cb49d7e707"
+  },
+  "dit-5b-bidir/diffusion_pytorch_model.safetensors": {
+    "size": 20049567232,
+    "digest": "48b9bc68ed806196fc73f37993eec5bfe57e77bbbda120ce4cf7d8c31f5449f5"
+  },
+  "umt5/text_encoder/config.json": {
+    "size": 855,
+    "digest": "ab4a73bce055c6e32e66133032dcb3adfb26ee8d"
+  },
+  "umt5/text_encoder/model.safetensors": {
+    "size": 11361851224,
+    "digest": "accacb722db35bffffd823d8a610fe224b5e0a1f624f0e21d5d34efd5455bb7d"
+  },
+  "vae-5b/Wan2.2_VAE.pth": {
+    "size": 2818839170,
+    "digest": "20eb789667fa5e60e7516bf509512f6cb61f01b0aa0695eadaea930c13892b36"
+  },
+  "vae-5b/config.json": {
+    "size": 1674,
+    "digest": "d2379249e30b4e0c2dab0bf5ce54613ac633e45a"
+  },
+  "vision-encoder/backbone/config.json": {
+    "size": 745,
+    "digest": "ab2a8b183fd4fd5213e9898a7f499c7c857b1a86"
+  },
+  "vision-encoder/projection.safetensors": {
+    "size": 1220969504,
+    "digest": "cfa99b6b80d525bde4d8f000be4918a3bb03eefde2f7caeb3604307b36533c07"
+  },
+  "umt5/tokenizer/spiece.model": {
+    "size": 4548313,
+    "digest": "e3909a67b780650b35cf529ac782ad2b6b26e6d1f849d3fbb6a872905f452458"
+  },
+  "umt5/tokenizer/tokenizer_config.json": {
+    "size": 61758,
+    "digest": "09d434f9457238f697f4c208aab47f58caa15bfe"
+  }
+}

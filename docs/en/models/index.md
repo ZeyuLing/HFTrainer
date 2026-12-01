@@ -15,6 +15,8 @@ Eight local implementations share a common release contract: a processed Hugging
 
 ## In progress
 
+[EdenLive 5B bidirectional](edenlive.md) completed 5B fine-tuning, checkpoint reload and a 1280 × 704 upstream inference comparison. Publication of the converted Hub checkpoint is pending.
+
 [MAGI-2 Preview 114B](magi2_preview.md) has a local latent denoiser and sampler.
 
 ## Read the evidence precisely

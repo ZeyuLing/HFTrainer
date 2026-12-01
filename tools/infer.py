@@ -45,7 +45,7 @@ def parse_args(argv: list[str] | None = None):
     parser.add_argument('--revision', help='Pinned Hub revision for --model')
     parser.add_argument('--checkpoint', help='Optional HFTrainer checkpoint file or directory')
     parser.add_argument('--prompt', help='Text prompt for generation tasks')
-    parser.add_argument('--input', help='Input image for classification')
+    parser.add_argument('--input', help='Input image for classification or proxy video for EdenLive')
     parser.add_argument('--output', help='Output image or video path')
     parser.add_argument('--num-steps', type=int, help='Number of denoising steps')
     parser.add_argument('--num-samples', type=int, default=1)
@@ -55,7 +55,7 @@ def parse_args(argv: list[str] | None = None):
     parser.add_argument('--negative-prompt')
     parser.add_argument('--image', action='append', default=[], help='Repeatable conditioning image')
     parser.add_argument('--mode', choices=('t2va', 'fl2va', 'ref2va'))
-    parser.add_argument('--first-frame', help='MiniMax-H3 first-frame condition')
+    parser.add_argument('--first-frame', help='First-frame image for MiniMax-H3 or EdenLive')
     parser.add_argument('--last-frame', help='MiniMax-H3 last-frame condition')
     parser.add_argument(
         '--reference-image',
@@ -414,7 +414,13 @@ def _run_multimodal_to_audio_video(pipeline, args):
     return {'videos': result.videos, 'audio': result.audio, 'output_path': output}
 
 
+def _run_proxy_to_video(pipeline, args):
+    from hftrainer.pipelines.edenlive.media import run_cli
+    return run_cli(pipeline, args)
+
+
 _TASK_RUNNERS = {
+    'proxy_to_video': _run_proxy_to_video,
     'image_classification': _run_image_classification,
     'text_generation': _run_text_generation,
     'text_to_image': _run_text_to_image,

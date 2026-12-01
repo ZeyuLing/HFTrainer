@@ -5,6 +5,7 @@ from pathlib import Path
 
 
 IMPLEMENTATIONS = {
+    'edenlive',
     'llama',
     'dmd',
     'ltx_video',
@@ -17,6 +18,7 @@ IMPLEMENTATIONS = {
 }
 
 BUNDLE_OWNERS = {
+    'edenlive': ('EdenLiveBundle', 'hftrainer.models.edenlive.bundle'),
     'llama': ('LlamaBundle', 'hftrainer.models.llama.bundle'),
     'dmd': ('DMDBundle', 'hftrainer.models.dmd.bundle'),
     'ltx_video': ('LTXVideoBundle', 'hftrainer.models.ltx_video.bundle'),
@@ -29,6 +31,7 @@ BUNDLE_OWNERS = {
 }
 
 COMPONENT_OWNERS = {
+    'EdenLiveTransformer': 'hftrainer.models.edenlive.network.transformer',
     'AutoencoderKL': 'hftrainer.models.sd15.network.vae',
     'AutoencoderKLWan': 'hftrainer.models.wan.network.vae',
     'CLIPTextModel': 'hftrainer.models.sd15.network.clip',

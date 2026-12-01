@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 
 FAMILIES = {
+    "edenlive": ("EdenLiveBundle", "EdenLivePipeline", "proxy_to_video", "hftrainer.pipelines.edenlive"),
     "vit": (
         "ViTBundle",
         "ClassificationPipeline",
@@ -116,6 +117,9 @@ def config_from_pretrained(model, *, revision=None, device=None):
     elif family == "ltx_video":
         import hftrainer.models.ltx_video
         import hftrainer.pipelines.ltx_video
+    elif family == "edenlive":
+        import hftrainer.models.edenlive
+        import hftrainer.pipelines.edenlive
     elif family == "minimax_h3":
         import hftrainer.models.minimax_h3
         import hftrainer.pipelines.minimax_h3  # noqa: F401 — registers the local implementation
@@ -125,6 +129,8 @@ def config_from_pretrained(model, *, revision=None, device=None):
     if family == "minimax_h3":
         # Place complete components sequentially; all weights remain local.
         pipeline_cfg["cpu_offload_device"] = device
+    elif family == "edenlive":
+        model_cfg = dict(type=bundle, root=str(root), device=device, dtype="bfloat16")
     elif family == "wan":
         model_cfg["shared_pretrained_kwargs"] = {"torch_dtype": "bf16"}
     elif family == "ltx_video":

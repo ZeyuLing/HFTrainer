@@ -69,3 +69,7 @@ The Preview denoiser, latent layout and flow sampler under
 `hftrainer/models/magi2_preview/` adapt Apache-2.0 SandAI source. See the
 [provenance](hftrainer/models/magi2_preview/UPSTREAM.md) and
 [license](hftrainer/models/magi2_preview/LICENSE.apache-2.0).
+
+## EdenLive
+
+The 5B offline renderer incorporates Apache-2.0 code from VAST, Wan2.2 and Hugging Face Transformers. The visual backbone and projection weights carry Meta's DINOv3 license. Exported media checkpoints include the separate component license and notice. See the [pinned sources](hftrainer/models/edenlive/UPSTREAM.md).

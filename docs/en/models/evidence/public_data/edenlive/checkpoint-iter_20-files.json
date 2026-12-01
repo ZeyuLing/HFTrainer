@@ -1,0 +1,26 @@
+{
+  "meta.pt": {
+    "size": 980,
+    "sha256": "0da740081871e4ea2f411a2def522d7847745defa93d14a863a6f960f0ccb21c"
+  },
+  "optimizer.bin": {
+    "size": 35914518,
+    "sha256": "dd54e93626e26f19d823ef9c0e92d2f8c48fbe919ae794199acc5ef0155e2215"
+  },
+  "model.pt": {
+    "size": 10025022594,
+    "sha256": "8c0de102e8ef3f9febb663b43c500e1def9f77e1dc78c97c60c8b8b7496262d3"
+  },
+  "random_states_0.pkl": {
+    "size": 14408,
+    "sha256": "376f45590eedb9cdf0d65eb37eb350cf333876268de16697e1950f6c0d978264"
+  },
+  "model.safetensors": {
+    "size": 10024825944,
+    "sha256": "949df62dacb71a286cbed35985e4c689a569b07c39a844c59a2c0ca1a3f912bb"
+  },
+  "custom_checkpoint_0.pkl": {
+    "size": 1696,
+    "sha256": "831bf4e86a72c22550fbcc0a65b840a144429a5339352ad236f1a446a63f9a26"
+  }
+}

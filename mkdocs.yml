@@ -27,6 +27,7 @@ nav:
   - LoRA: lora.md
   - Models:
     - Overview: models/index.md
+    - EdenLive 5B: models/edenlive.md
     - ViT classification: models/vit.md
     - LLaMA causal LM: models/llama.md
     - Stable Diffusion 1.5: models/sd15.md

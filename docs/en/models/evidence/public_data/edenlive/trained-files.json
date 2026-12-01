@@ -1,0 +1,66 @@
+{
+  "edenlive.json": {
+    "size": 301,
+    "sha256": "0aed457f07241cb93b5218f226cb023d908db6848c237b7b40ae7946d8164022"
+  },
+  "transformer.json": {
+    "size": 357,
+    "sha256": "6a170c895535dfaff4ace9205b81b7095d09636eb673a2dc809f61f4551b53d5"
+  },
+  "transformer.safetensors": {
+    "size": 10024825912,
+    "sha256": "6b11b7963a47be3da8a4fbfa3a9cf3de66c8f258a1d201124bd034b02c63cb83"
+  },
+  "DINOv3-NOTICE.md": {
+    "size": 514,
+    "sha256": "6c4065c7cab1597e9d77f2cf2ac1f2eb55c7ebfa8bbc4ef9036b64f8c251317d"
+  },
+  "config.json": {
+    "size": 174,
+    "sha256": "ae6b22724036dfb2320b7e5315b346c8f912ec09f6e1a5ce33f7b938c6eab9b1"
+  },
+  "DINOv3-LICENSE.md": {
+    "size": 7503,
+    "sha256": "25d122eb8f5b880fd23c736fb6ea8018ee45c12237e00b8a86d14c653904999e"
+  },
+  "NOTICE": {
+    "size": 2283,
+    "sha256": "fbbdd844b7454780864fd4cfc8c78ef866a3af75f0a1a66001f0e611af7a1c22"
+  },
+  "LICENSE": {
+    "size": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  "vae-5b/Wan2.2_VAE.pth": {
+    "size": 2818839170,
+    "sha256": "20eb789667fa5e60e7516bf509512f6cb61f01b0aa0695eadaea930c13892b36"
+  },
+  "vae-5b/config.json": {
+    "size": 1674,
+    "sha256": "dbb1cb59373b2816a7c58d8ac3e602cff400a5f52f2f784dd94f60aba493ad92"
+  },
+  "vision-encoder/projection.safetensors": {
+    "size": 1220969504,
+    "sha256": "cfa99b6b80d525bde4d8f000be4918a3bb03eefde2f7caeb3604307b36533c07"
+  },
+  "umt5/tokenizer/tokenizer_config.json": {
+    "size": 61758,
+    "sha256": "1d8d2a216bf8e70ac15b7ddcea566c4dd0433c024b39a58ca5e4c66bd78defbd"
+  },
+  "umt5/tokenizer/spiece.model": {
+    "size": 4548313,
+    "sha256": "e3909a67b780650b35cf529ac782ad2b6b26e6d1f849d3fbb6a872905f452458"
+  },
+  "umt5/text_encoder/model.safetensors": {
+    "size": 11361851224,
+    "sha256": "accacb722db35bffffd823d8a610fe224b5e0a1f624f0e21d5d34efd5455bb7d"
+  },
+  "umt5/text_encoder/config.json": {
+    "size": 855,
+    "sha256": "a2bcb24699f6c009a2427432bdd483ef8b2b42a712abc9503759cdc77d171f07"
+  },
+  "vision-encoder/backbone/config.json": {
+    "size": 745,
+    "sha256": "135ecd23e34a70b6fbed8b083fdecb319b7e3a54e3d849258bbe4ddcf1783bb5"
+  }
+}

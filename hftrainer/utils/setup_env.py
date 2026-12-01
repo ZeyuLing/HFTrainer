@@ -54,6 +54,11 @@ _BUILTIN_METHOD_MODULES = (
     'hftrainer.models.magi2_preview.bundle',
     'hftrainer.trainers.magi2_preview.trainer',
     'hftrainer.pipelines.magi2_preview.pipeline',
+    # Static-prompt proxy-to-video rendering
+    'hftrainer.models.edenlive.bundle',
+    'hftrainer.trainers.edenlive.trainer',
+    'hftrainer.pipelines.edenlive.pipeline',
+    'hftrainer.datasets.edenlive',
     # StyleGAN2
     'hftrainer.models.stylegan2.network',
     'hftrainer.models.stylegan2.bundle',

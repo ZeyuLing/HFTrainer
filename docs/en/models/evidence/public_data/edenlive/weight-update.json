@@ -1,0 +1,12 @@
+{
+  "proj_out.weight": {
+    "total": 589824,
+    "changed": 104221,
+    "max_change": 0.00101470947265625
+  },
+  "patch_embedding.bias": {
+    "total": 3072,
+    "changed": 691,
+    "max_change": 0.000457763671875
+  }
+}
