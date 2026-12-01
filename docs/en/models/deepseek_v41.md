@@ -16,7 +16,7 @@ The 40-layer backbone includes the causal encoder and decoder, CSA2, routed expe
 | --- | --- | --- | --- |
 | DeepSeek-V4.1-Flash, autoregressive | [`314113f8a7dadb388215396ba5fbee2c610a04d6`](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/tree/314113f8a7dadb388215396ba5fbee2c610a04d6) | [Full training](https://github.com/ZeyuLing/HFTrainer/blob/main/configs/public_data/deepseek_v41.py) · [LoRA](https://github.com/ZeyuLing/HFTrainer/blob/main/configs/deepseek_v41/train_lora.py) | Public · [ZeyuLing/HFTrainer-DeepSeek-V4.1-Flash](https://huggingface.co/ZeyuLing/HFTrainer-DeepSeek-V4.1-Flash) · [`3776c0f749fd8801d8bac1e6952391f352eb9882`](https://huggingface.co/ZeyuLing/HFTrainer-DeepSeek-V4.1-Flash/tree/3776c0f749fd8801d8bac1e6952391f352eb9882) |
 
-The separately released [Flash-1017 checkpoint](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) has its own weights. All measurements below use the original Flash revision in the table.
+The [Flash-1017 release](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/tree/08c8657f02291e11b6f6b63e0e16014f8e748518) has the same configuration, index, tokenizer files and all 96,085 tensor names, shapes and storage types. Its 48 weight payloads and chat template differ. The public converter pins the original Flash payloads. All training and generation measurements below use that original revision.
 
 ## Setup
 
@@ -61,6 +61,17 @@ python tools/run_public_demo.py deepseek_v41 --mode vision-offload \
   --checkpoint checkpoints/hftrainer/deepseek_v41/base --work-dir /path/to/local/nvme/vision-run
 ```
 
+To reproduce the recorded one-step Beans execution check, prepare the pinned data and run the normal training entry point with the exact overrides:
+
+```bash
+python tools/run_public_demo.py deepseek_v41 --mode vision --prepare-only
+export HFTRAINER_CHECKPOINT=checkpoints/hftrainer/deepseek_v41/base
+export HFTRAINER_BANK_SCRATCH=/path/to/local/nvme/scratch
+python tools/train.py configs/deepseek_v41/train_vision_offload.py \
+  --work-dir /path/to/local/nvme/beans-run --cfg-options train_cfg.max_iters=1 \
+  default_hooks.checkpoint.interval=1 train_dataloader.shuffle=False
+```
+
 ## Infer
 
 ```bash
@@ -80,7 +91,9 @@ On one NVIDIA H200 with PyTorch 2.6.0a0, the WikiText-2 LoRA recipe completed 20
 
 [Per-step loss, learning rates, source revisions, merge checks and evaluation](evidence/public_data/deepseek_v41_training.json).
 
-On the first two nonempty held-out WikiText lines (167 predicted tokens total, independently truncated to 256), base and post-LoRA perplexities were 2.4514 and 2.5233, respectively.
+The official-weight Beans run completed one full SGD update on the first training image, labeled `angular leaf spot`. The example contained 1,521 image patches and 217 input tokens, with four supervised label and turn-ending tokens. Its cross-entropy was 1.0569324493.
+
+On the first 128 nonempty WikiText validation lines, independently truncated to 256 tokens, the base scored NLL 1.942645 and perplexity 6.977180. After 20 LoRA updates the scores were 1.972721 and 7.190215. Both evaluations used the same 13,007 shifted targets, independently checked against the pinned tokenizer. The earlier two-line check (167 targets) also showed higher post-LoRA perplexity, 2.5233 versus 2.4514.
 
 All 96,085 official tensor headers were checked. Representative FP4 expert, FP8 linear and Engram blocks matched the reference decoder. A reduced-width multimodal test checks optimizer updates to the router-selected experts, Engram table, vision encoder, projector, attention and language head. [Checkpoint audit](https://github.com/ZeyuLing/HFTrainer/blob/main/docs/validation/deepseek_v41_checkpoint.json).
 

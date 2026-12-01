@@ -16,7 +16,7 @@ The local backbone owns the gated delta network, interleaved rotary embeddings, 
 | --- | --- | --- | --- |
 | Qwen3.8-27B, autoregressive | [`37561816e66b5b9153b1b64c10968c18c1e6f4a0`](https://huggingface.co/Qwen/Qwen3.8-27B/tree/37561816e66b5b9153b1b64c10968c18c1e6f4a0) | [Full training](https://github.com/ZeyuLing/HFTrainer/blob/main/configs/public_data/qwen3_8.py) · [LoRA](https://github.com/ZeyuLing/HFTrainer/blob/main/configs/qwen3_8/train_lora.py) | Public · [ZeyuLing/HFTrainer-Qwen3.8-27B](https://huggingface.co/ZeyuLing/HFTrainer-Qwen3.8-27B) · [`9a088a29fe832d5c48a2b5700ca9d581b2c79528`](https://huggingface.co/ZeyuLing/HFTrainer-Qwen3.8-27B/tree/9a088a29fe832d5c48a2b5700ca9d581b2c79528) |
 
-The measurements on this card cover the BF16 27B checkpoint pinned above. Upstream also publishes [27B-FP8](https://huggingface.co/Qwen/Qwen3.8-27B-FP8), [Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next), [2.4T-A95B](https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B) and FP8 editions of both larger architectures. These releases have separate weights and no validation record on this card.
+The measurements on this card cover the BF16 27B checkpoint pinned above. Upstream also publishes [27B-FP8](https://huggingface.co/Qwen/Qwen3.8-27B-FP8), [Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next), [2.4T-A95B](https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B) and FP8 editions of both larger architectures. The network reads the dense layer schedule and dimensions from the configuration. Compatible native full and merged exports can be retrained and reloaded. The FP8 release requires a quantized weight loader, while Flash-Next and 2.4T-A95B declare different model types. The public converter pins the BF16 27B release.
 
 ## Setup
 

@@ -200,7 +200,21 @@
           }
         },
         "source_shards_hardlinked": 48,
-        "trained_contains_symlinks": false
+        "trained_contains_symlinks": false,
+        "saved_adapter_schema": {
+          "components": [
+            "__hftrainer_meta__",
+            "model"
+          ],
+          "key_count": 176,
+          "lora_a": 88,
+          "lora_b": 88,
+          "element_count": 26574848,
+          "dtypes": {
+            "torch.bfloat16": 176
+          },
+          "schema_sha256": "3092981b9aa0cec8b6a3794290fbe3c66d0c273cdb7e7e2f504b13131d3569c0"
+        }
       },
       "heldout_2": {
         "protocol": "First 2 nonempty validation lines; independently truncate to 256 tokens, include EOS when space permits; token-weighted shifted NLL; BF16 autocast.",
@@ -258,7 +272,440 @@
             "max_process_tree_rss_mib": 40855.5
           }
         }
+      },
+      "heldout_128": {
+        "protocol": "First 128 nonempty validation lines; independently truncate to 256 tokens, include EOS when space permits; token-weighted shifted NLL; BF16 autocast.",
+        "seed": 42,
+        "base": {
+          "nll": 1.9426448111201613,
+          "perplexity": 6.977179912379297,
+          "predicted_tokens": 13007,
+          "samples": 128
+        },
+        "trained": {
+          "nll": 1.9727210621807405,
+          "perplexity": 7.19021491553152,
+          "predicted_tokens": 13007,
+          "samples": 128
+        },
+        "seconds_including_model_load": 8642.417602777481,
+        "seconds_to_load_step20_after_base": 4310.521347999573
+      },
+      "heldout_tokenization": {
+        "protocol_rows": 128,
+        "shifted_targets": 13007,
+        "first_two_shifted_targets": 167,
+        "min_targets": 6,
+        "median_targets": 94,
+        "max_targets": 255,
+        "sha256_raw_validation": "3f72579ee36bd34cd4e2070886d71a4d2c749c4e91136732dde2981ca669b1b7",
+        "native_rust_tokenization_identical": true
       }
+    },
+    "vision": {
+      "dataset": "ZeyuLing/hftrainer_beans",
+      "dataset_revision": "712f72df3166cf40eacae68df26330f7096b0685",
+      "source_archive_sha256": "0b645b72b428af0c166611e11bce4030b0afe405b62cda7b5d7c4cc815b1d117",
+      "config": "configs/deepseek_v41/train_vision_offload.py",
+      "overrides": {
+        "train_cfg.max_iters": 1,
+        "default_hooks.checkpoint.interval": 1,
+        "train_dataloader.shuffle": false
+      },
+      "optimizer": "SGD",
+      "seed": 42,
+      "batch_size": 1,
+      "total_parameters": 748979922544,
+      "optimizer_parameters": 748936406128,
+      "steps": [
+        {
+          "step": 1,
+          "loss": 1.0569324493408203,
+          "lr": 0.00019999999494757503
+        }
+      ],
+      "tensorboard_event_sha256": "b70a3517e326d87278afed56bdc9d3b6b5350024e7f523a5bd857a5b08cab20f",
+      "source_sample": {
+        "data_repo": "ZeyuLing/hftrainer_beans",
+        "data_revision": "712f72df3166cf40eacae68df26330f7096b0685",
+        "manifest_sha256": "1311bcb3628f189648bc7b28ecf25d6dbf490386199eb18f3c1eb827fe6c4654",
+        "split": "train",
+        "index": 0,
+        "shuffle": false,
+        "image": "angular_leaf_spot/00000.jpg",
+        "image_sha256": "581604b273ba420fb821f558c036ccfcdffa128b80c688e5c46288b4482ab534",
+        "prompt": "Classify the bean leaf in the image. Answer with one label: angular leaf spot, bean rust, or healthy.",
+        "target": "angular leaf spot",
+        "input_ids": [
+          0,
+          128803,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          129264,
+          271,
+          9173,
+          2196,
+          270,
+          42694,
+          16319,
+          295,
+          270,
+          4609,
+          16,
+          9361,
+          418,
+          834,
+          8715,
+          28,
+          28830,
+          16319,
+          9917,
+          14,
+          42694,
+          29796,
+          14,
+          469,
+          8112,
+          16,
+          128804,
+          128822,
+          13205,
+          16319,
+          9917,
+          1
+        ],
+        "supervised_before_shift": [
+          13205,
+          16319,
+          9917,
+          1
+        ],
+        "tensor_shapes": {
+          "input_ids": [
+            217
+          ],
+          "attention_mask": [
+            217
+          ],
+          "labels": [
+            217
+          ],
+          "vision_token_types": [
+            1,
+            217
+          ],
+          "pixel_values": [
+            1521,
+            3,
+            14,
+            14
+          ],
+          "image_grid_hws": [
+            1,
+            2
+          ]
+        }
+      },
+      "decode_checks": [
+        {
+          "kind": "expert",
+          "name": "layers.0.ffn.experts.0.w1.weight",
+          "shard": "model-00003-of-00048.safetensors",
+          "source_dtype": "I8",
+          "first_row": 0,
+          "shape": [
+            17,
+            5120
+          ],
+          "cpu_bf16_sha256": "2175c94b1cc066120220083da6d52446888d99fe2da6313745f15950722f271c",
+          "cuda_bf16_sha256": "2175c94b1cc066120220083da6d52446888d99fe2da6313745f15950722f271c"
+        },
+        {
+          "kind": "expert",
+          "name": "layers.0.ffn.experts.0.w1.weight",
+          "shard": "model-00003-of-00048.safetensors",
+          "source_dtype": "I8",
+          "first_row": 17,
+          "shape": [
+            17,
+            5120
+          ],
+          "cpu_bf16_sha256": "2528d04c578ea005688027955d1da98e6695b6e3748c3455ff20276a52e8b4f1",
+          "cuda_bf16_sha256": "2528d04c578ea005688027955d1da98e6695b6e3748c3455ff20276a52e8b4f1"
+        },
+        {
+          "kind": "expert",
+          "name": "layers.0.ffn.experts.0.w1.weight",
+          "shard": "model-00003-of-00048.safetensors",
+          "source_dtype": "I8",
+          "first_row": 34,
+          "shape": [
+            17,
+            5120
+          ],
+          "cpu_bf16_sha256": "d39ba1068cd56d9159faa48214dea27b9ccc0709f552866510c43c8d2bdbf9e1",
+          "cuda_bf16_sha256": "d39ba1068cd56d9159faa48214dea27b9ccc0709f552866510c43c8d2bdbf9e1"
+        },
+        {
+          "kind": "attention",
+          "name": "layers.0.attn.wkv.weight",
+          "shard": "model-00003-of-00048.safetensors",
+          "source_dtype": "F8_E4M3",
+          "first_row": 0,
+          "shape": [
+            17,
+            5120
+          ],
+          "cpu_bf16_sha256": "48b825385abe1588eddbf59803dc902bba635872580a8c6198d103288f69033c",
+          "cuda_bf16_sha256": "48b825385abe1588eddbf59803dc902bba635872580a8c6198d103288f69033c"
+        },
+        {
+          "kind": "attention",
+          "name": "layers.0.attn.wkv.weight",
+          "shard": "model-00003-of-00048.safetensors",
+          "source_dtype": "F8_E4M3",
+          "first_row": 17,
+          "shape": [
+            17,
+            5120
+          ],
+          "cpu_bf16_sha256": "793e6f3aa5bfe30aa44322e3590409fe742255ac9468f159e5a935215d27bfae",
+          "cuda_bf16_sha256": "793e6f3aa5bfe30aa44322e3590409fe742255ac9468f159e5a935215d27bfae"
+        },
+        {
+          "kind": "attention",
+          "name": "layers.0.attn.wkv.weight",
+          "shard": "model-00003-of-00048.safetensors",
+          "source_dtype": "F8_E4M3",
+          "first_row": 34,
+          "shape": [
+            17,
+            5120
+          ],
+          "cpu_bf16_sha256": "4cf34fd89401e849d521f2f4290c9fad5e87bf09a4b0ee5aee44ba41f54ba70f",
+          "cuda_bf16_sha256": "4cf34fd89401e849d521f2f4290c9fad5e87bf09a4b0ee5aee44ba41f54ba70f"
+        },
+        {
+          "kind": "engram",
+          "name": "layers.1.engram.embed.weight",
+          "shard": "model-00047-of-00048.safetensors",
+          "source_dtype": "F8_E4M3",
+          "first_row": 0,
+          "shape": [
+            17,
+            256
+          ],
+          "cpu_bf16_sha256": "70bdb309e8246e4515e71d302d93c88c2a599d470c2b5f7b3d478785b9b3e610",
+          "cuda_bf16_sha256": "70bdb309e8246e4515e71d302d93c88c2a599d470c2b5f7b3d478785b9b3e610"
+        },
+        {
+          "kind": "engram",
+          "name": "layers.1.engram.embed.weight",
+          "shard": "model-00047-of-00048.safetensors",
+          "source_dtype": "F8_E4M3",
+          "first_row": 17,
+          "shape": [
+            17,
+            256
+          ],
+          "cpu_bf16_sha256": "ba1180af0b29d3e6e20f62256af2c04e8bec089ecff0d27519a1749b44137ff5",
+          "cuda_bf16_sha256": "ba1180af0b29d3e6e20f62256af2c04e8bec089ecff0d27519a1749b44137ff5"
+        },
+        {
+          "kind": "engram",
+          "name": "layers.1.engram.embed.weight",
+          "shard": "model-00047-of-00048.safetensors",
+          "source_dtype": "F8_E4M3",
+          "first_row": 34,
+          "shape": [
+            17,
+            256
+          ],
+          "cpu_bf16_sha256": "51dbea9c606d2a6c485cb0726115aabd0934f1895844d13343a5ff225e3d1cc8",
+          "cuda_bf16_sha256": "51dbea9c606d2a6c485cb0726115aabd0934f1895844d13343a5ff225e3d1cc8"
+        }
+      ]
     }
   }
 }

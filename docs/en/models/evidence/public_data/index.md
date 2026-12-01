@@ -15,7 +15,7 @@ The original eight recipes use four downloadable public datasets and target 20 o
 | EdenLive 5B | CREMA-D grayscale proxy and color target | [Training CSV](edenlive/loss.csv) · [Held-out MSE](edenlive/heldout.json) | [Curve](edenlive/loss.png) |
 | EdenLive 14B | CREMA-D grayscale proxy and color target | [Training CSV](edenlive_14b/loss.csv) · [Held-out MSE](edenlive_14b/heldout.json) | [Curve](edenlive_14b/loss.png) |
 | Qwen3.8-27B | WikiText-2 and Beans | [JSON](qwen3_8_training.json) | [Curve](qwen3_8_loss.png) |
-| DeepSeek-V4.1-Flash | WikiText-2 | [JSON](deepseek_v41_training.json) | [Curve](deepseek_v41_loss.png) |
+| DeepSeek-V4.1-Flash | WikiText-2 and Beans | [JSON](deepseek_v41_training.json) | [Curve](deepseek_v41_loss.png) |
 
 [Checkpoint-only execution and media verification](execution_verification.json) records the produced files and LTX final-weight check.
 
