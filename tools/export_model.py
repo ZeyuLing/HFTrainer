@@ -24,6 +24,14 @@ def main(argv=None):
     from hftrainer.registry import MODEL_BUNDLES
     cfg = Config.fromfile(args.config, import_custom_modules=False)
     import_custom_modules(cfg)
+    source = cfg.model.get('from_pretrained')
+    if (args.checkpoint and cfg.model.type == 'DeepSeekV41Bundle' and isinstance(source, dict)
+            and source.get('model_type') == 'LocalOffloadedDeepSeekV41'):
+        from hftrainer.models.deepseek_v41.offload import export_full_training_checkpoint
+
+        export_full_training_checkpoint(source['pretrained_model_name_or_path'], args.checkpoint, output)
+        print(f'Exported {cfg.model.type} to {output.resolve()}')
+        return
     bundle = MODEL_BUNDLES.build(cfg.model)
     if args.checkpoint:
         bundle.load_training_checkpoint(args.checkpoint, strict=True)

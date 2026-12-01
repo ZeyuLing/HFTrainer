@@ -54,6 +54,8 @@ The single-process full SGD recipe places writable BF16 routed expert weights an
 export HFTRAINER_BANK_SCRATCH=/path/to/local/nvme/scratch
 python tools/run_public_demo.py deepseek_v41 --mode full-offload \
   --checkpoint checkpoints/hftrainer/deepseek_v41/base --work-dir /path/to/local/nvme/run
+python tools/run_public_demo.py deepseek_v41 --mode vision-offload \
+  --checkpoint checkpoints/hftrainer/deepseek_v41/base --work-dir /path/to/local/nvme/vision-run
 ```
 
 ## Infer
@@ -71,7 +73,7 @@ All 96,085 official tensor headers were checked. Representative FP4 expert, FP8 
 
 Two real 4×64 blocks from the official FP4 expert and FP8 attention weights matched an independent scalar reference for rounded outputs, input straight-through gradients and dense weight gradients. [Block-level comparison](https://github.com/ZeyuLing/HFTrainer/blob/main/docs/validation/deepseek_v41_linears.json).
 
-The official and local visual towers agreed exactly on the reduced-size patch test for both outputs and patch-input gradients. The local Engram mapping agreed with the reference on all 129,280 tokenizer IDs. [Component measurements](https://github.com/ZeyuLing/HFTrainer/blob/main/docs/validation/deepseek_v41_components.json).
+The official and local visual towers agreed exactly on the reduced-size patch test for both outputs and patch-input gradients. The local Engram mapping agreed on all 129,280 tokenizer IDs and on prefill and incremental decoding across image spans. A public carrot-image prompt matched the official processor on all 457 token IDs, 444 visual token types and every patch value in its 51×74 grid. [Component measurements](https://github.com/ZeyuLing/HFTrainer/blob/main/docs/validation/deepseek_v41_components.json).
 
 Full SGD with file-backed expert weights and sparse Engram gradients was exercised on a reduced-width model through the production trainer, one-step resume, native export and checkpoint-only inference. [Resume test](https://github.com/ZeyuLing/HFTrainer/blob/main/docs/validation/deepseek_v41_offload_resume.json).
 
@@ -79,7 +81,7 @@ Three image-conditioned updates on real Beans images were also checked with a re
 
 ## Demos
 
-Large-weight inference evidence is pending.
+On one Koala H200, the official base completed the held-out WikiText prefix `Homarus gammarus , known as the European lobster or common` with ` lobster, is a` (four greedy tokens). The large-model image and training evaluations are in progress.
 
 ## Limitations
 

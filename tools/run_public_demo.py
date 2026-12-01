@@ -160,7 +160,7 @@ def main():
     )
     parser.add_argument("--work-dir", help="Override training output directory")
     parser.add_argument("--prepare-only", action="store_true")
-    parser.add_argument("--mode", choices=("full", "lora", "vision", "full-offload"),
+    parser.add_argument("--mode", choices=("full", "lora", "vision", "full-offload", "vision-offload"),
                         help="Training recipe for Qwen3.8 and DeepSeek V4.1 (default: full)")
     args = parser.parse_args()
     os.chdir(ROOT)
@@ -169,9 +169,9 @@ def main():
     native_lm = args.model in {"qwen3_8", "deepseek_v41"}
     if args.mode and not native_lm:
         parser.error("--mode applies to qwen3_8 and deepseek_v41")
-    if args.mode == "full-offload" and args.model != "deepseek_v41":
-        parser.error("--mode full-offload requires deepseek_v41")
-    data = download_dataset("beans" if args.mode == "vision" else TASK_DATA[args.model])
+    if args.mode in {"full-offload", "vision-offload"} and args.model != "deepseek_v41":
+        parser.error("Disk-backed full training requires deepseek_v41")
+    data = download_dataset("beans" if args.mode in {"vision", "vision-offload"} else TASK_DATA[args.model])
     releases = json.loads((ROOT / "configs/pretrained/checkpoints.json").read_text())
 
     if args.checkpoint:
@@ -221,6 +221,8 @@ def main():
                   else f"configs/public_data/{args.model}.py")
         if args.mode == "full-offload":
             recipe = "configs/deepseek_v41/train_offload.py"
+        elif args.mode == "vision-offload":
+            recipe = "configs/deepseek_v41/train_vision_offload.py"
         command = [
             sys.executable,
             "tools/train.py",

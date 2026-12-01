@@ -63,7 +63,17 @@ Each real-weight run used seed 42, batch size one and 20 optimizer updates on on
 
 [![Qwen3.8-27B training losses for WikiText full, WikiText LoRA and Beans full](evidence/public_data/qwen3_8_loss.png)](evidence/public_data/qwen3_8_loss.png)
 
-[All 60 logged losses and run metadata](evidence/public_data/qwen3_8_training.json).
+[Raw training, validation, parameter changes and checkpoint-only inference records](evidence/public_data/qwen3_8_training.json).
+
+The two WikiText models were evaluated on the first 128 nonempty validation lines, each truncated independently to 256 tokens. Both covered 13,494 shifted target tokens. The Beans evaluation used all 133 public validation images and teacher-forced the label and turn ending (399 target tokens).
+
+| Validation objective | Base | Full | LoRA |
+| --- | ---: | ---: | ---: |
+| WikiText-2 token NLL | 2.27230 | 2.18728 | 2.22964 |
+| WikiText-2 line-wise perplexity | 9.70166 | 8.91091 | 9.29652 |
+| Beans label-token NLL | 0.57938 | 0.18759 | — |
+
+The full Beans export changed 1,157,235 of 1,572,864 compared visual patch-projection weights and 80,779 elements in the sampled language MLP. LoRA trained 6,029,312 parameters.
 
 The FP32 reduced-size reference compared text, image and video logits, cross-entropy, parameter gradients and four greedy tokens with Transformers 5.8.1. The two-image processor comparison covered the complete token sequence and pixel tensor. [Tiny reference receipt](https://github.com/ZeyuLing/HFTrainer/blob/main/docs/validation/qwen38_reference.json).
 
@@ -72,6 +82,8 @@ Three image-conditioned updates on real Beans images were also checked with a re
 ## Demos
 
 One real-weight H200 probe used the prefix `The capital of France is`. The native and independent BF16 reference produced the same four tokens, decoding to ` Paris.\nThe`. The largest absolute logit difference was 0.125. [Real-weight comparison](https://github.com/ZeyuLing/HFTrainer/blob/main/docs/validation/qwen38_27b_koala.json).
+
+The same greedy text probe returned ` Paris.\nThe` after standalone reload of each of the three trained exports. For the fixed held-out Beans image, the base generated the correct label `angular leaf spot` within 512 tokens using the default thinking prompt. The Beans-trained export reached the same correct final label with a 1,536-token limit. Its 512-token run ended before a final class was produced. The held-out NLL above uses the label-supervision template. [Prompts, image hash and recorded outputs](evidence/public_data/qwen3_8_training.json).
 
 ## Limitations
 

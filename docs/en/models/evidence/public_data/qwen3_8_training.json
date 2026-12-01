@@ -124,6 +124,55 @@
         "shard_count": 29,
         "tensor_bytes": 54713457120
       },
+      "heldout": {
+        "protocol": "First 128 nonempty validation lines; independently truncate to 256 tokens, include EOS when space permits; token-weighted shifted NLL; BF16 autocast.",
+        "seed": 42,
+        "base": {
+          "nll": 2.2722969192106564,
+          "perplexity": 9.70165916878564,
+          "predicted_tokens": 13494,
+          "samples": 128
+        },
+        "trained": {
+          "nll": 2.1872760595013094,
+          "perplexity": 8.910907244731797,
+          "predicted_tokens": 13494,
+          "samples": 128
+        }
+      },
+      "weight-witness": {
+        "model.language_model.layers.3.self_attn.q_proj.weight": {
+          "elements_compared": 5242880,
+          "changed": 3577,
+          "max_abs_delta": 0.000244140625
+        },
+        "model.language_model.layers.3.mlp.down_proj.weight": {
+          "elements_compared": 17825792,
+          "changed": 75799,
+          "max_abs_delta": 0.0001220703125
+        },
+        "model.language_model.layers.63.self_attn.v_proj.weight": {
+          "elements_compared": 5242880,
+          "changed": 23183,
+          "max_abs_delta": 0.0010986328125
+        },
+        "model.visual.patch_embed.proj.weight": {
+          "elements_compared": 1572864,
+          "changed": 0,
+          "max_abs_delta": 0.0
+        },
+        "model.visual.blocks.0.attn.qkv.weight": {
+          "elements_compared": 1179648,
+          "changed": 0,
+          "max_abs_delta": 0.0
+        },
+        "model.visual.blocks.0.norm1.bias": {
+          "elements_compared": 1024,
+          "changed": 0,
+          "max_abs_delta": 0.0
+        }
+      },
+      "scalar_source": "TensorBoard events, unreformatted scalar values",
       "dataset_revision": "e9aaa6354f59bf18cb8d0fe53cd2e0dce1dd9aa4"
     },
     "lora": {
@@ -246,6 +295,55 @@
         "shard_count": 29,
         "tensor_bytes": 54713457120
       },
+      "heldout": {
+        "protocol": "First 128 nonempty validation lines; independently truncate to 256 tokens, include EOS when space permits; token-weighted shifted NLL; BF16 autocast.",
+        "seed": 42,
+        "base": {
+          "nll": 2.2722969192106564,
+          "perplexity": 9.70165916878564,
+          "predicted_tokens": 13494,
+          "samples": 128
+        },
+        "trained": {
+          "nll": 2.229640081394544,
+          "perplexity": 9.296519486939916,
+          "predicted_tokens": 13494,
+          "samples": 128
+        }
+      },
+      "weight-witness": {
+        "model.language_model.layers.3.self_attn.q_proj.weight": {
+          "elements_compared": 5242880,
+          "changed": 1962824,
+          "max_abs_delta": 0.0003662109375
+        },
+        "model.language_model.layers.3.mlp.down_proj.weight": {
+          "elements_compared": 17825792,
+          "changed": 0,
+          "max_abs_delta": 0.0
+        },
+        "model.language_model.layers.63.self_attn.v_proj.weight": {
+          "elements_compared": 5242880,
+          "changed": 2568497,
+          "max_abs_delta": 0.00048828125
+        },
+        "model.visual.patch_embed.proj.weight": {
+          "elements_compared": 1572864,
+          "changed": 0,
+          "max_abs_delta": 0.0
+        },
+        "model.visual.blocks.0.attn.qkv.weight": {
+          "elements_compared": 1179648,
+          "changed": 0,
+          "max_abs_delta": 0.0
+        },
+        "model.visual.blocks.0.norm1.bias": {
+          "elements_compared": 1024,
+          "changed": 0,
+          "max_abs_delta": 0.0
+        }
+      },
+      "scalar_source": "TensorBoard events, unreformatted scalar values",
       "dataset_revision": "e9aaa6354f59bf18cb8d0fe53cd2e0dce1dd9aa4"
     },
     "vision": {
@@ -362,10 +460,1871 @@
         "random_states_0.pkl",
         "scheduler.bin"
       ],
+      "standalone_export": {
+        "config_sha256": "ada9e49a7be07dfb3185fda1233dc24af01fe4361661edb9416b81b0e4dfc0fd",
+        "index_sha256": "56387f301ecda4835335da8178a17a6424e4f1f0c12c46d641540e8210dedcd8",
+        "tensor_count": 1184,
+        "shard_count": 29,
+        "tensor_bytes": 54713457120
+      },
+      "weight-witness": {
+        "model.language_model.layers.3.self_attn.q_proj.weight": {
+          "elements_compared": 5242880,
+          "changed": 9486,
+          "max_abs_delta": 0.00341796875
+        },
+        "model.language_model.layers.3.mlp.down_proj.weight": {
+          "elements_compared": 17825792,
+          "changed": 80779,
+          "max_abs_delta": 0.0001220703125
+        },
+        "model.language_model.layers.63.self_attn.v_proj.weight": {
+          "elements_compared": 5242880,
+          "changed": 17878,
+          "max_abs_delta": 0.0001373291015625
+        },
+        "model.visual.patch_embed.proj.weight": {
+          "elements_compared": 1572864,
+          "changed": 1157235,
+          "max_abs_delta": 0.0009765625
+        },
+        "model.visual.blocks.0.attn.qkv.weight": {
+          "elements_compared": 1179648,
+          "changed": 7300,
+          "max_abs_delta": 6.866455078125e-05
+        },
+        "model.visual.blocks.0.norm1.bias": {
+          "elements_compared": 1024,
+          "changed": 184,
+          "max_abs_delta": 0.0001220703125
+        }
+      },
+      "scalar_source": "TensorBoard events, unreformatted scalar values",
       "dataset_revision": "712f72df3166cf40eacae68df26330f7096b0685"
     }
   },
-  "scalar_source": "TensorBoard events from each production run",
-  "gpu": "NVIDIA H200",
+  "greedy_inference": [
+    {
+      "source_snapshot": "5087998dbb5423ed66d3396298d7e739f6c7bf69f60a0e766526fc0f507da3a6",
+      "artifacts_py_sha256": "c25dca3b1cd938efea838317c0bda3f82b0150a5831154d2045b6a93502027da",
+      "prompt": "What symptom is visible on this bean leaf?",
+      "max_new_tokens": 8,
+      "returncode": 0,
+      "seed": 42,
+      "image": "data/hftrainer_beans/validation/angular_leaf_spot/00000.jpg",
+      "image_sha256": "0ed3b17803cc701f1504952556064cc73436216ba10cbb691f850faec056cdf2",
+      "label": "base",
+      "output_sha256": "afcf86dea2bab7238af8dbe2fa995ba7abd8d1b9813bb89496e058e735ed016e",
+      "scope": "8-token image-conditioned execution probe"
+    },
+    {
+      "source_snapshot": "5087998dbb5423ed66d3396298d7e739f6c7bf69f60a0e766526fc0f507da3a6",
+      "artifacts_py_sha256": "c25dca3b1cd938efea838317c0bda3f82b0150a5831154d2045b6a93502027da",
+      "prompt": "What symptom is visible on this bean leaf?",
+      "max_new_tokens": 8,
+      "returncode": 0,
+      "seed": 42,
+      "image": "data/hftrainer_beans/validation/angular_leaf_spot/00000.jpg",
+      "image_sha256": "0ed3b17803cc701f1504952556064cc73436216ba10cbb691f850faec056cdf2",
+      "label": "vision",
+      "output_sha256": "afcf86dea2bab7238af8dbe2fa995ba7abd8d1b9813bb89496e058e735ed016e",
+      "scope": "8-token image-conditioned execution probe"
+    },
+    {
+      "source_snapshot": "5087998dbb5423ed66d3396298d7e739f6c7bf69f60a0e766526fc0f507da3a6",
+      "artifacts_py_sha256": "c25dca3b1cd938efea838317c0bda3f82b0150a5831154d2045b6a93502027da",
+      "prompt": "The capital of France is",
+      "max_new_tokens": 4,
+      "returncode": 0,
+      "output": " Paris.\nThe",
+      "seed": 42,
+      "label": "base"
+    },
+    {
+      "source_snapshot": "5087998dbb5423ed66d3396298d7e739f6c7bf69f60a0e766526fc0f507da3a6",
+      "artifacts_py_sha256": "c25dca3b1cd938efea838317c0bda3f82b0150a5831154d2045b6a93502027da",
+      "prompt": "The capital of France is",
+      "max_new_tokens": 4,
+      "returncode": 0,
+      "output": " Paris.\nThe",
+      "seed": 42,
+      "label": "full"
+    },
+    {
+      "source_snapshot": "5087998dbb5423ed66d3396298d7e739f6c7bf69f60a0e766526fc0f507da3a6",
+      "artifacts_py_sha256": "c25dca3b1cd938efea838317c0bda3f82b0150a5831154d2045b6a93502027da",
+      "prompt": "The capital of France is",
+      "max_new_tokens": 4,
+      "returncode": 0,
+      "output": " Paris.\nThe",
+      "seed": 42,
+      "label": "lora"
+    },
+    {
+      "source_snapshot": "5087998dbb5423ed66d3396298d7e739f6c7bf69f60a0e766526fc0f507da3a6",
+      "artifacts_py_sha256": "c25dca3b1cd938efea838317c0bda3f82b0150a5831154d2045b6a93502027da",
+      "prompt": "The capital of France is",
+      "max_new_tokens": 4,
+      "returncode": 0,
+      "output": " Paris.\nThe",
+      "seed": 42,
+      "label": "vision"
+    }
+  ],
+  "official_comparison": {
+    "official_repo": "Qwen/Qwen3.8-27B",
+    "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+    "config_sha256": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab",
+    "weight_index_sha256": "77042094076611b69791a610065f28b7013b8c621795fa86ddccc8bac7d1b9df",
+    "seed": 42,
+    "dtype": "bfloat16",
+    "input": "The capital of France is",
+    "input_ids": [
+      760,
+      6511,
+      314,
+      9338,
+      369
+    ],
+    "output_ids": [
+      11751,
+      13,
+      198,
+      760
+    ],
+    "output": " Paris.\nThe",
+    "torch": "2.6.0a0+ecf3bae40a.nv25.01",
+    "device": "NVIDIA H200",
+    "model_source": {
+      "__init__.py": "cafce3e900fd1da03dd2385bc0e28d5c96c35bf89a86fbed4d7d3987d8432cfc",
+      "model.py": "1a6616130143aa7d37fce6486f67d3f803a8153df06bd07576a61c77bcfe3bf2",
+      "text.py": "6bf265e52129756cb433cd143070f34d0136959ecb4103e8289a377b2c726303",
+      "vision.py": "16d097301fa57e1f39b393015edb25cfd19d98f98cf1c985a7de065994c36a4a"
+    },
+    "evaluator_sha256": "402dae58cbb3f24d3ce1c888f595e73a2117d92c0184b5c42f2add0f639a6c3a",
+    "reference_transformers": "5.8.1",
+    "reference_ids": [
+      11751,
+      13,
+      198,
+      760
+    ],
+    "native_peak_gib": 51.0188627243042,
+    "reference_peak_gib": 55.6923041343689,
+    "logits": [
+      {
+        "step": 1,
+        "same_context": true,
+        "top1": true,
+        "cosine": 0.9999319314956665,
+        "max_abs": 0.125,
+        "mean_abs": 0.019601868465542793,
+        "relative_rms": 0.009189600124955177
+      },
+      {
+        "step": 2,
+        "same_context": true,
+        "top1": true,
+        "cosine": 0.9998850226402283,
+        "max_abs": 0.125,
+        "mean_abs": 0.02432706579566002,
+        "relative_rms": 0.014835194684565067
+      },
+      {
+        "step": 3,
+        "same_context": true,
+        "top1": true,
+        "cosine": 0.999961256980896,
+        "max_abs": 0.125,
+        "mean_abs": 0.0191833283752203,
+        "relative_rms": 0.00701083755120635
+      },
+      {
+        "step": 4,
+        "same_context": true,
+        "top1": true,
+        "cosine": 0.9999691247940063,
+        "max_abs": 0.125,
+        "mean_abs": 0.015378881245851517,
+        "relative_rms": 0.005581204313784838
+      }
+    ]
+  },
+  "hardware": "One NVIDIA H200, BF16",
+  "full_parameter_count": 27356728560,
+  "lora_trainable_count": 6029312,
+  "beans_validation": {
+    "protocol": "All validation images in fixed metadata order; teacher-forced class name plus EOS. Base and 20-step image-SFT models use the same chat prompt, processor and labels. Average negative log likelihood per target token.",
+    "source_sha256": "5087998dbb5423ed66d3396298d7e739f6c7bf69f60a0e766526fc0f507da3a6",
+    "data_revision": "712f72df3166cf40eacae68df26330f7096b0685",
+    "split": "validation",
+    "manifest_sha256": "94187023a5c63b72c9c77940b8e30a8873eae81c4d5acd5b82deae2793fddf31",
+    "base": {
+      "images": 133,
+      "target_tokens": 399,
+      "token_weighted_nll": 0.5793769283617961,
+      "samples": [
+        {
+          "image": "angular_leaf_spot/00000.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.006766895297914743
+        },
+        {
+          "image": "angular_leaf_spot/00001.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.0043279752135276794
+        },
+        {
+          "image": "angular_leaf_spot/00002.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.12003947049379349
+        },
+        {
+          "image": "angular_leaf_spot/00003.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.010401597246527672
+        },
+        {
+          "image": "angular_leaf_spot/00004.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.02568662352859974
+        },
+        {
+          "image": "angular_leaf_spot/00005.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.003435835475102067
+        },
+        {
+          "image": "angular_leaf_spot/00006.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.042638957500457764
+        },
+        {
+          "image": "angular_leaf_spot/00007.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.03894626721739769
+        },
+        {
+          "image": "angular_leaf_spot/00008.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.010016677901148796
+        },
+        {
+          "image": "angular_leaf_spot/00009.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.02674713358283043
+        },
+        {
+          "image": "angular_leaf_spot/00010.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.06950951367616653
+        },
+        {
+          "image": "angular_leaf_spot/00011.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.004728187341243029
+        },
+        {
+          "image": "angular_leaf_spot/00012.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.03145808354020119
+        },
+        {
+          "image": "angular_leaf_spot/00013.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.05880981311202049
+        },
+        {
+          "image": "angular_leaf_spot/00014.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.01668786257505417
+        },
+        {
+          "image": "angular_leaf_spot/00015.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.0029718566220253706
+        },
+        {
+          "image": "angular_leaf_spot/00016.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.007231234107166529
+        },
+        {
+          "image": "angular_leaf_spot/00017.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.04119402915239334
+        },
+        {
+          "image": "angular_leaf_spot/00018.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.015057052485644817
+        },
+        {
+          "image": "angular_leaf_spot/00019.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.0027458779513835907
+        },
+        {
+          "image": "angular_leaf_spot/00020.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.007622017990797758
+        },
+        {
+          "image": "angular_leaf_spot/00021.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.07200206816196442
+        },
+        {
+          "image": "angular_leaf_spot/00022.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.016456427052617073
+        },
+        {
+          "image": "angular_leaf_spot/00023.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.005052181426435709
+        },
+        {
+          "image": "angular_leaf_spot/00024.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.038962893187999725
+        },
+        {
+          "image": "angular_leaf_spot/00025.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.01307540014386177
+        },
+        {
+          "image": "angular_leaf_spot/00026.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.002737152623012662
+        },
+        {
+          "image": "angular_leaf_spot/00027.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.0021464030724018812
+        },
+        {
+          "image": "angular_leaf_spot/00028.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.051449961960315704
+        },
+        {
+          "image": "angular_leaf_spot/00029.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.006279332563281059
+        },
+        {
+          "image": "angular_leaf_spot/00030.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.009560251608490944
+        },
+        {
+          "image": "angular_leaf_spot/00031.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.1592472344636917
+        },
+        {
+          "image": "angular_leaf_spot/00032.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.033821891993284225
+        },
+        {
+          "image": "angular_leaf_spot/00033.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.01696823537349701
+        },
+        {
+          "image": "angular_leaf_spot/00034.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.026282338425517082
+        },
+        {
+          "image": "angular_leaf_spot/00035.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.023386964574456215
+        },
+        {
+          "image": "angular_leaf_spot/00036.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.01210537925362587
+        },
+        {
+          "image": "angular_leaf_spot/00037.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.008888589218258858
+        },
+        {
+          "image": "angular_leaf_spot/00038.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.040013737976551056
+        },
+        {
+          "image": "angular_leaf_spot/00039.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.02472015842795372
+        },
+        {
+          "image": "angular_leaf_spot/00040.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.06939192116260529
+        },
+        {
+          "image": "angular_leaf_spot/00041.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.015556764788925648
+        },
+        {
+          "image": "angular_leaf_spot/00042.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.024278724566102028
+        },
+        {
+          "image": "angular_leaf_spot/00043.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.00801621563732624
+        },
+        {
+          "image": "bean_rust/00044.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 1.6879658699035645
+        },
+        {
+          "image": "bean_rust/00045.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 1.862911343574524
+        },
+        {
+          "image": "bean_rust/00046.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 1.9352914094924927
+        },
+        {
+          "image": "bean_rust/00047.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 1.379220962524414
+        },
+        {
+          "image": "bean_rust/00048.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 1.3841215372085571
+        },
+        {
+          "image": "bean_rust/00049.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 1.491916537284851
+        },
+        {
+          "image": "bean_rust/00050.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 2.4210569858551025
+        },
+        {
+          "image": "bean_rust/00051.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.8760791420936584
+        },
+        {
+          "image": "bean_rust/00052.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 2.007866382598877
+        },
+        {
+          "image": "bean_rust/00053.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 2.023573160171509
+        },
+        {
+          "image": "bean_rust/00054.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 1.7311511039733887
+        },
+        {
+          "image": "bean_rust/00055.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 2.6604363918304443
+        },
+        {
+          "image": "bean_rust/00056.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 1.4693078994750977
+        },
+        {
+          "image": "bean_rust/00057.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 1.2760326862335205
+        },
+        {
+          "image": "bean_rust/00058.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 1.2349711656570435
+        },
+        {
+          "image": "bean_rust/00059.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 2.346864700317383
+        },
+        {
+          "image": "bean_rust/00060.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.5808947682380676
+        },
+        {
+          "image": "bean_rust/00061.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 1.9574090242385864
+        },
+        {
+          "image": "bean_rust/00062.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 1.8642686605453491
+        },
+        {
+          "image": "bean_rust/00063.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 1.122113585472107
+        },
+        {
+          "image": "bean_rust/00064.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 1.71819007396698
+        },
+        {
+          "image": "bean_rust/00065.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 1.5008482933044434
+        },
+        {
+          "image": "bean_rust/00066.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 2.1854922771453857
+        },
+        {
+          "image": "bean_rust/00067.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 1.6316813230514526
+        },
+        {
+          "image": "bean_rust/00068.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 1.8033939599990845
+        },
+        {
+          "image": "bean_rust/00069.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 1.8974195718765259
+        },
+        {
+          "image": "bean_rust/00070.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 2.312983274459839
+        },
+        {
+          "image": "bean_rust/00071.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.457633376121521
+        },
+        {
+          "image": "bean_rust/00072.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 1.5364165306091309
+        },
+        {
+          "image": "bean_rust/00073.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.7002333998680115
+        },
+        {
+          "image": "bean_rust/00074.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 2.066436529159546
+        },
+        {
+          "image": "bean_rust/00075.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 2.450406312942505
+        },
+        {
+          "image": "bean_rust/00076.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.015648411586880684
+        },
+        {
+          "image": "bean_rust/00077.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 2.5346333980560303
+        },
+        {
+          "image": "bean_rust/00078.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 1.0490105152130127
+        },
+        {
+          "image": "bean_rust/00079.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 2.3712658882141113
+        },
+        {
+          "image": "bean_rust/00080.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.12448569387197495
+        },
+        {
+          "image": "bean_rust/00081.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 3.2948811054229736
+        },
+        {
+          "image": "bean_rust/00082.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.8992738723754883
+        },
+        {
+          "image": "bean_rust/00083.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 1.5271142721176147
+        },
+        {
+          "image": "bean_rust/00084.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 2.6692256927490234
+        },
+        {
+          "image": "bean_rust/00085.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 2.425891160964966
+        },
+        {
+          "image": "bean_rust/00086.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 1.608835220336914
+        },
+        {
+          "image": "bean_rust/00087.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 1.699155330657959
+        },
+        {
+          "image": "bean_rust/00088.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 1.3914843797683716
+        },
+        {
+          "image": "healthy/00089.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.000700461445376277
+        },
+        {
+          "image": "healthy/00090.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.012474307790398598
+        },
+        {
+          "image": "healthy/00091.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.0034158213529735804
+        },
+        {
+          "image": "healthy/00092.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.003116002306342125
+        },
+        {
+          "image": "healthy/00093.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.000181940064067021
+        },
+        {
+          "image": "healthy/00094.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.0007040922646410763
+        },
+        {
+          "image": "healthy/00095.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.0005271640839055181
+        },
+        {
+          "image": "healthy/00096.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.022737013176083565
+        },
+        {
+          "image": "healthy/00097.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 6.174666486913338e-05
+        },
+        {
+          "image": "healthy/00098.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.0001680570567259565
+        },
+        {
+          "image": "healthy/00099.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 3.9218361052917317e-05
+        },
+        {
+          "image": "healthy/00100.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 9.869562200037763e-05
+        },
+        {
+          "image": "healthy/00101.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.0013476941967383027
+        },
+        {
+          "image": "healthy/00102.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 5.5548487580381334e-05
+        },
+        {
+          "image": "healthy/00103.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.00041306891944259405
+        },
+        {
+          "image": "healthy/00104.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.00015095599519554526
+        },
+        {
+          "image": "healthy/00105.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.00044618136598728597
+        },
+        {
+          "image": "healthy/00106.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.0002913224743679166
+        },
+        {
+          "image": "healthy/00107.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.16069619357585907
+        },
+        {
+          "image": "healthy/00108.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 5.5667711421847343e-05
+        },
+        {
+          "image": "healthy/00109.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.015578227117657661
+        },
+        {
+          "image": "healthy/00110.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.037620484828948975
+        },
+        {
+          "image": "healthy/00111.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.00105282140430063
+        },
+        {
+          "image": "healthy/00112.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.00010125815606443211
+        },
+        {
+          "image": "healthy/00113.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.0001923074305523187
+        },
+        {
+          "image": "healthy/00114.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.00048405403504148126
+        },
+        {
+          "image": "healthy/00115.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 9.261711966246367e-05
+        },
+        {
+          "image": "healthy/00116.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.0013646932784467936
+        },
+        {
+          "image": "healthy/00117.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.012179514393210411
+        },
+        {
+          "image": "healthy/00118.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 9.744423732627183e-05
+        },
+        {
+          "image": "healthy/00119.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.0007271851063705981
+        },
+        {
+          "image": "healthy/00120.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.05332884192466736
+        },
+        {
+          "image": "healthy/00121.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.000308061542455107
+        },
+        {
+          "image": "healthy/00122.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.012240950018167496
+        },
+        {
+          "image": "healthy/00123.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 8.552541839890182e-05
+        },
+        {
+          "image": "healthy/00124.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 5.924358265474439e-05
+        },
+        {
+          "image": "healthy/00125.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.0013293835800141096
+        },
+        {
+          "image": "healthy/00126.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.00015476944099646062
+        },
+        {
+          "image": "healthy/00127.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.00016150280134752393
+        },
+        {
+          "image": "healthy/00128.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.006793580017983913
+        },
+        {
+          "image": "healthy/00129.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.00028316135285422206
+        },
+        {
+          "image": "healthy/00130.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.00021369688329286873
+        },
+        {
+          "image": "healthy/00131.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.00032736104913055897
+        },
+        {
+          "image": "healthy/00132.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.0001532204041723162
+        }
+      ]
+    },
+    "vision": {
+      "images": 133,
+      "target_tokens": 399,
+      "token_weighted_nll": 0.18759028516467055,
+      "samples": [
+        {
+          "image": "angular_leaf_spot/00000.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.07248812168836594
+        },
+        {
+          "image": "angular_leaf_spot/00001.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.17574134469032288
+        },
+        {
+          "image": "angular_leaf_spot/00002.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.45997995138168335
+        },
+        {
+          "image": "angular_leaf_spot/00003.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.13337278366088867
+        },
+        {
+          "image": "angular_leaf_spot/00004.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.16080592572689056
+        },
+        {
+          "image": "angular_leaf_spot/00005.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.02955801598727703
+        },
+        {
+          "image": "angular_leaf_spot/00006.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.33079200983047485
+        },
+        {
+          "image": "angular_leaf_spot/00007.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.3095099627971649
+        },
+        {
+          "image": "angular_leaf_spot/00008.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.10955686867237091
+        },
+        {
+          "image": "angular_leaf_spot/00009.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.13536371290683746
+        },
+        {
+          "image": "angular_leaf_spot/00010.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.33764293789863586
+        },
+        {
+          "image": "angular_leaf_spot/00011.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.08050036430358887
+        },
+        {
+          "image": "angular_leaf_spot/00012.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.20886510610580444
+        },
+        {
+          "image": "angular_leaf_spot/00013.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.3145105838775635
+        },
+        {
+          "image": "angular_leaf_spot/00014.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.26574793457984924
+        },
+        {
+          "image": "angular_leaf_spot/00015.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.2461519092321396
+        },
+        {
+          "image": "angular_leaf_spot/00016.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.28648537397384644
+        },
+        {
+          "image": "angular_leaf_spot/00017.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.3797711431980133
+        },
+        {
+          "image": "angular_leaf_spot/00018.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.10945538431406021
+        },
+        {
+          "image": "angular_leaf_spot/00019.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.14639438688755035
+        },
+        {
+          "image": "angular_leaf_spot/00020.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.1466875672340393
+        },
+        {
+          "image": "angular_leaf_spot/00021.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.13457635045051575
+        },
+        {
+          "image": "angular_leaf_spot/00022.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.05905205383896828
+        },
+        {
+          "image": "angular_leaf_spot/00023.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.007541028782725334
+        },
+        {
+          "image": "angular_leaf_spot/00024.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.4719572067260742
+        },
+        {
+          "image": "angular_leaf_spot/00025.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.031074341386556625
+        },
+        {
+          "image": "angular_leaf_spot/00026.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.0802067443728447
+        },
+        {
+          "image": "angular_leaf_spot/00027.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.029248321428894997
+        },
+        {
+          "image": "angular_leaf_spot/00028.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.6177480220794678
+        },
+        {
+          "image": "angular_leaf_spot/00029.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.03324843943119049
+        },
+        {
+          "image": "angular_leaf_spot/00030.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.03334412723779678
+        },
+        {
+          "image": "angular_leaf_spot/00031.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.24595129489898682
+        },
+        {
+          "image": "angular_leaf_spot/00032.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.24569690227508545
+        },
+        {
+          "image": "angular_leaf_spot/00033.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.28735196590423584
+        },
+        {
+          "image": "angular_leaf_spot/00034.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.14659114181995392
+        },
+        {
+          "image": "angular_leaf_spot/00035.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.2865343391895294
+        },
+        {
+          "image": "angular_leaf_spot/00036.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.09087635576725006
+        },
+        {
+          "image": "angular_leaf_spot/00037.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.08953972160816193
+        },
+        {
+          "image": "angular_leaf_spot/00038.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.2665199935436249
+        },
+        {
+          "image": "angular_leaf_spot/00039.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.1758892834186554
+        },
+        {
+          "image": "angular_leaf_spot/00040.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.2667964994907379
+        },
+        {
+          "image": "angular_leaf_spot/00041.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.28642764687538147
+        },
+        {
+          "image": "angular_leaf_spot/00042.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.17542210221290588
+        },
+        {
+          "image": "angular_leaf_spot/00043.jpg",
+          "class_name": "angular_leaf_spot",
+          "target_tokens": 4,
+          "nll": 0.402385950088501
+        },
+        {
+          "image": "bean_rust/00044.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.055927351117134094
+        },
+        {
+          "image": "bean_rust/00045.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.0507594496011734
+        },
+        {
+          "image": "bean_rust/00046.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.07128369808197021
+        },
+        {
+          "image": "bean_rust/00047.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.048060763627290726
+        },
+        {
+          "image": "bean_rust/00048.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.06248334050178528
+        },
+        {
+          "image": "bean_rust/00049.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.15250147879123688
+        },
+        {
+          "image": "bean_rust/00050.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.06299176812171936
+        },
+        {
+          "image": "bean_rust/00051.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.018256613984704018
+        },
+        {
+          "image": "bean_rust/00052.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.11623094230890274
+        },
+        {
+          "image": "bean_rust/00053.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.07838320732116699
+        },
+        {
+          "image": "bean_rust/00054.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.05416521802544594
+        },
+        {
+          "image": "bean_rust/00055.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.19622047245502472
+        },
+        {
+          "image": "bean_rust/00056.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.0246816948056221
+        },
+        {
+          "image": "bean_rust/00057.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.042546216398477554
+        },
+        {
+          "image": "bean_rust/00058.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.05401838943362236
+        },
+        {
+          "image": "bean_rust/00059.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.0785834863781929
+        },
+        {
+          "image": "bean_rust/00060.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.023246703669428825
+        },
+        {
+          "image": "bean_rust/00061.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.08710503578186035
+        },
+        {
+          "image": "bean_rust/00062.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.03407279774546623
+        },
+        {
+          "image": "bean_rust/00063.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.03661705553531647
+        },
+        {
+          "image": "bean_rust/00064.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.07384244352579117
+        },
+        {
+          "image": "bean_rust/00065.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.03783109039068222
+        },
+        {
+          "image": "bean_rust/00066.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.06282737106084824
+        },
+        {
+          "image": "bean_rust/00067.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.030753934755921364
+        },
+        {
+          "image": "bean_rust/00068.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.0893334373831749
+        },
+        {
+          "image": "bean_rust/00069.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.07160961627960205
+        },
+        {
+          "image": "bean_rust/00070.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.07797572016716003
+        },
+        {
+          "image": "bean_rust/00071.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.018804434686899185
+        },
+        {
+          "image": "bean_rust/00072.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.06409682333469391
+        },
+        {
+          "image": "bean_rust/00073.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.030752213671803474
+        },
+        {
+          "image": "bean_rust/00074.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.03377659246325493
+        },
+        {
+          "image": "bean_rust/00075.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.13188843429088593
+        },
+        {
+          "image": "bean_rust/00076.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.0035101398825645447
+        },
+        {
+          "image": "bean_rust/00077.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.10758432745933533
+        },
+        {
+          "image": "bean_rust/00078.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.041534360498189926
+        },
+        {
+          "image": "bean_rust/00079.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.07797610759735107
+        },
+        {
+          "image": "bean_rust/00080.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.017461884766817093
+        },
+        {
+          "image": "bean_rust/00081.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.10737806558609009
+        },
+        {
+          "image": "bean_rust/00082.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.0214241836220026
+        },
+        {
+          "image": "bean_rust/00083.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.029080554842948914
+        },
+        {
+          "image": "bean_rust/00084.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.2732868790626526
+        },
+        {
+          "image": "bean_rust/00085.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.1606607884168625
+        },
+        {
+          "image": "bean_rust/00086.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.027592109516263008
+        },
+        {
+          "image": "bean_rust/00087.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.16798627376556396
+        },
+        {
+          "image": "bean_rust/00088.jpg",
+          "class_name": "bean_rust",
+          "target_tokens": 3,
+          "nll": 0.04533177241683006
+        },
+        {
+          "image": "healthy/00089.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.1964663714170456
+        },
+        {
+          "image": "healthy/00090.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.7456309795379639
+        },
+        {
+          "image": "healthy/00091.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.26846301555633545
+        },
+        {
+          "image": "healthy/00092.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.7446746230125427
+        },
+        {
+          "image": "healthy/00093.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.08998024463653564
+        },
+        {
+          "image": "healthy/00094.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.12559327483177185
+        },
+        {
+          "image": "healthy/00095.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.31985628604888916
+        },
+        {
+          "image": "healthy/00096.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.8043665289878845
+        },
+        {
+          "image": "healthy/00097.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.10976634174585342
+        },
+        {
+          "image": "healthy/00098.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.2329653948545456
+        },
+        {
+          "image": "healthy/00099.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.04642559215426445
+        },
+        {
+          "image": "healthy/00100.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.06710255146026611
+        },
+        {
+          "image": "healthy/00101.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.6612348556518555
+        },
+        {
+          "image": "healthy/00102.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.11215842515230179
+        },
+        {
+          "image": "healthy/00103.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.21280351281166077
+        },
+        {
+          "image": "healthy/00104.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.12871530652046204
+        },
+        {
+          "image": "healthy/00105.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.286348432302475
+        },
+        {
+          "image": "healthy/00106.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.2432607114315033
+        },
+        {
+          "image": "healthy/00107.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 1.1929162740707397
+        },
+        {
+          "image": "healthy/00108.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.09293878078460693
+        },
+        {
+          "image": "healthy/00109.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.8047582507133484
+        },
+        {
+          "image": "healthy/00110.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.3072614073753357
+        },
+        {
+          "image": "healthy/00111.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.15538185834884644
+        },
+        {
+          "image": "healthy/00112.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.07147818803787231
+        },
+        {
+          "image": "healthy/00113.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.20123639702796936
+        },
+        {
+          "image": "healthy/00114.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.313639372587204
+        },
+        {
+          "image": "healthy/00115.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.05801856517791748
+        },
+        {
+          "image": "healthy/00116.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.35430583357810974
+        },
+        {
+          "image": "healthy/00117.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.7325879335403442
+        },
+        {
+          "image": "healthy/00118.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.06116867810487747
+        },
+        {
+          "image": "healthy/00119.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.5594258308410645
+        },
+        {
+          "image": "healthy/00120.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.4637468159198761
+        },
+        {
+          "image": "healthy/00121.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.35886311531066895
+        },
+        {
+          "image": "healthy/00122.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 1.0557868480682373
+        },
+        {
+          "image": "healthy/00123.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.11787676066160202
+        },
+        {
+          "image": "healthy/00124.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.10058960318565369
+        },
+        {
+          "image": "healthy/00125.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.35809847712516785
+        },
+        {
+          "image": "healthy/00126.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.08692017197608948
+        },
+        {
+          "image": "healthy/00127.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.10402201116085052
+        },
+        {
+          "image": "healthy/00128.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.4343685805797577
+        },
+        {
+          "image": "healthy/00129.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.5827341675758362
+        },
+        {
+          "image": "healthy/00130.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.20918473601341248
+        },
+        {
+          "image": "healthy/00131.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.229303240776062
+        },
+        {
+          "image": "healthy/00132.jpg",
+          "class_name": "healthy",
+          "target_tokens": 2,
+          "nll": 0.48646223545074463
+        }
+      ]
+    }
+  },
+  "leaf_demos": [
+    {
+      "checkpoint": "base",
+      "model_revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+      "source_sha256": "5087998dbb5423ed66d3396298d7e739f6c7bf69f60a0e766526fc0f507da3a6",
+      "artifacts_py_sha256": "c25dca3b1cd938efea838317c0bda3f82b0150a5831154d2045b6a93502027da",
+      "prompt": "Classify the bean leaf in the image. Answer with one label: angular leaf spot, bean rust, or healthy.",
+      "seed": 42,
+      "max_new_tokens": 512,
+      "hftrainer_dataset": "ZeyuLing/hftrainer_beans",
+      "dataset_revision": "712f72df3166cf40eacae68df26330f7096b0685",
+      "split": "validation",
+      "image_path": "angular_leaf_spot/00000.jpg",
+      "image_sha256": "0ed3b17803cc701f1504952556064cc73436216ba10cbb691f850faec056cdf2",
+      "target": "angular leaf spot",
+      "final_label": "angular leaf spot",
+      "output_sha256": "3dc6d174874cc30a6748bd4b5275d7e8c341c30e19607d3d8ea8df1b264650bf",
+      "returncode": 0
+    },
+    {
+      "checkpoint": "vision",
+      "model_revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+      "source_sha256": "5087998dbb5423ed66d3396298d7e739f6c7bf69f60a0e766526fc0f507da3a6",
+      "artifacts_py_sha256": "c25dca3b1cd938efea838317c0bda3f82b0150a5831154d2045b6a93502027da",
+      "prompt": "Classify the bean leaf in the image. Answer with one label: angular leaf spot, bean rust, or healthy.",
+      "seed": 42,
+      "max_new_tokens": 512,
+      "hftrainer_dataset": "ZeyuLing/hftrainer_beans",
+      "dataset_revision": "712f72df3166cf40eacae68df26330f7096b0685",
+      "split": "validation",
+      "image_path": "angular_leaf_spot/00000.jpg",
+      "image_sha256": "0ed3b17803cc701f1504952556064cc73436216ba10cbb691f850faec056cdf2",
+      "target": "angular leaf spot",
+      "final_label": null,
+      "output_sha256": "80ca14074a9b5d7b1d667ce7a20f4286a6327208ce51d670f419d0656d3abe84",
+      "returncode": 0
+    },
+    {
+      "checkpoint": "vision",
+      "model_revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+      "source_sha256": "5087998dbb5423ed66d3396298d7e739f6c7bf69f60a0e766526fc0f507da3a6",
+      "artifacts_py_sha256": "c25dca3b1cd938efea838317c0bda3f82b0150a5831154d2045b6a93502027da",
+      "prompt": "Classify the bean leaf in the image. Answer with one label: angular leaf spot, bean rust, or healthy.",
+      "seed": 42,
+      "max_new_tokens": 1536,
+      "hftrainer_dataset": "ZeyuLing/hftrainer_beans",
+      "dataset_revision": "712f72df3166cf40eacae68df26330f7096b0685",
+      "split": "validation",
+      "image_path": "angular_leaf_spot/00000.jpg",
+      "image_sha256": "0ed3b17803cc701f1504952556064cc73436216ba10cbb691f850faec056cdf2",
+      "target": "angular leaf spot",
+      "final_label": "angular leaf spot",
+      "output_sha256": "f7c4ea8bafd3c37e238508a1f33d0f4f1da190b73ab06f471cf79a5cec44f7b3",
+      "returncode": 0
+    }
+  ],
   "torch": "2.6.0a0+ecf3bae40a.nv25.01"
 }

@@ -6,6 +6,7 @@ from mmengine.config import Config
 
 from hftrainer.registry import MODEL_BUNDLES, MODEL_COMPONENTS, PIPELINES, TRAINERS
 from hftrainer.utils.setup_env import import_custom_modules
+from tools.infer import _TASK_RUNNERS
 
 
 def _plain(value):
@@ -22,7 +23,11 @@ def test_all_leaf_configs_resolve_local_model_components(repo_root: Path):
 
         if getattr(cfg, 'model', None) is not None:
             model = _plain(cfg.model)
-            assert MODEL_BUNDLES.get(model['type']) is not None, path
+            if 'type' in model:
+                assert MODEL_BUNDLES.get(model['type']) is not None, path
+            else:
+                trainer = TRAINERS.get(cfg.trainer.type)
+                assert callable(getattr(trainer, 'build_framework_runner', None)), path
             for name, component in model.items():
                 if not isinstance(component, dict) or 'type' not in component:
                     continue
@@ -38,11 +43,4 @@ def test_all_leaf_configs_resolve_local_model_components(repo_root: Path):
             pipeline = _plain(cfg.pipeline)
             assert PIPELINES.get(pipeline['type']) is not None, path
             inference = _plain(cfg.inference)
-            assert inference['task'] in {
-                'image_classification',
-                'multimodal_to_audio_video',
-                'text_generation',
-                'text_to_image',
-                'text_to_video',
-                'unconditional_image_generation',
-            }
+            assert inference['task'] in _TASK_RUNNERS, path

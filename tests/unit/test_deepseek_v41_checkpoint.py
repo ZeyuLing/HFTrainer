@@ -167,10 +167,10 @@ def test_meta_model_restored_after_mid_load_error(release, monkeypatch):
     model = _meta_model(source)
     initial = model.state_dict(keep_vars=True)
     original_iteration = checkpoint._iter_shard
-    def fail(shard, names, dtype, rows_per_chunk):
+    def fail(shard, names, dtype, rows_per_chunk, decode_device=None):
         if names == ["layers.5.attn.wo_b.weight"]:
             raise RuntimeError("Failed shard read")
-        yield from original_iteration(shard, names, dtype, rows_per_chunk)
+        yield from original_iteration(shard, names, dtype, rows_per_chunk, decode_device)
     monkeypatch.setattr(checkpoint, "_iter_shard", fail)
     with pytest.raises(RuntimeError, match="Failed shard read"):
         checkpoint.load_official_backbone(model, root)

@@ -118,7 +118,7 @@ def _dequantize(name, weight, scale, start_row, dtype):
     return (values.unflatten(-1, (-1, _BLOCK)) * factors.unsqueeze(-1)).flatten(-2).to(dtype)
 
 
-def _iter_shard(shard, names, dtype, rows_per_chunk):
+def _iter_shard(shard, names, dtype, rows_per_chunk, decode_device=None):
     for name in names:
         if name.endswith(".scale"):
             continue
@@ -134,6 +134,8 @@ def _iter_shard(shard, names, dtype, rows_per_chunk):
             tensor = view[start:end]
             if quantized:
                 scale = scale_view[start // row_block:(end + row_block - 1) // row_block]
+                if decode_device is not None:
+                    tensor, scale = tensor.to(decode_device), scale.to(decode_device)
                 tensor = _dequantize(name, tensor, scale, start, dtype)
             elif tensor.dtype == torch.bfloat16:
                 tensor = tensor.to(dtype)
@@ -240,7 +242,7 @@ def _is_bank_weight(name):
 
 @torch.no_grad()
 def load_official_backbone(model, directory, *, device="cpu", rows_per_chunk=256, verify_payload=False,
-                           stream_banks=False, bank_storage=None):
+                           stream_banks=False, bank_storage=None, decode_device=None):
     """Materialize a meta backbone, preserving gradients, registered buffers and FP32 parameters.
 
     Every vision/text/Engram/expert weight must have exactly one owner. The three
@@ -264,7 +266,7 @@ def load_official_backbone(model, directory, *, device="cpu", rows_per_chunk=256
                     dest = (bank_storage.allocate(name, original)
                             if bank_storage is not None and _is_bank_weight(name)
                             else torch.empty_like(original, device=device))
-                    for _, start, chunk in _iter_shard(shard, [name], dest.dtype, rows_per_chunk):
+                    for _, start, chunk in _iter_shard(shard, [name], dest.dtype, rows_per_chunk, decode_device):
                         dest.narrow(0, start, len(chunk)).copy_(chunk)
                     if isinstance(original, torch.nn.Parameter):
                         dest = torch.nn.Parameter(dest, requires_grad=original.requires_grad)

@@ -88,22 +88,27 @@ class AutoregressiveBundle(ModelBundle):
             if not merge_lora:
                 raise ValueError("Standalone export requires merging the adapter")
             self.merge_lora_weights(["model"])
+        self.write_native_artifact(self.model, self.asset_root, destination)
+
+    @classmethod
+    def write_native_artifact(cls, model, asset_root, destination):
+        """Write the native backbone and its processor as one atomic directory."""
         destination.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=destination.parent) as tmp:
             root = Path(tmp) / "export"
             root.mkdir()
-            save_shards(self.model, root)
-            config = dict(self.architecture)
+            save_shards(model, root)
+            config = dict(model.architecture)
             config.pop("quantization_config", None)
             config.pop("_hftrainer_weight_layout", None)
             config.pop("_hftrainer_resident_weights", None)
-            if getattr(self.model, "native_export_layout", None):
-                config["_hftrainer_weight_layout"] = self.model.native_export_layout
+            if getattr(model, "native_export_layout", None):
+                config["_hftrainer_weight_layout"] = model.native_export_layout
             (root / "config.json").write_text(json.dumps(config, indent=2) + "\n")
             for name in ("tokenizer.json", "tokenizer_config.json", "generation_config.json", "chat_template.jinja",
                          "preprocessor_config.json", "video_preprocessor_config.json", "LICENSE"):
-                source = self.asset_root / name
+                source = asset_root / name
                 if source.is_file():
                     shutil.copyfile(source, root / name)
-            write_artifact_config(root, type(self).__name__)
+            write_artifact_config(root, cls.__name__)
             root.replace(destination)

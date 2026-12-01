@@ -10,21 +10,27 @@ import json
 import sys
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
 
 import numpy as np
 import torch
 from tokenizers import Tokenizer
 
 from hftrainer.models.deepseek_v41 import checkpoint
+from hftrainer.models.deepseek_v41.encoding import encode_messages
+from hftrainer.models.deepseek_v41.image_processor import prepare_vl_inputs
 from hftrainer.models.deepseek_v41.network.decoder_config import DecoderConfig
 from hftrainer.models.deepseek_v41.network.engram import build_compressed_token_map
 from hftrainer.models.deepseek_v41.network.memory import EngramHasher
-from hftrainer.models.deepseek_v41.vision import DeepSeekV41Vision
+from hftrainer.models.deepseek_v41.vision import DeepSeekV41Vision, vision_args
 from hftrainer.tokenization import LocalTokenizer
 
 
 DIGESTS = {
     "config.json": checkpoint.CONFIG_SHA256,
+    "inference/image_processor.py": "482759e3bcc4e9bb5ee582b244cc563f5d0e163d8b48dda91ebb7106e62f9272",
+    "encoding/encoding.py": "13231c592e958fb39e2af6001dae69d90e7a36b265702b9b390236fb387599e2",
+    "inference/examples/images/carrots.jpeg": "5df896a4a07e127281c60fc957f8b3d73f4735b3258a0bf762b4383557f8fa9a",
     "inference/engram.py": "11f35ecbead8150c35aa002b3d180ef290b05a25afe883a11884f94d476d3897",
     "inference/vision.py": "5d49edc196a4ef22384abe76d35a40098cbe1e74b586c8f66a2edff4f076b26c",
     "tokenizer.json": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b",
@@ -32,8 +38,8 @@ DIGESTS = {
 }
 
 
-def source_module(root, stem):
-    spec = importlib.util.spec_from_file_location(f"official_deepseek_{stem}", root / "inference" / f"{stem}.py")
+def source_module(root, stem, folder="inference"):
+    spec = importlib.util.spec_from_file_location(f"official_deepseek_{stem}", root / folder / f"{stem}.py")
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module
     spec.loader.exec_module(module)
@@ -44,6 +50,14 @@ class OfficialTokenizer:
     def __init__(self, path):
         self.backend_tokenizer = Tokenizer.from_file(str(path))
 
+    unk_token_id = None
+
+    def convert_tokens_to_ids(self, name):
+        return self.backend_tokenizer.token_to_id(name)
+
+    def encode(self, text, add_special_tokens=False):
+        return self.backend_tokenizer.encode(text, add_special_tokens=add_special_tokens).ids
+
     def __len__(self):
         return self.backend_tokenizer.get_vocab_size()
 
@@ -53,6 +67,27 @@ def compare(root):
         if hashlib.sha256((root / name).read_bytes()).hexdigest() != expected:
             raise ValueError(f"{name} differs from the pinned comparison source")
     local_tokenizer = LocalTokenizer.from_pretrained(root)
+    tokenizer = OfficialTokenizer(root / "tokenizer.json")
+    messages = [{"role":"user","content":[{"type":"image_url","image_url":str(root/"inference/examples/images/carrots.jpeg")},
+                                         {"type":"text","text":"Name the vegetable. Answer in English."}]}]
+    upstream_encoding = source_module(root, "encoding", folder="encoding")
+    official_prompt, official_media = upstream_encoding.encode_messages(messages, thinking_mode="chat",
+                                                                        return_multi_modal_data=True)
+    prompt, media = encode_messages(messages, thinking_mode="chat", return_multi_modal_data=True)
+    assert (prompt, media) == (official_prompt, official_media)
+    args = vision_args(json.loads((root / "config.json").read_text()))
+    local_ids, local_types, local_images = prepare_vl_inputs(prompt, media["images"], local_tokenizer, args)
+    with patch.dict(sys.modules, {"encoding": upstream_encoding}):
+        ref_ids, ref_types, ref_images = source_module(root, "image_processor").prepare_vl_inputs(
+            official_prompt, official_media["images"], tokenizer, args)
+    assert (local_ids, local_types) == (ref_ids, ref_types)
+    actual_image, expected_image = local_images[0], ref_images[0]
+    grid = [actual_image.n_vit_h, actual_image.n_vit_w]
+    assert grid == [expected_image.n_vit_h, expected_image.n_vit_w]
+    torch.testing.assert_close(actual_image.patches, expected_image.patches, rtol=0, atol=0)
+    for text in ("Homarus gammarus , known as the European lobster or common",
+                 "数字 123456 １２３; 日本語 and café e\u0301...  ❤️\n", prompt):
+        assert tokenizer.encode(text) == local_tokenizer.encode(text, add_special_tokens=False)
     ids, compressed = build_compressed_token_map(local_tokenizer)
     ref_ids, ref_size = source_module(root, "engram").build_compressed_token_map(OfficialTokenizer(root / "tokenizer.json"))
     assert ids == ref_ids and compressed == ref_size
@@ -92,7 +127,9 @@ def compare(root):
     reference_grad = torch.autograd.grad(expected, patches, grad)[0]
     for a, b in ((actual, expected), (native_grad, reference_grad)):
         torch.testing.assert_close(a, b, rtol=0, atol=0)
-    return dict(revision=checkpoint.OFFICIAL_REVISION, raw_vocab_size=len(ids),
+    return dict(revision=checkpoint.OFFICIAL_REVISION, raw_vocab_size=len(ids), visual_prompt_tokens=len(local_ids),
+                visual_span_tokens=sum(t>=0 for t in local_types), visual_patch_grid=grid,
+                visual_processor_patch_max_abs=(actual_image.patches-expected_image.patches).abs().max().item(),
                 compressed_vocab_size=compressed,
                 compared_ngram_buckets=hashes.numel(), engram_prefill_and_cached_decode_equal=True,
                 compressed_ids_sha256=hashlib.sha256(np.asarray(ids, dtype="<i8").tobytes()).hexdigest(),

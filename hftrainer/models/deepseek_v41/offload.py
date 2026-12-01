@@ -107,7 +107,7 @@ class LocalOffloadedDeepSeekV41(LocalDeepSeekV41):
     native_export_layout = "dense_offloaded_v1"
 
     @classmethod
-    def from_pretrained(cls, pretrained_model_name_or_path, *, scratch_directory):
+    def from_pretrained(cls, pretrained_model_name_or_path, *, scratch_directory, decode_device=None):
         if int(os.environ.get("WORLD_SIZE", 1)) != 1:
             raise ValueError("The file-backed full SGD recipe runs in one process")
         if not scratch_directory:
@@ -125,7 +125,8 @@ class LocalOffloadedDeepSeekV41(LocalDeepSeekV41):
         storage = BankStorage(model, scratch_directory)
         model.bank_storage = storage
         if config.get("quantization_config"):
-            load_official_backbone(model, root, rows_per_chunk=2048, bank_storage=storage)
+            load_official_backbone(model, root, rows_per_chunk=2048, bank_storage=storage,
+                                   decode_device=decode_device)
         else:
             load_shards(model, root)
             with torch.no_grad():
@@ -138,3 +139,29 @@ class LocalOffloadedDeepSeekV41(LocalDeepSeekV41):
             if name in storage.sizes and ".ffn.experts." in name:
                 storage.install_gradient_hook(name, weight)
         return model
+
+
+def export_full_training_checkpoint(assets, checkpoint, destination):
+    """Map the saved trained tensors directly, without reconstructing the 1.5 TB base."""
+    from .bundle import DeepSeekV41Bundle
+    from hftrainer.tokenization import LocalTokenizer
+
+    assets, checkpoint = Path(assets), Path(checkpoint)
+    config = json.loads((assets / "config.json").read_text())
+    if config.get("_hftrainer_weight_layout") == "upstream_shards_v1":
+        config = json.loads((assets / "weights" / "config.json").read_text())
+    path = checkpoint / "model.pt" if checkpoint.is_dir() else checkpoint
+    saved = torch.load(path, map_location="cpu", mmap=True, weights_only=True)
+    meta = saved.get("__hftrainer_meta__", {}).get("modules", {}).get("model", {})
+    if meta.get("checkpoint_format") != "full" or meta.get("is_lora"):
+        raise ValueError("Expected a full HFTrainer training checkpoint for disk-backed export")
+    with torch.device("meta"):
+        model = LocalOffloadedDeepSeekV41(config)
+    tensors = saved["model"]
+    for name, target in model.state_dict().items():
+        value = tensors.get(name)
+        if value is None or value.shape != target.shape or value.dtype != target.dtype:
+            raise ValueError(f"Invalid training checkpoint tensor for {name}")
+    model.load_state_dict(tensors, strict=True, assign=True)
+    model.prepare_tokenizer(LocalTokenizer.from_pretrained(assets))
+    DeepSeekV41Bundle.write_native_artifact(model, assets, destination)
