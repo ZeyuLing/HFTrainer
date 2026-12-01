@@ -15,7 +15,7 @@ After installing HFTrainer and any model-specific extras, one command downloads 
 
 ```bash
 python tools/run_public_demo.py vit
-# Other choices: llama sd15 dmd stylegan2 wan ltx_video minimax_h3
+# Other choices: llama qwen3_8 deepseek_v41 sd15 dmd stylegan2 wan ltx_video minimax_h3
 ```
 
 Use `--prepare-only` to stop before training, or `--checkpoint path/to/complete_bundle` to reuse local weights. Video-model access agreements and CUDA hardware remain prerequisites. All recipes run 20 optimizer steps and are execution checks, not convergence benchmarks.

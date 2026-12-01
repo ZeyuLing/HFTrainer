@@ -162,14 +162,6 @@ def main():
 
     if args.checkpoint:
         checkpoint = args.checkpoint.expanduser().resolve(strict=True)
-    elif native_lm and args.model not in releases:
-        from tools.prepare_pretrained_lm import prepare
-        source = json.loads((ROOT / f"configs/pretrained/sources/{args.model}.json").read_text())
-        checkpoint = ROOT / "checkpoints/hftrainer" / args.model / source["revision"]
-        if not checkpoint.exists():
-            prepare(args.model, checkpoint)
-        elif json.loads((checkpoint / "source_revision.json").read_text()) != source:
-            raise ValueError("Cached base checkpoint has a different source revision")
     elif args.model == "magi2_preview" and args.model not in json.loads(
         (ROOT / "configs/pretrained/checkpoints.json").read_text()
     ):

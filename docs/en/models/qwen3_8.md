@@ -1,6 +1,6 @@
 # Qwen3.8-27B
 
-Native multimodal autoregressive generation and fine-tuning. The BF16 27B base, full text and image fine-tunes, and merged LoRA export have been exercised on a Koala H200. Publication of the processed base on Hugging Face is pending.
+Native multimodal autoregressive generation and fine-tuning. The BF16 27B base, full text and image fine-tunes, and merged LoRA export have been exercised on a Koala H200. The processed base is publicly available on Hugging Face.
 
 ## At a glance
 
@@ -14,7 +14,7 @@ The local backbone owns the gated delta network, interleaved rotary embeddings, 
 
 | Setting | Source revision | Native training config | Native checkpoint |
 | --- | --- | --- | --- |
-| Qwen3.8-27B, autoregressive | [`37561816e66b5b9153b1b64c10968c18c1e6f4a0`](https://huggingface.co/Qwen/Qwen3.8-27B/tree/37561816e66b5b9153b1b64c10968c18c1e6f4a0) | [Full training](https://github.com/ZeyuLing/HFTrainer/blob/main/configs/public_data/qwen3_8.py) · [LoRA](https://github.com/ZeyuLing/HFTrainer/blob/main/configs/qwen3_8/train_lora.py) | Locally reproducible base conversion; public processed revision pending |
+| Qwen3.8-27B, autoregressive | [`37561816e66b5b9153b1b64c10968c18c1e6f4a0`](https://huggingface.co/Qwen/Qwen3.8-27B/tree/37561816e66b5b9153b1b64c10968c18c1e6f4a0) | [Full training](https://github.com/ZeyuLing/HFTrainer/blob/main/configs/public_data/qwen3_8.py) · [LoRA](https://github.com/ZeyuLing/HFTrainer/blob/main/configs/qwen3_8/train_lora.py) | Public · [ZeyuLing/HFTrainer-Qwen3.8-27B](https://huggingface.co/ZeyuLing/HFTrainer-Qwen3.8-27B) · [`9a088a29fe832d5c48a2b5700ca9d581b2c79528`](https://huggingface.co/ZeyuLing/HFTrainer-Qwen3.8-27B/tree/9a088a29fe832d5c48a2b5700ca9d581b2c79528) |
 
 The measurements on this card cover the BF16 27B checkpoint pinned above. Upstream also publishes [27B-FP8](https://huggingface.co/Qwen/Qwen3.8-27B-FP8), [Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next), [2.4T-A95B](https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B) and FP8 editions of both larger architectures. These releases have separate weights and no validation record on this card.
 
@@ -24,10 +24,10 @@ Install HFTrainer with its Hub download helper. The full-recipe and inference me
 
 ```bash
 python -m pip install -e . 'huggingface_hub>=0.34,<2'
-python tools/prepare_pretrained_lm.py qwen3_8 --output checkpoints/hftrainer/qwen3_8/base
+hf download ZeyuLing/HFTrainer-Qwen3.8-27B --revision 9a088a29fe832d5c48a2b5700ca9d581b2c79528 --local-dir checkpoints/hftrainer/qwen3_8/base
 ```
 
-The converter verifies file sizes and pinned hashes and writes the architecture, local dispatch metadata, tokenizer and complete weight shards. Pass `--source /path/to/official/revision` to reuse an existing download. The 18 upstream weight shards occupy 55.56 GB. The Koala run used an NVIDIA H200 and PyTorch 2.6.0a0+ecf3bae40a.nv25.01. The 20-step full recipe uses BF16 SGD without momentum. LoRA uses AdamW.
+To rebuild the Hub artifact from its pinned upstream source, run `python tools/prepare_pretrained_lm.py qwen3_8 --output /path/to/new/base`. The converter verifies file sizes and pinned hashes and writes the architecture, local dispatch metadata, tokenizer and complete weight shards. Pass `--source /path/to/official/revision` to reuse an existing download. The 18 upstream weight shards occupy 55.56 GB. The Koala run used an NVIDIA H200 and PyTorch 2.6.0a0+ecf3bae40a.nv25.01. The 20-step full recipe uses BF16 SGD without momentum. LoRA uses AdamW.
 
 ## Data
 
@@ -53,13 +53,15 @@ python tools/export_model.py --config configs/public_data/qwen3_8.py \
 ## Infer
 
 ```bash
-python tools/infer.py --model checkpoints/hftrainer/qwen3_8/base \
+python tools/infer.py --model ZeyuLing/HFTrainer-Qwen3.8-27B --revision 9a088a29fe832d5c48a2b5700ca9d581b2c79528 \
   --device cuda --seed 42 --prompt "The capital of France is" --max-new-tokens 4
 python tools/infer.py --model exports/qwen3_8 --image /path/to/bean-leaf.jpg \
   --device cuda --seed 42 --prompt "Describe this leaf." --max-new-tokens 16
 ```
 
 ## Evidence and loss
+
+An anonymous client verified all 18 public shard sizes and SHA-256 identifiers against the pinned upstream release, then read and matched the first and last 64 bytes of every shard. The architecture, tokenizer, processor assets and weight index match the Koala base used in the measured runs. [Hub verification](https://github.com/ZeyuLing/HFTrainer/blob/main/docs/validation/qwen38_hub.json).
 
 Each real-weight run used seed 42, batch size one and 20 optimizer updates on one Koala H200. With WikiText-2, full BF16 SGD ended at a minibatch loss of 2.9103, and rank-16 LoRA AdamW ended at 4.2055. The full Beans image-supervision run ended at 0.1217. Both text runs used a maximum length of 128 tokens. Beans loss covers the target label and turn ending. The traces describe these short runs and their respective training samples.
 

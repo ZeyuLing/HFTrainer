@@ -61,5 +61,19 @@
     "bundle": "EdenLiveBundle",
     "local_dir": "checkpoints/hftrainer/edenlive",
     "access": "Public"
+  },
+  "qwen3_8": {
+    "repo_id": "ZeyuLing/HFTrainer-Qwen3.8-27B",
+    "revision": "9a088a29fe832d5c48a2b5700ca9d581b2c79528",
+    "bundle": "Qwen38Bundle",
+    "local_dir": "checkpoints/hftrainer/qwen3_8/base",
+    "access": "Public"
+  },
+  "deepseek_v41": {
+    "repo_id": "ZeyuLing/HFTrainer-DeepSeek-V4.1-Flash",
+    "revision": "3776c0f749fd8801d8bac1e6952391f352eb9882",
+    "bundle": "DeepSeekV41Bundle",
+    "local_dir": "checkpoints/hftrainer/deepseek_v41/base",
+    "access": "Public"
   }
 }

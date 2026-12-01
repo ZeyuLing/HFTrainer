@@ -1,6 +1,6 @@
 # Model cards
 
-Eight local implementations share a common release contract: a processed Hugging Face checkpoint, a public dataset, one-command training/inference, and auditable evidence. Start with a model below.
+Released model settings include a processed Hugging Face checkpoint, public training data, training and inference commands, and measured evidence. Start with a model below.
 
 | Model / released setting | Task | Public dataset | Evidence |
 | :--- | :--- | :--- | :--- |
@@ -13,13 +13,10 @@ Eight local implementations share a common release contract: a processed Hugging
 | [LTX-Video · 2.5 22B Dev](ltx_video_2_5.md) | Video + audio | CREMA-D audio-video | LoRA loss; official base comparison |
 | [MiniMax-H3 · Base FL2VA](minimax_h3.md) | Video + audio | CREMA-D audio-video | LoRA/held-out loss; official T2VA comparison |
 | [EdenLive · 5B bidirectional](edenlive.md) | Proxy and reference to video | CREMA-D video | Held-out velocity MSE, checkpoint reload and 1280 × 704 upstream comparison |
+| [Qwen3.8-27B](qwen3_8.md) | Text and image generation | WikiText-2 and Beans | Full text, LoRA and image training, held-out evaluation and native reload |
+| [DeepSeek-V4.1-Flash](deepseek_v41.md) | Text and image generation | WikiText-2 and Beans | Official base and merged LoRA inference, full SGD validation in progress |
 
 ## In progress
-
-| Vision-language model | Training recipes | Inference |
-| --- | --- | --- |
-| [Qwen3.8-27B](qwen3_8.md) | Full backbone and LoRA on WikiText-2, image-conditioned label training on Beans | Text and image prompts |
-| [DeepSeek-V4.1-Flash](deepseek_v41.md) | Full backbone and LoRA on WikiText-2, image-conditioned label training on Beans | Text and image prompts |
 
 [MAGI-2 Preview 114B](magi2_preview.md) includes a 100-step audio/video demo and measured CREMA-D output-head training with checkpoint resume.
 

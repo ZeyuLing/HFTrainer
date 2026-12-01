@@ -1,0 +1,27 @@
+{
+  "repo_id": "ZeyuLing/HFTrainer-DeepSeek-V4.1-Flash",
+  "revision": "3776c0f749fd8801d8bac1e6952391f352eb9882",
+  "source": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "source_revision": "314113f8a7dadb388215396ba5fbee2c610a04d6",
+  "public_ungated": true,
+  "files": 58,
+  "official_weight_shards": 48,
+  "total_weight_bytes": 510296708312,
+  "all_pinned_lfs_sha256_matched": true,
+  "anonymous_ranges_per_shard": [
+    "first 64 bytes",
+    "last 64 bytes"
+  ],
+  "all_ranges_equal_to_pinned_upstream": true,
+  "koala_base_metadata_sha256": {
+    "source_revision.json": "e1aaf20d4cfc6c27b0ff6913be7804905fc93edf603359b1b7168ac587696a3a",
+    "tokenizer_config.json": "6ac8c8dc065ed118161d02dd532749ae3f52c243deac27872134fae2f50d8547",
+    "tokenizer.json": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b",
+    "config.json": "84eba44794bb8f917111323c3fd0259c7de567cf9ddcb21fae9c3cd40fdf5414",
+    "chat_template.jinja": "d959d804d5101b79a49b6ff1bf3c54cd5affa9a5a78c503d925f3090040b31c3",
+    "LICENSE": "f2c6c602815669d292889e5be8c802f2ed950653b77999b1584e8e6aed25d040",
+    "weights/config.json": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
+    "weights/model.safetensors.index.json": "74b0686a3d2891980d5e303251b075a3bccae2c2ff650747db2620a649b98fa8"
+  },
+  "public_card_sha256": "c023616bf7be94cc66e08fc5a452dd92db7b4eca01d206940259eccf3e21fe9f"
+}

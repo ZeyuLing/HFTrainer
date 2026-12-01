@@ -47,12 +47,12 @@ not only documented as a convention.
 
 ## Implementations
 
-[Qwen3.8-27B](docs/en/models/qwen3_8.md) and [DeepSeek-V4.1-Flash](docs/en/models/deepseek_v41.md) have native recipes for backbone fine-tuning, LoRA, image-conditioned label training and generation. Their model cards track release-weight validation and reduced-size checks.
-
 [Model cards](docs/en/models/index.md) · [Demo data availability](docs/en/models/demo-data.md) · [Public training evidence](docs/en/models/evidence/public_data/index.md)
 
 | Model | Task | Public training data | Verification scope |
 | :--- | :--- | :--- | :--- |
+| [Qwen3.8-27B](docs/en/models/qwen3_8.md) | Text and image generation | WikiText-2 and Beans | 20 steps each of full text, LoRA and image training, held-out metrics and native reload |
+| [DeepSeek-V4.1-Flash](docs/en/models/deepseek_v41.md) | Text and image generation | WikiText-2 and Beans | 20-step LoRA, native text and image inference, full SGD validation in progress |
 | [ViT-B/16](docs/en/models/vit.md) | Classification | Beans | 20 steps, held-out accuracy, native reload |
 | [TinyLlama 1.1B](docs/en/models/llama.md) | Plain-text LM | WikiText-2 | 20-step LoRA, held-out line-wise perplexity |
 | [Stable Diffusion 1.5](docs/en/models/sd15.md) | Text to image | Smithsonian butterflies | 20-step UNet update, base image demo |

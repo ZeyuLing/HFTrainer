@@ -1,6 +1,6 @@
 # DeepSeek-V4.1-Flash
 
-Native multimodal autoregressive generation and fine-tuning. The base and merged LoRA export have been exercised on Koala H200 hardware. Publication of the processed base on Hugging Face is pending.
+Native multimodal autoregressive generation and fine-tuning. The base and merged LoRA export have been exercised on Koala H200 hardware. The processed base is publicly available on Hugging Face.
 
 ## At a glance
 
@@ -14,7 +14,7 @@ The 40-layer backbone includes the causal encoder and decoder, CSA2, routed expe
 
 | Setting | Source revision | Native training config | Native checkpoint |
 | --- | --- | --- | --- |
-| DeepSeek-V4.1-Flash, autoregressive | [`314113f8a7dadb388215396ba5fbee2c610a04d6`](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/tree/314113f8a7dadb388215396ba5fbee2c610a04d6) | [Full training](https://github.com/ZeyuLing/HFTrainer/blob/main/configs/public_data/deepseek_v41.py) · [LoRA](https://github.com/ZeyuLing/HFTrainer/blob/main/configs/deepseek_v41/train_lora.py) | Locally reproducible base conversion; public processed revision pending |
+| DeepSeek-V4.1-Flash, autoregressive | [`314113f8a7dadb388215396ba5fbee2c610a04d6`](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/tree/314113f8a7dadb388215396ba5fbee2c610a04d6) | [Full training](https://github.com/ZeyuLing/HFTrainer/blob/main/configs/public_data/deepseek_v41.py) · [LoRA](https://github.com/ZeyuLing/HFTrainer/blob/main/configs/deepseek_v41/train_lora.py) | Public · [ZeyuLing/HFTrainer-DeepSeek-V4.1-Flash](https://huggingface.co/ZeyuLing/HFTrainer-DeepSeek-V4.1-Flash) · [`3776c0f749fd8801d8bac1e6952391f352eb9882`](https://huggingface.co/ZeyuLing/HFTrainer-DeepSeek-V4.1-Flash/tree/3776c0f749fd8801d8bac1e6952391f352eb9882) |
 
 The separately released [Flash-1017 checkpoint](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) has its own weights. All measurements below use the original Flash revision in the table.
 
@@ -24,10 +24,10 @@ Install HFTrainer with its Hub download helper. The measured full recipe uses a 
 
 ```bash
 python -m pip install -e . 'huggingface_hub>=0.34,<2'
-python tools/prepare_pretrained_lm.py deepseek_v41 --output checkpoints/hftrainer/deepseek_v41/base
+hf download ZeyuLing/HFTrainer-DeepSeek-V4.1-Flash --revision 3776c0f749fd8801d8bac1e6952391f352eb9882 --local-dir checkpoints/hftrainer/deepseek_v41/base
 ```
 
-The converter verifies file sizes and pinned hashes and writes the architecture, local dispatch metadata, tokenizer and complete weight shards. Pass `--source /path/to/official/revision` to reuse an existing download. The 48 official shards occupy 510.30 GB. With the two Engram tables included, the dense autoregressive graph has 748,979,922,544 parameter elements. Its BF16/FP32 parameters occupy 1.50 TB before gradients, optimizer state and activations. A compact base permits on-demand decoding of frozen expert weights and selected Engram rows for inference and LoRA.
+To rebuild the Hub artifact from its pinned upstream source, run `python tools/prepare_pretrained_lm.py deepseek_v41 --output /path/to/new/base`. The converter verifies file sizes and pinned hashes and writes the architecture, local dispatch metadata, tokenizer and complete weight shards. Pass `--source /path/to/official/revision` to reuse an existing download. The 48 official shards occupy 510.30 GB. With the two Engram tables included, the dense autoregressive graph has 748,979,922,544 parameter elements. Its BF16/FP32 parameters occupy 1.50 TB before gradients, optimizer state and activations. A compact base permits on-demand decoding of frozen expert weights and selected Engram rows for inference and LoRA.
 
 ## Data
 
@@ -64,13 +64,15 @@ python tools/run_public_demo.py deepseek_v41 --mode vision-offload \
 ## Infer
 
 ```bash
-python tools/infer.py --model checkpoints/hftrainer/deepseek_v41/base \
+python tools/infer.py --model ZeyuLing/HFTrainer-DeepSeek-V4.1-Flash --revision 3776c0f749fd8801d8bac1e6952391f352eb9882 \
   --device cuda --seed 42 --prompt "The capital of France is" --max-new-tokens 4
 python tools/infer.py --model exports/deepseek_v41 --image /path/to/bean-leaf.jpg \
   --device cuda --seed 42 --prompt "Describe this leaf." --max-new-tokens 16
 ```
 
 ## Evidence and loss
+
+An anonymous client verified all 48 public shard sizes and SHA-256 identifiers against the pinned upstream release, then read and matched the first and last 64 bytes of every shard. The architecture, tokenizer, processor assets and weight index match the Koala base used in the measured runs. [Hub verification](https://github.com/ZeyuLing/HFTrainer/blob/main/docs/validation/deepseek_v41_hub.json).
 
 On one NVIDIA H200 with PyTorch 2.6.0a0, the WikiText-2 LoRA recipe completed 20 AdamW updates with seed 42, batch size one, maximum length 128 and learning rate 1e-5. Minibatch loss ranged from 1.7322 to 7.8916. The 88 target modules contained 26,574,848 adapter parameters. All 80 attention B matrices changed, while all eight hard-indexer B matrices remained zero. Two independently recomputed slices from layers 0 and 39 matched the merged export exactly.
 
