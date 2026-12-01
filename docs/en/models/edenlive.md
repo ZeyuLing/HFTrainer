@@ -1,6 +1,6 @@
 # EdenLive 5B bidirectional
 
-Render a proxy video using a styled first frame and a single text prompt. The 5B bidirectional offline model completed training, checkpoint reload and inference on one NVIDIA H200. The converted checkpoint is available through local export. Its public HFTrainer Hub revision is pending.
+Render a proxy video using a styled first frame and a single text prompt. The 5B bidirectional offline model completed training, checkpoint reload and inference on one NVIDIA H200. The standalone pretrained base is publicly downloadable from Hugging Face.
 
 ## At a glance
 
@@ -16,13 +16,15 @@ The transformer, text encoder, visual control encoder, VAE and flow UniPC sample
 
 | Setting | Checkpoint | Recipe |
 | --- | --- | --- |
-| 5B bidirectional, static prompt | [VAST-AI/EdenLive, revision 4efc2c4c33af7863f6048e36c2bceb2c30bfae97](https://huggingface.co/VAST-AI/EdenLive/tree/4efc2c4c33af7863f6048e36c2bceb2c30bfae97) | [configs/public_data/edenlive.py](https://github.com/ZeyuLing/HFTrainer/blob/main/configs/public_data/edenlive.py) |
+| 5B bidirectional, static prompt | [ZeyuLing/HFTrainer-EdenLive-5B-Bidirectional](https://huggingface.co/ZeyuLing/HFTrainer-EdenLive-5B-Bidirectional/tree/6d0583177a211e84ae25c4180481099edc37bb8e) (public) | [configs/public_data/edenlive.py](https://github.com/ZeyuLing/HFTrainer/blob/main/configs/public_data/edenlive.py) |
 
-The launcher can export a standalone local HFTrainer checkpoint from the pinned upstream files. Its root metadata selects the local bundle and pipeline for inference. A published HFTrainer Hub revision is pending.
+The public recipe pins revision `6d0583177a211e84ae25c4180481099edc37bb8e` of the standalone base. Its root metadata selects the local bundle and pipeline. The [upstream component weights](https://huggingface.co/VAST-AI/EdenLive/tree/4efc2c4c33af7863f6048e36c2bceb2c30bfae97) and [export manifest](evidence/public_data/edenlive/base-files.json) identify its contents.
+
+The [standalone CREMA-D step-20 weights](https://huggingface.co/ZeyuLing/HFTrainer-EdenLive-5B-Bidirectional/tree/deeb1ed214b4e81ec128038661aa5382de2edd68) under revision `deeb1ed214b4e81ec128038661aa5382de2edd68` reproduce the short training demonstration. Select this revision with the same `--model` argument to render from the trained weights directly. Both revisions and their measured artifact sizes are listed in the [release verification record](evidence/checkpoints/edenlive.json).
 
 ## Setup
 
-Install a CUDA-enabled PyTorch build with BF16 and the PyTorch Adafactor optimizer. The measured environment used Python 3.12.3, PyTorch 2.6.0a0+ecf3bae40a.nv25.01, CUDA 12.8, MMEngine 0.10.7, Accelerate 1.10.1 and PyAV 16.0.1. Allow space for the upstream weights (about 35.5 GB), the standalone export and training state.
+Install a CUDA-enabled PyTorch build with BF16 and the PyTorch Adafactor optimizer. The measured environment used Python 3.12.3, PyTorch 2.6.0a0+ecf3bae40a.nv25.01, CUDA 12.8, MMEngine 0.10.7, Accelerate 1.10.1 and PyAV 16.0.1. Allow space for the standalone base (about 35.5 GB), the training state and any fine-tuned export.
 
 ```bash
 python -m pip install -e ".[edenlive]" "huggingface_hub>=0.34,<2"
@@ -41,7 +43,7 @@ python tools/run_public_demo.py edenlive
 The public recipe runs 20 optimizer steps with batch size one. It caches 5B conditioning features under `.cache/edenlive/` in the dataset directory and writes logs and `checkpoint-iter_20` under `work_dirs/public_data/edenlive/`. To continue from a saved step with the same assets, export `HFTRAINER_CHECKPOINT` pointing at the complete base model, then resume in the same output directory:
 
 ```bash
-export HFTRAINER_CHECKPOINT=checkpoints/hftrainer/edenlive/4efc2c4c33af7863f6048e36c2bceb2c30bfae97
+export HFTRAINER_CHECKPOINT=checkpoints/hftrainer/edenlive
 python tools/train.py configs/public_data/edenlive.py --work-dir work_dirs/public_data/edenlive --auto-resume --cfg-options train_cfg.max_iters=21
 ```
 
@@ -49,10 +51,19 @@ For custom pairs, use `python -m tools.validation.cache_edenlive --help`. Each t
 
 ## Infer
 
-For the default public recipe, the exported base checkpoint is under `checkpoints/hftrainer/edenlive/4efc2c4c33af7863f6048e36c2bceb2c30bfae97`. For a newly fine-tuned model:
+Run the released base directly with a proxy video and a corresponding styled first frame.
 
 ```bash
-BASE=checkpoints/hftrainer/edenlive/4efc2c4c33af7863f6048e36c2bceb2c30bfae97
+python tools/infer.py --model ZeyuLing/HFTrainer-EdenLive-5B-Bidirectional \
+  --revision 6d0583177a211e84ae25c4180481099edc37bb8e \
+  --input proxy.mp4 --first-frame styled.png --prompt 'A volcanic cavern' \
+  --num-frames 25 --num-steps 48 --seed 42 --output outputs/edenlive-base.mp4
+```
+
+The public training launcher downloads the same base under `checkpoints/hftrainer/edenlive`. After fine-tuning, export the updated weights and render the held-out example.
+
+```bash
+BASE=checkpoints/hftrainer/edenlive
 python -m tools.validation.export_edenlive --root "$BASE" \
   --training-checkpoint work_dirs/public_data/edenlive/checkpoint-iter_20 \
   --output checkpoints/edenlive-finetuned

@@ -54,5 +54,12 @@
     "bundle": "MiniMaxH3Bundle",
     "local_dir": "checkpoints/hftrainer/minimax_h3",
     "access": "Manual access approval"
+  },
+  "edenlive": {
+    "repo_id": "ZeyuLing/HFTrainer-EdenLive-5B-Bidirectional",
+    "revision": "6d0583177a211e84ae25c4180481099edc37bb8e",
+    "bundle": "EdenLiveBundle",
+    "local_dir": "checkpoints/hftrainer/edenlive",
+    "access": "Public"
   }
 }

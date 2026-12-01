@@ -138,20 +138,6 @@ def prepare_video_features(model, checkpoint, data):
             marker.touch()
 
 
-def prepare_edenlive_base():
-    from huggingface_hub import snapshot_download
-    from hftrainer.models.edenlive.checkpoint import official_manifest
-    from tools.validation.export_edenlive import export
-
-    revision = "4efc2c4c33af7863f6048e36c2bceb2c30bfae97"
-    output = ROOT / "checkpoints/hftrainer/edenlive" / revision
-    if not output.exists():
-        upstream = snapshot_download("VAST-AI/EdenLive", revision=revision,
-                                     allow_patterns=list(official_manifest()))
-        export(upstream, output)
-    return output
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model", choices=TASK_DATA)
@@ -184,10 +170,6 @@ def main():
             prepare(args.model, checkpoint)
         elif json.loads((checkpoint / "source_revision.json").read_text()) != source:
             raise ValueError("Cached base checkpoint has a different source revision")
-    elif args.model == "edenlive" and args.model not in json.loads(
-        (ROOT / "configs/pretrained/checkpoints.json").read_text()
-    ):
-        checkpoint = prepare_edenlive_base()
     elif args.model == "magi2_preview" and args.model not in json.loads(
         (ROOT / "configs/pretrained/checkpoints.json").read_text()
     ):

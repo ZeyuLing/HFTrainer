@@ -61,8 +61,8 @@ not only documented as a convention.
 | [Wan 2.1 T2V 1.3B](docs/en/models/wan.md) | Text to video | CREMA-D video | Reduced-resolution training; 480p base preview |
 | [LTX-Video 2.5 Dev](docs/en/models/ltx_video_2_5.md) | Video + audio | CREMA-D audio-video | 20-step LoRA; independent official base comparison |
 | [MiniMax-H3 Base](docs/en/models/minimax_h3.md) | Video + audio | CREMA-D audio-video | 20-step LoRA; independent official T2VA comparison |
+| [EdenLive 5B bidirectional](docs/en/models/edenlive.md) | Proxy and reference to video | CREMA-D video | 20-step fine-tuning, checkpoint reload and 1280 × 704 upstream comparison |
 
-Under validation: [EdenLive 5B bidirectional](docs/en/models/edenlive.md).
 
 [MAGI-2 Preview 114B](docs/en/models/magi2_preview.md) has a full native checkpoint conversion, synchronized audio/video inference and a 20-step CREMA-D head-training run. The model card reports four-step and 100-step comparisons against the official eight-H200 configuration, plus a four-H200 diagnostic. The processed Hub release is pending.
 

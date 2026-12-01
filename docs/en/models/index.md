@@ -12,6 +12,7 @@ Eight local implementations share a common release contract: a processed Hugging
 | [Wan 2.1 · T2V 1.3B](wan.md) | Text to video | CREMA-D video | Reduced-resolution loss; 480p base preview |
 | [LTX-Video · 2.5 22B Dev](ltx_video_2_5.md) | Video + audio | CREMA-D audio-video | LoRA loss; official base comparison |
 | [MiniMax-H3 · Base FL2VA](minimax_h3.md) | Video + audio | CREMA-D audio-video | LoRA/held-out loss; official T2VA comparison |
+| [EdenLive · 5B bidirectional](edenlive.md) | Proxy and reference to video | CREMA-D video | Held-out velocity MSE, checkpoint reload and 1280 × 704 upstream comparison |
 
 ## In progress
 
@@ -19,8 +20,6 @@ Eight local implementations share a common release contract: a processed Hugging
 | --- | --- | --- |
 | [Qwen3.8-27B](qwen3_8.md) | Full backbone and LoRA on WikiText-2, image-conditioned label training on Beans | Text and image prompts |
 | [DeepSeek-V4.1-Flash](deepseek_v41.md) | Full backbone and LoRA on WikiText-2, image-conditioned label training on Beans | Text and image prompts |
-
-[EdenLive 5B bidirectional](edenlive.md) completed 5B fine-tuning, checkpoint reload and a 1280 × 704 upstream inference comparison. Publication of the converted Hub checkpoint is pending.
 
 [MAGI-2 Preview 114B](magi2_preview.md) includes a 100-step audio/video demo and measured CREMA-D output-head training with checkpoint resume.
 

@@ -1,0 +1,24 @@
+{
+  "repo_id": "ZeyuLing/HFTrainer-EdenLive-5B-Bidirectional",
+  "access": "Public, anonymous read",
+  "source": {
+    "repo_id": "VAST-AI/EdenLive",
+    "revision": "4efc2c4c33af7863f6048e36c2bceb2c30bfae97"
+  },
+  "settings": {
+    "base": {
+      "revision": "6d0583177a211e84ae25c4180481099edc37bb8e",
+      "files": 15,
+      "total_bytes": 35455862757,
+      "sha256_manifest": "../public_data/edenlive/base-files.json",
+      "anonymous_hub_integrity": "Compared all regular file bytes and all Hub LFS SHA-256 object IDs and sizes against the H200 export."
+    },
+    "crema-d-step20": {
+      "revision": "deeb1ed214b4e81ec128038661aa5382de2edd68",
+      "files": 16,
+      "total_bytes": 25431121645,
+      "sha256_manifest": "../public_data/edenlive/trained-files.json",
+      "anonymous_hub_integrity": "Compared all regular file bytes and all Hub LFS SHA-256 object IDs and sizes against the H200 export."
+    }
+  }
+}
