@@ -14,5 +14,12 @@
   "compressed_ids_sha256": "26b9be2936d236a124ba318a998c417bc7032e3e92a3107fe98deee49f1dc496",
   "visual_tower": "random tiny, 3x5 patches, 2 layers",
   "visual_max_abs_error": 0.0,
-  "visual_input_grad_max_abs_error": 0.0
+  "visual_input_grad_max_abs_error": 0.0,
+  "validation_tokens": {
+    "rows": 128,
+    "shifted_targets": 13007,
+    "first_two_shifted_targets": 167,
+    "validation_sha256": "3f72579ee36bd34cd4e2070886d71a4d2c749c4e91136732dde2981ca669b1b7",
+    "native_rust_tokenization_identical": true
+  }
 }

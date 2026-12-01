@@ -29,6 +29,38 @@ def verify(path, record):
         raise ValueError(f"File digest differs from the pinned upstream revision: {path.name}")
 
 
+def write_base_model_card(directory, family, record):
+    repo_id, revision = record["repo_id"], record["revision"]
+    license_id = {"qwen3_8": "apache-2.0", "deepseek_v41": "mit"}[family]
+    text = f"""---
+base_model: {repo_id}
+license: {license_id}
+library_name: hftrainer
+pipeline_tag: image-text-to-text
+---
+
+# {repo_id.split("/")[-1]} for HFTrainer
+
+This directory contains the native autoregressive base checkpoint prepared from
+the [upstream release](https://huggingface.co/{repo_id}/tree/{revision}).
+The upstream weights are under `weights/`. The root configuration selects the
+HFTrainer implementation and the tokenizer and processor assets are local.
+The original license accompanies the weights in `LICENSE`.
+
+From a checkout of HFTrainer, use the downloaded directory for generation or
+full fine-tuning on the pinned public data.
+
+```bash
+python tools/infer.py --model /path/to/downloaded-checkpoint --device cuda --seed 42 --prompt "The capital of France is" --max-new-tokens 4
+python tools/run_public_demo.py {family} --checkpoint /path/to/downloaded-checkpoint
+```
+
+See the [HFTrainer model card](https://github.com/ZeyuLing/HFTrainer/blob/main/docs/en/models/{family}.md)
+for hardware requirements, image inputs, LoRA, evaluation and dataset attribution.
+"""
+    (directory / "README.md").write_text(text)
+
+
 def prepare(family, output, source=None):
     output = Path(output).resolve()
     record = json.loads((ROOT / f"configs/pretrained/sources/{family}.json").read_text())
@@ -65,6 +97,7 @@ def prepare(family, output, source=None):
         (stage / "config.json").write_text(json.dumps(config, indent=2) + "\n")
         (stage / "source_revision.json").write_text(json.dumps(record, indent=2) + "\n")
         write_artifact_config(stage, FAMILIES[family][0])
+        write_base_model_card(stage, family, record)
         stage.rename(output)
     return output
 

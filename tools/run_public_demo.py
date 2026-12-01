@@ -221,7 +221,7 @@ def main():
                   else f"configs/public_data/{args.model}.py")
         if args.mode == "full-offload":
             recipe = "configs/deepseek_v41/train_offload.py"
-        elif args.mode == "vision-offload":
+        elif args.model == "deepseek_v41" and args.mode in {"vision", "vision-offload"}:
             recipe = "configs/deepseek_v41/train_vision_offload.py"
         command = [
             sys.executable,
@@ -230,9 +230,15 @@ def main():
         ]
         if args.work_dir:
             command.extend(["--work-dir", args.work_dir])
+        env = dict(os.environ, HFTRAINER_CHECKPOINT=str(checkpoint))
+        if args.model == "deepseek_v41" and args.mode != "lora":
+            work_names = {"vision": "deepseek_v41_vision_offload", "vision-offload": "deepseek_v41_vision_offload",
+                          "full-offload": "deepseek_v41_full_offload"}
+            output_dir = Path(args.work_dir or f"work_dirs/public_data/{work_names.get(args.mode, args.model)}")
+            env.setdefault("HFTRAINER_BANK_SCRATCH", str((output_dir / "scratch").resolve()))
         subprocess.run(
             command,
-            env=dict(os.environ, HFTRAINER_CHECKPOINT=str(checkpoint)),
+            env=env,
             check=True,
         )
 

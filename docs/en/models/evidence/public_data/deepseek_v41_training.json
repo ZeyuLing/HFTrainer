@@ -217,6 +217,47 @@
           "predicted_tokens": 167,
           "samples": 2
         }
+      },
+      "sampled_resources": {
+        "method": "nvidia-smi polling, nominal 3 seconds; sampled whole leased GPU, includes runtime and data movement. No competing GPU processes.",
+        "phases": {
+          "base_text": {
+            "samples": 30,
+            "max_device_mib": 20715.0,
+            "mean_device_util_percent": 10.1,
+            "max_process_tree_rss_mib": 37878.5
+          },
+          "base_image": {
+            "samples": 91,
+            "max_device_mib": 22671.0,
+            "mean_device_util_percent": 12.7,
+            "max_process_tree_rss_mib": 148729.5
+          },
+          "train": {
+            "samples": 353,
+            "max_device_mib": 25739.0,
+            "mean_device_util_percent": 19.1,
+            "max_process_tree_rss_mib": 180493.1
+          },
+          "eval": {
+            "samples": 52,
+            "max_device_mib": 21185.0,
+            "mean_device_util_percent": 13.3,
+            "max_process_tree_rss_mib": 118331.4
+          },
+          "export": {
+            "samples": 19,
+            "max_device_mib": 4.0,
+            "mean_device_util_percent": 0.0,
+            "max_process_tree_rss_mib": 20175.5
+          },
+          "trained_text": {
+            "samples": 22,
+            "max_device_mib": 20715.0,
+            "mean_device_util_percent": 14.1,
+            "max_process_tree_rss_mib": 40855.5
+          }
+        }
       }
     }
   }

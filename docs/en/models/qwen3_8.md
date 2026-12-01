@@ -1,6 +1,6 @@
 # Qwen3.8-27B
 
-Native multimodal autoregressive generation and fine-tuning. Public release validation is in progress.
+Native multimodal autoregressive generation and fine-tuning. The BF16 27B base, full text and image fine-tunes, and merged LoRA export have been exercised on a Koala H200. Publication of the processed base on Hugging Face is pending.
 
 ## At a glance
 
@@ -15,6 +15,8 @@ The local backbone owns the gated delta network, interleaved rotary embeddings, 
 | Setting | Source revision | Native training config | Native checkpoint |
 | --- | --- | --- | --- |
 | Qwen3.8-27B, autoregressive | [`37561816e66b5b9153b1b64c10968c18c1e6f4a0`](https://huggingface.co/Qwen/Qwen3.8-27B/tree/37561816e66b5b9153b1b64c10968c18c1e6f4a0) | [Full training](https://github.com/ZeyuLing/HFTrainer/blob/main/configs/public_data/qwen3_8.py) · [LoRA](https://github.com/ZeyuLing/HFTrainer/blob/main/configs/qwen3_8/train_lora.py) | Locally reproducible base conversion; public processed revision pending |
+
+The measurements on this card cover the BF16 27B checkpoint pinned above. Upstream also publishes [27B-FP8](https://huggingface.co/Qwen/Qwen3.8-27B-FP8), [Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next), [2.4T-A95B](https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B) and FP8 editions of both larger architectures. These releases have separate weights and no validation record on this card.
 
 ## Setup
 

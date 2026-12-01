@@ -138,7 +138,37 @@ def compare(root):
                 visual_input_grad_max_abs_error=(native_grad - reference_grad).abs().max().item())
 
 
+def compare_validation_tokens(snapshot, validation):
+    """Cross-check the public evaluation denominator and the tokenizer for every evaluated row."""
+    from hftrainer.datasets.instruction_sft import PlainTextDataset
+
+    expected = "3f72579ee36bd34cd4e2070886d71a4d2c749c4e91136732dde2981ca669b1b7"
+    if hashlib.sha256(validation.read_bytes()).hexdigest() != expected:
+        raise ValueError("Expected the pinned WikiText validation release")
+    dataset = PlainTextDataset(str(validation), str(snapshot), max_length=256, max_samples=128)
+    tokenizer = OfficialTokenizer(snapshot / "tokenizer.json")
+    records = (json.loads(line)["text"] for line in validation.read_text().splitlines() if line.strip())
+    texts = [text for text in records if text.strip()][:128]
+    counts = []
+    for i, text in enumerate(texts):
+        ids = tokenizer.encode(text)[:256]
+        if len(ids) < 256 and (not ids or ids[-1] != 1):
+            ids.append(1)  # EOS for the pinned DeepSeek vocabulary
+        sample = dataset[i]
+        assert ids == sample["input_ids"][sample["attention_mask"].bool()].tolist()
+        assert len(ids) - 1 == int((sample["labels"][1:] != -100).sum())
+        counts.append(len(ids) - 1)
+    assert len(texts) == len(dataset) == 128
+    return {"rows": len(texts), "shifted_targets": sum(counts), "first_two_shifted_targets": sum(counts[:2]),
+            "validation_sha256": expected, "native_rust_tokenization_identical": True}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("snapshot", type=Path)
-    print(json.dumps(compare(parser.parse_args().snapshot), indent=2))
+    parser.add_argument("--validation-jsonl", type=Path, help="Pinned WikiText-2 validation.jsonl")
+    args = parser.parse_args()
+    result = compare(args.snapshot)
+    if args.validation_jsonl:
+        result["validation_tokens"] = compare_validation_tokens(args.snapshot, args.validation_jsonl)
+    print(json.dumps(result, indent=2))

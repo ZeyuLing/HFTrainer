@@ -11,7 +11,7 @@ from torch import nn
 from torch.nn import functional as F
 
 from hftrainer.registry import MODEL_COMPONENTS
-from .bundle import LocalDeepSeekV41
+from .bundle import LocalDeepSeekV41, _load_resident
 from .checkpoint import _is_bank_weight, load_official_backbone
 from hftrainer.tasks.causal_language_modeling.checkpoint import load_shards
 
@@ -50,7 +50,8 @@ class BankStorage:
                 count = weight.numel()
                 self.sizes[name] = (cursor, count)
                 cursor += count
-        root = Path(scratch).resolve(strict=True)
+        root = Path(scratch).expanduser().resolve()
+        root.mkdir(parents=True, exist_ok=True)
         required = 2 * cursor * torch.bfloat16.itemsize
         if shutil.disk_usage(root).free < required:
             raise OSError(f"Master and gradient mappings require {required} bytes on {root}")
@@ -114,8 +115,9 @@ class LocalOffloadedDeepSeekV41(LocalDeepSeekV41):
             raise ValueError("Set HFTRAINER_BANK_SCRATCH to a private, sufficiently large local disk")
         root = Path(pretrained_model_name_or_path)
         config = json.loads((root / "config.json").read_text())
-        if config.get("_hftrainer_resident_weights"):
-            raise ValueError("Select an official base or a full native export for file-backed training")
+        resident = root / "resident" if config.get("_hftrainer_resident_weights") else None
+        if resident is not None and config.get("_hftrainer_weight_layout") != "upstream_shards_v1":
+            raise ValueError("Resident overrides require the base shard directory")
         if config.get("_hftrainer_weight_layout") == "upstream_shards_v1":
             root = root / "weights"
             config = json.loads((root / "config.json").read_text())
@@ -135,6 +137,8 @@ class LocalOffloadedDeepSeekV41(LocalDeepSeekV41):
                         master = storage.allocate(name, weight)
                         master.copy_(weight)
                         weight.data = master
+        if resident is not None:
+            _load_resident(model, resident)
         for name, weight in model.named_parameters():
             if name in storage.sizes and ".ffn.experts." in name:
                 storage.install_gradient_hook(name, weight)

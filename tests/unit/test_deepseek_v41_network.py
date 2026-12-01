@@ -212,6 +212,12 @@ def test_streamed_banks_match_dense_and_export(tmp_path, monkeypatch):
     dense_reload.prepare_tokenizer(TinyTokenizer())
     with torch.no_grad():
         torch.testing.assert_close(dense_reload(ids, **inputs), reload(ids, **inputs), rtol=0, atol=0)
+    from hftrainer.models.deepseek_v41.offload import LocalOffloadedDeepSeekV41
+
+    offloaded = LocalOffloadedDeepSeekV41.from_pretrained(tmp_path / "export", scratch_directory=tmp_path)
+    offloaded.prepare_tokenizer(TinyTokenizer())
+    with torch.no_grad():
+        torch.testing.assert_close(offloaded(ids, **inputs), reload(ids, **inputs), rtol=0, atol=0)
     reload.requires_grad_(True)
     with pytest.raises(RuntimeError, match="requires bank_mode='dense'"):
         reload(ids, **inputs)

@@ -16,9 +16,11 @@ The 40-layer backbone includes the causal encoder and decoder, CSA2, routed expe
 | --- | --- | --- | --- |
 | DeepSeek-V4.1-Flash, autoregressive | [`314113f8a7dadb388215396ba5fbee2c610a04d6`](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/tree/314113f8a7dadb388215396ba5fbee2c610a04d6) | [Full training](https://github.com/ZeyuLing/HFTrainer/blob/main/configs/public_data/deepseek_v41.py) · [LoRA](https://github.com/ZeyuLing/HFTrainer/blob/main/configs/deepseek_v41/train_lora.py) | Locally reproducible base conversion; public processed revision pending |
 
+The separately released [Flash-1017 checkpoint](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) has its own weights. All measurements below use the original Flash revision in the table.
+
 ## Setup
 
-Install HFTrainer with its Hub download helper. The full-recipe and inference memory requirements differ.
+Install HFTrainer with its Hub download helper. The measured full recipe uses a Koala H200 and local NVMe. Allow about 3 TB for writable BF16 expert and Engram masters and their gradient mappings, plus 1.50 TB each for the full trainer checkpoint and standalone export. The compact source needs an additional 510 GB.
 
 ```bash
 python -m pip install -e . 'huggingface_hub>=0.34,<2'
@@ -39,16 +41,17 @@ python tools/run_public_demo.py deepseek_v41 --mode lora
 python tools/run_public_demo.py deepseek_v41 --mode vision
 ```
 
-The default `configs/public_data/deepseek_v41.py` recipe runs 20 optimizer steps with seed 42. Use `--checkpoint` to reuse a prepared base. For direct training, resume or export, set `HFTRAINER_CHECKPOINT` to the same base used for training.
+The default public recipe runs 20 full SGD optimizer steps with seed 42 and a 16-token limit. The public launcher creates scratch mappings under the chosen work directory by default. Set `HFTRAINER_BANK_SCRATCH` to place them on another local NVMe volume. Use `--checkpoint` to reuse a prepared base. For direct training, resume or export, set `HFTRAINER_CHECKPOINT` to the same base used for training.
 
 ```bash
 export HFTRAINER_CHECKPOINT=checkpoints/hftrainer/deepseek_v41/base
+export HFTRAINER_BANK_SCRATCH=/path/to/local/nvme/scratch
 python tools/train.py configs/public_data/deepseek_v41.py --auto-resume --cfg-options train_cfg.max_iters=40
 python tools/export_model.py --config configs/public_data/deepseek_v41.py \
   --checkpoint work_dirs/public_data/deepseek_v41/checkpoint-iter_20 --output exports/deepseek_v41
 ```
 
-The single-process full SGD recipe places writable BF16 routed expert weights and the two Engram tables on local NVMe. Set `HFTRAINER_BANK_SCRATCH` to a scratch directory with capacity for masters and gradients and use a separate output directory for the large training checkpoint.
+The explicit offload commands below select the same single-process SGD implementations. The in-memory AdamW alternatives are `configs/deepseek_v41/train.py` and `configs/deepseek_v41/train_vision.py`. The recorded official-weight full runs use the disk-backed recipes.
 
 ```bash
 export HFTRAINER_BANK_SCRATCH=/path/to/local/nvme/scratch
@@ -71,7 +74,7 @@ python tools/infer.py --model exports/deepseek_v41 --image /path/to/bean-leaf.jp
 
 On one NVIDIA H200 with PyTorch 2.6.0a0, the WikiText-2 LoRA recipe completed 20 AdamW updates with seed 42, batch size one, maximum length 128 and learning rate 1e-5. Minibatch loss ranged from 1.7322 to 7.8916. The 88 target modules contained 26,574,848 adapter parameters. All 80 attention B matrices changed, while all eight hard-indexer B matrices remained zero. Two independently recomputed slices from layers 0 and 39 matched the merged export exactly.
 
-![Raw optimizer-step losses from the DeepSeek-V4.1-Flash reproduction runs](evidence/public_data/deepseek_v41_loss.png)
+[![Raw optimizer-step losses from the DeepSeek-V4.1-Flash reproduction runs](evidence/public_data/deepseek_v41_loss.png)](evidence/public_data/deepseek_v41_loss.png)
 
 [Per-step loss, learning rates, source revisions, merge checks and evaluation](evidence/public_data/deepseek_v41_training.json).
 
