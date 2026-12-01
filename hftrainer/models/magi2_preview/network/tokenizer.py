@@ -2,12 +2,21 @@
 import re
 import unicodedata
 
+import regex
+
 from hftrainer.models.minimax_h3.network.tokenizer import (
-    _BYTE_ENCODER, _qwen_pretokenize, MiniMaxH3Tokenizer,
+    _BYTE_ENCODER, MiniMaxH3Tokenizer,
 )
 
 
-_CJK = re.compile(r"([\u1100-\u11ff\u2e80-\ua4cf\ua840-\uD7AF\uF900-\uFAFF\uFE30-\uFE4F\uFF65-\uFFDC\U00020000-\U0002FFFF])")
+# The reference passes its CJK pattern to Oniguruma. Its final uppercase
+# escape is interpreted as the ASCII range 0..U, including letters and
+# punctuation. Preserve the released behavior, including inside English text.
+_ISOLATED = re.compile(r"([0-U\u1100-\u11ff\u2e80-\ua4cf\ua840-\uD7AF\uF900-\uFAFF\uFE30-\uFE4F\uFF65-\uFFDC])")
+_QWEN_PIECES = regex.compile(
+    r"(?i:'s|'t|'re|'ve|'m|'ll|'d)|[^\r\n\p{L}\p{N}]?[\p{L}\p{M}]+|\p{N}"
+    r"| ?[^\s\p{L}\p{M}\p{N}]+[\r\n]*|\s*[\r\n]+|\s+(?!\S)|\s+"
+)
 
 
 class Magi2PreviewTokenizer(MiniMaxH3Tokenizer):
@@ -20,8 +29,8 @@ class Magi2PreviewTokenizer(MiniMaxH3Tokenizer):
                 yield chunk, (cursor, cursor + chunk_bytes)
                 cursor += chunk_bytes
                 continue
-            for segment in filter(None, _CJK.split(chunk)):
-                for piece in _qwen_pretokenize(segment):
+            for segment in filter(None, _ISOLATED.split(chunk)):
+                for piece in _QWEN_PIECES.findall(segment):
                     byte_piece = "".join(_BYTE_ENCODER[value] for value in piece.encode("utf-8"))
                     for token in self._merge_bpe(byte_piece):
                         yield token, (cursor, cursor + len(token))

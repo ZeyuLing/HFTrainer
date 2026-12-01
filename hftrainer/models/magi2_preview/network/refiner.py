@@ -103,7 +103,25 @@ class RefinerLayer(nn.Module):
 
     def forward(self, x, sizes, order, inverse, rope, window):
         x = x + self.attention(x, sizes, order, inverse, rope, window)
-        return x + self.mlp(x.to(self.mlp.up_gate_proj.weight.dtype), sizes).float()
+        return self._feed_forward(x, sizes)
+
+    def _feed_forward(self, x, sizes, chunk_size=8192):
+        # MLP tokens are independent. A full 1080p latent grid would otherwise
+        # materialize multiple 20-GiB SwiGLU intermediates at once.
+        dtype = self.mlp.up_gate_proj.weight.dtype
+        if x.shape[0] <= chunk_size:
+            return x + self.mlp(x.to(dtype), sizes).float()
+        result = torch.empty_like(x, dtype=torch.float32)
+        offset = 0
+        for modality, count in enumerate(sizes):
+            for start in range(offset, offset + count, chunk_size):
+                end = min(start + chunk_size, offset + count)
+                part = x[start:end]
+                local_sizes = [0] * len(sizes)
+                local_sizes[modality] = end - start
+                result[start:end] = part + self.mlp(part.to(dtype), local_sizes).float()
+            offset += count
+        return result
 
 
 class RefinerBlock(nn.Module):
@@ -133,6 +151,7 @@ class Magi2PreviewRefiner(nn.Module):
         inverse = order.argsort()
         sizes = tuple(packed.modalities.bincount(minlength=3).tolist())
         x, rope = self.pre_adapter(packed.features, packed.coordinates, sizes, order)
+        del packed
         shape = tuple(video.shape[-3:])
         x = self.block(x.to(self.config.dtype), sizes, order, inverse, rope, BlockWindow(shape))
         out = self.post_adapter(x, sizes, inverse)

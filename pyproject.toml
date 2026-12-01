@@ -109,6 +109,7 @@ minimax-h3-fa3 = [
 ]
 
 magi2-preview = [
+    "regex>=2024.5.15",
     "torch>=2.8,<3",
     "einops>=0.8,<1",
     "av>=14,<17",

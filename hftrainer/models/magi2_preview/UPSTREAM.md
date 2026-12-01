@@ -17,7 +17,7 @@ weight snapshot is
   formulation. The local scheduler implements the fixed flow-prediction
   configuration used by Preview.
 - The reference image encoder, Turbo decoder, audio autoencoder and refiner follow upstream `vae2_2.py`, `turbo_vaed.py`, `sa_audio_vae.py`, and `magi2_refiner.py` in `inference/model/`. Local wrappers load the components stored alongside the native denoiser.
-- The text encoder adapts the [Transformers v5.5.0 Qwen3.5 implementation](https://github.com/huggingface/transformers/tree/v5.5.0/src/transformers/models/qwen3_5) and selects the layer used by upstream `qwen35.py`. The tokenizer uses the repository’s Qwen BPE with Preview CJK segmentation.
+- The text encoder adapts the [Transformers v5.5.0 Qwen3.5 implementation](https://github.com/huggingface/transformers/tree/v5.5.0/src/transformers/models/qwen3_5) and selects the layer used by upstream `qwen35.py`. The tokenizer uses the repository’s Qwen BPE and mirrors the released pre-tokenizer. The reference engine interprets the final escape in its CJK expression as the ASCII interval U+0030–U+0055. Matching that behavior affects the shared English negative prompt.
 - The strict shard reader and cached-feature rectified-flow trainer are
   HFTrainer contributions. The training objective is experimental.
 

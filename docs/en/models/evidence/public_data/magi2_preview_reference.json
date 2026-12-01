@@ -1,0 +1,265 @@
+{
+  "source_code": "f68a0f9bbccbea56e0177a9bd912abc3b18ffe61",
+  "upstream_snapshot": "2dea51b64db47ee5b4402d36fd90829a0c58913b",
+  "official_image": "sandai/magi-2-preview@sha256:a81785240796338b9552bade5e62721aabace4a80dd1b30a9bdaa2651821b020",
+  "settings": {
+    "width": 448,
+    "height": 256,
+    "steps": 4,
+    "seed": 42,
+    "prompt": "A person speaks with a sad expression.",
+    "video_guidance": 5,
+    "audio_guidance": 7,
+    "reference_context_parallel": 4,
+    "reference_expert_parallel": 4,
+    "native_gpus": 2
+  },
+  "before_tokenizer_fix": {
+    "latents": {
+      "native_sha256": "2233ca96ae485596c9656169b6fbcd5ceaa7bff66f89f45f5bc64a87d1951358",
+      "official_sha256": "6ad763a8311607f4b1ef0bfc663aede02e0375ade4206e3072a256e70ef55ea4",
+      "streams": {
+        "video": {
+          "native_shape": [
+            1,
+            48,
+            32,
+            16,
+            28
+          ],
+          "reference_shape": [
+            1,
+            48,
+            32,
+            16,
+            28
+          ],
+          "max_abs": 0.4738708734512329,
+          "rmse": 0.08437925136324258,
+          "relative_l2": 0.051807465300084087,
+          "cosine": 0.9987705678602071
+        },
+        "audio": {
+          "native_shape": [
+            1,
+            250,
+            64
+          ],
+          "reference_shape": [
+            1,
+            250,
+            64
+          ],
+          "max_abs": 3.448836326599121,
+          "rmse": 0.4749854190161445,
+          "relative_l2": 0.6470053719074537,
+          "cosine": 0.8208156028688813
+        }
+      }
+    },
+    "decoded": {
+      "shape_frames_h_w_c": [
+        125,
+        256,
+        448,
+        3
+      ],
+      "pixel_mae_0_255": 0.3964240252971649,
+      "psnr_db": 48.852357644761355,
+      "native_mean_rgb": 3.6018929268973214,
+      "reference_mean_rgb": 3.712240257626488,
+      "native_rate": 44100,
+      "reference_rate": 44100,
+      "audio_cosine_decoded": 0.220364808901269,
+      "audio_rmse_decoded": 0.01365988864571048
+    }
+  },
+  "tokenizer": {
+    "crema_d": {
+      "samples": 32,
+      "unique": 6,
+      "old_mismatches": 0,
+      "new_mismatches": 0
+    },
+    "diagnostics": {
+      "samples": 4,
+      "unique": 4,
+      "old_mismatches": 3,
+      "new_mismatches": 0
+    },
+    "fixed_text_encoder": {
+      "positive": {
+        "tokens": 8,
+        "cosine": 0.9999103546142578,
+        "relative_l2": 0.013614019379019737
+      },
+      "negative": {
+        "tokens": 429,
+        "cosine": 0.9998697638511658,
+        "relative_l2": 0.014467943459749222
+      }
+    }
+  },
+  "tuned_reload": {
+    "step": 20,
+    "source_state_sha256": "9da660efa3eacebf847451f43e00085095bc16696ba0264dc5d6ce7f518c926b",
+    "bundle": "Magi2PreviewMediaBundle",
+    "denoiser_parameters": 113934732336,
+    "reloaded_head_keys": [
+      "final_linear_video.weight",
+      "final_linear_audio.weight"
+    ],
+    "head_max_abs_vs_trained": 0,
+    "files": 141,
+    "bytes": 306721970420
+  },
+  "after_tokenizer_fix": {
+    "latents": {
+      "native_sha256": "f639e8077009003f287876cb8434abf27913d4ee4ea57aedf8d2554d54c0678f",
+      "official_sha256": "6ad763a8311607f4b1ef0bfc663aede02e0375ade4206e3072a256e70ef55ea4",
+      "streams": {
+        "video": {
+          "native_shape": [
+            1,
+            48,
+            32,
+            16,
+            28
+          ],
+          "reference_shape": [
+            1,
+            48,
+            32,
+            16,
+            28
+          ],
+          "max_abs": 0.346948504447937,
+          "rmse": 0.05239651992981136,
+          "relative_l2": 0.03217059696848438,
+          "cosine": 0.9994852562895744
+        },
+        "audio": {
+          "native_shape": [
+            1,
+            250,
+            64
+          ],
+          "reference_shape": [
+            1,
+            250,
+            64
+          ],
+          "max_abs": 0.8802919387817383,
+          "rmse": 0.09156920412329865,
+          "relative_l2": 0.12473175932806936,
+          "cosine": 0.9925316239165801
+        }
+      }
+    },
+    "decoded": {
+      "shape_frames_h_w_c": [
+        125,
+        256,
+        448,
+        3
+      ],
+      "pixel_mae_0_255": 0.255228191614151,
+      "psnr_db": 51.53906380197409,
+      "native_mean_rgb": 3.8774540318080355,
+      "reference_mean_rgb": 3.712240257626488,
+      "native_rate": 44100,
+      "reference_rate": 44100,
+      "audio_cosine_decoded": 0.13660267203630236,
+      "audio_rmse_decoded": 0.004309442404457233
+    }
+  },
+  "audio_codec_on_identical_official_latent": {
+    "input": "reference-4h200/latents.safetensors",
+    "input_shape": [
+      1,
+      64,
+      250
+    ],
+    "waveform_shape": [
+      1,
+      2,
+      512000
+    ],
+    "dtype": "float32",
+    "device": "cpu",
+    "max_abs": 0.0,
+    "rmse": 0.0,
+    "cosine": 0.9999999999999759
+  },
+  "base_i2v": {
+    "video": {
+      "codec": "h264",
+      "width": 448,
+      "height": 256,
+      "fps": "25/2",
+      "frames": 125,
+      "duration_s": 10.0,
+      "pixel_mean": 82.00954933965774,
+      "pixel_std": 48.16544336574993,
+      "mean_frame_difference": 4.797471545991444
+    },
+    "audio": {
+      "codec": "aac",
+      "channels": 2,
+      "sample_rate": 44100,
+      "duration_s": 10.0,
+      "rms": 0.032563574612140656
+    },
+    "seed": 42,
+    "base_steps": 100,
+    "corrected_tokenizer": false,
+    "sha256": "36f387a4d35c14c53a727d8f47cf22af7311a2d84ca79907d5949da039410c09"
+  },
+  "refiner": {
+    "video": {
+      "codec": "h264",
+      "width": 1920,
+      "height": 1088,
+      "fps": "25",
+      "duration_s": 9.96,
+      "frames": 249,
+      "pixel_mean": 16.55853997267153
+    },
+    "audio": {
+      "codec": "aac",
+      "channels": 2,
+      "sample_rate": 44100,
+      "duration_s": 10.0,
+      "rms": 0.007569336714849519
+    },
+    "sha256": "4dadbb1807923c47af9154ebd2781ebb9a1c26fc3223239024a2994a613d8593",
+    "seed": 42,
+    "base_steps": 4,
+    "corrected_tokenizer": false,
+    "refiner_steps": 5
+  },
+  "base_t2v": {
+    "video": {
+      "codec": "h264",
+      "width": 448,
+      "height": 256,
+      "fps": "25/2",
+      "frames": 125,
+      "duration_s": 10.0,
+      "pixel_mean": 90.27569389415923,
+      "pixel_std": 77.38845371550339,
+      "mean_frame_difference": 1.283037340952321
+    },
+    "audio": {
+      "codec": "aac",
+      "channels": 2,
+      "sample_rate": 44100,
+      "duration_s": 10.0,
+      "rms": 0.03832437843084335
+    },
+    "seed": 42,
+    "base_steps": 100,
+    "corrected_tokenizer": true,
+    "sha256": "f6d1fccabbbb08461971992e89bbf9d0d7c7d540adc0b7a99eea03b0b0c6b57a"
+  }
+}

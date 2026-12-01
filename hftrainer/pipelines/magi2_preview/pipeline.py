@@ -24,6 +24,7 @@ class Magi2PreviewLatentPipeline(BasePipeline):
         audio_guidance: float = 7.0,
         reference_images=(),
         generator=None,
+        sequential_guidance=False,
     ) -> tuple[torch.Tensor, torch.Tensor]:
         """Sample a single clip as video BCTHW and audio BLC latent tensors."""
         config = self.bundle.transformer.config
@@ -46,16 +47,24 @@ class Magi2PreviewLatentPipeline(BasePipeline):
         audio_scheduler = Magi2PreviewFlowUniPC(num_inference_steps, shift)
         for timestep in video_scheduler.timesteps:
             time = timestep.to(device=device, dtype=video.dtype).expand(2) / 1000
-            video_flow, audio_flow = self.bundle.predict_velocity(
-                video.expand(2, -1, -1, -1, -1),
-                audio.expand(2, -1, -1),
-                text,
-                time,
-                lengths,
-                reference_images,
-            )
-            video_cond, video_null = video_flow[:1], video_flow[1:]
-            audio_cond, audio_null = audio_flow[:1], audio_flow[1:]
+            if sequential_guidance:
+                video_cond, audio_cond = self.bundle.predict_velocity(
+                    video, audio, text[:1], time[:1], lengths[:1], reference_images,
+                )
+                video_null, audio_null = self.bundle.predict_velocity(
+                    video, audio, text[1:], time[1:], lengths[1:], reference_images,
+                )
+            else:
+                video_flow, audio_flow = self.bundle.predict_velocity(
+                    video.expand(2, -1, -1, -1, -1),
+                    audio.expand(2, -1, -1),
+                    text,
+                    time,
+                    lengths,
+                    reference_images,
+                )
+                video_cond, video_null = video_flow[:1], video_flow[1:]
+                audio_cond, audio_null = audio_flow[:1], audio_flow[1:]
             video = video_scheduler.step(video_null + video_guidance * (video_cond - video_null), video)
             audio = audio_scheduler.step(audio_null + audio_guidance * (audio_cond - audio_null), audio)
         return video, audio

@@ -125,6 +125,10 @@ def test_preview_seeded_two_stream_sampling():
     kwargs = dict(video_grid=(1, 2, 2), audio_length=3, num_inference_steps=4)
     first = pipeline(prompt, negative, **kwargs)
     second = pipeline(prompt, negative, **kwargs)
+    sequential = pipeline(prompt, negative, sequential_guidance=True, **kwargs)
+    for fused, separate in zip(first, sequential):
+        torch.testing.assert_close(fused, separate, atol=1e-5, rtol=1e-5)
+
     for actual, expected, shape in zip(first, second, ((1, 4, 1, 2, 2), (1, 3, 6))):
         assert actual.shape == shape and torch.isfinite(actual).all()
         torch.testing.assert_close(actual, expected, atol=0, rtol=0)
@@ -170,3 +174,25 @@ def test_turbo_decoder_loads_published_alignment_heads(tmp_path):
     torch.save({"ema_state_dict": state}, checkpoint)
     with pytest.raises(ValueError, match="decoder.bias"):
         TinyDecoder.from_pretrained(tmp_path)
+
+
+def test_refiner_chunked_mlp_preserves_modality_weights():
+    from hftrainer.models.magi2_preview.network.refiner import RefinerConfig, RefinerLayer
+
+    cfg = RefinerConfig(hidden_size=16, head_dim=8, num_query_groups=2,
+                        params_dtype="float32", mm_layers=(0,))
+    x = torch.randn(12, 16)
+    for index in (0, 1):
+        layer = RefinerLayer(cfg, index)
+        sizes = (7, 0, 5)
+        expected = layer._feed_forward(x, sizes, chunk_size=12)
+        actual = layer._feed_forward(x, sizes, chunk_size=3)
+        torch.testing.assert_close(actual, expected)
+
+
+def test_preview_prompt_segmentation_matches_released_splitter():
+    from hftrainer.models.magi2_preview.network.tokenizer import _ISOLATED, _QWEN_PIECES
+
+    text = "MP3: 中文𠀀V"
+    assert list(filter(None, _ISOLATED.split(text))) == ["M", "P", "3", ":", " ", "中", "文", "𠀀V"]
+    assert _QWEN_PIECES.findall(" café a\u0301") == [" café", " a\u0301"]

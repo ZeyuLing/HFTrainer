@@ -114,6 +114,9 @@ class Magi2PreviewMediaPipeline(Magi2PreviewLatentPipeline):
                 positive, negative, video_grid=(32, height // 16, width // 16),
                 audio_length=250, seed=seed, num_inference_steps=num_inference_steps,
                 reference_images=references, generator=generator,
+                # The 540p base and refiner grid exceed the two-H200 activation
+                # budget when the positive and negative batches run together.
+                sequential_guidance=height * width >= 512 * 896,
             )
         finally:
             self.bundle.transformer.to("cpu")

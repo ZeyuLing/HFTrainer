@@ -64,7 +64,7 @@ not only documented as a convention.
 
 Under validation: [EdenLive 5B bidirectional](docs/en/models/edenlive.md).
 
-[MAGI-2 Preview 114B](docs/en/models/magi2_preview.md) has a full native checkpoint conversion, synchronized audio/video inference and a 20-step CREMA-D head-training run. Official output parity and the processed Hub release are pending.
+[MAGI-2 Preview 114B](docs/en/models/magi2_preview.md) has a full native checkpoint conversion, synchronized audio/video inference and a 20-step CREMA-D head-training run. A four-step run against the official implementation measured 51.54 dB video PSNR and 0.99253 audio latent cosine. Decoded waveform agreement was low. The processed Hub release is pending.
 
 “Reference aligned” refers to isolated development-time numerical checks. The
 reference packages are not installed as product dependencies and are not
