@@ -1,0 +1,110 @@
+{
+  "native": {
+    "kind": "native",
+    "official_repo": "Qwen/Qwen3.8-27B",
+    "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+    "reference_version": null,
+    "config_sha256": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab",
+    "weight_index_sha256": "77042094076611b69791a610065f28b7013b8c621795fa86ddccc8bac7d1b9df",
+    "seed": 42,
+    "dtype": "bfloat16",
+    "input": "The capital of France is",
+    "input_ids": [
+      760,
+      6511,
+      314,
+      9338,
+      369
+    ],
+    "output_ids": [
+      11751,
+      13,
+      198,
+      760
+    ],
+    "output": " Paris.\nThe",
+    "torch": "2.6.0a0+ecf3bae40a.nv25.01",
+    "device": "NVIDIA H200",
+    "peak_gib": 51.0188627243042,
+    "model_source": {
+      "__init__.py": "cafce3e900fd1da03dd2385bc0e28d5c96c35bf89a86fbed4d7d3987d8432cfc",
+      "model.py": "1a6616130143aa7d37fce6486f67d3f803a8153df06bd07576a61c77bcfe3bf2",
+      "text.py": "6bf265e52129756cb433cd143070f34d0136959ecb4103e8289a377b2c726303",
+      "vision.py": "16d097301fa57e1f39b393015edb25cfd19d98f98cf1c985a7de065994c36a4a"
+    },
+    "evaluator_sha256": "402dae58cbb3f24d3ce1c888f595e73a2117d92c0184b5c42f2add0f639a6c3a"
+  },
+  "reference": {
+    "kind": "reference",
+    "official_repo": "Qwen/Qwen3.8-27B",
+    "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+    "reference_version": "5.8.1",
+    "config_sha256": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab",
+    "weight_index_sha256": "77042094076611b69791a610065f28b7013b8c621795fa86ddccc8bac7d1b9df",
+    "seed": 42,
+    "dtype": "bfloat16",
+    "input": "The capital of France is",
+    "input_ids": [
+      760,
+      6511,
+      314,
+      9338,
+      369
+    ],
+    "output_ids": [
+      11751,
+      13,
+      198,
+      760
+    ],
+    "output": " Paris.\nThe",
+    "torch": "2.6.0a0+ecf3bae40a.nv25.01",
+    "device": "NVIDIA H200",
+    "peak_gib": 55.6923041343689,
+    "model_source": {
+      "__init__.py": "cafce3e900fd1da03dd2385bc0e28d5c96c35bf89a86fbed4d7d3987d8432cfc",
+      "model.py": "1a6616130143aa7d37fce6486f67d3f803a8153df06bd07576a61c77bcfe3bf2",
+      "text.py": "6bf265e52129756cb433cd143070f34d0136959ecb4103e8289a377b2c726303",
+      "vision.py": "16d097301fa57e1f39b393015edb25cfd19d98f98cf1c985a7de065994c36a4a"
+    },
+    "evaluator_sha256": "402dae58cbb3f24d3ce1c888f595e73a2117d92c0184b5c42f2add0f639a6c3a"
+  },
+  "metrics": [
+    {
+      "step": 1,
+      "same_context": true,
+      "top1": true,
+      "cosine": 0.9999319314956665,
+      "max_abs": 0.125,
+      "mean_abs": 0.019601868465542793,
+      "relative_rms": 0.009189600124955177
+    },
+    {
+      "step": 2,
+      "same_context": true,
+      "top1": true,
+      "cosine": 0.9998850226402283,
+      "max_abs": 0.125,
+      "mean_abs": 0.02432706579566002,
+      "relative_rms": 0.014835194684565067
+    },
+    {
+      "step": 3,
+      "same_context": true,
+      "top1": true,
+      "cosine": 0.999961256980896,
+      "max_abs": 0.125,
+      "mean_abs": 0.0191833283752203,
+      "relative_rms": 0.00701083755120635
+    },
+    {
+      "step": 4,
+      "same_context": true,
+      "top1": true,
+      "cosine": 0.9999691247940063,
+      "max_abs": 0.125,
+      "mean_abs": 0.015378881245851517,
+      "relative_rms": 0.005581204313784838
+    }
+  ]
+}

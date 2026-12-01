@@ -37,6 +37,9 @@ _BUILTIN_METHOD_MODULES = (
     'hftrainer.datasets.text_to_image.hf_image_folder',
     # Causal language modelling
     'hftrainer.models.llama.bundle',
+    'hftrainer.models.qwen3_8.bundle',
+    'hftrainer.models.deepseek_v41.bundle',
+    'hftrainer.models.deepseek_v41.offload',
     'hftrainer.tasks.causal_language_modeling.trainer',
     'hftrainer.tasks.causal_language_modeling.pipeline',
     'hftrainer.datasets.instruction_sft.alpaca',

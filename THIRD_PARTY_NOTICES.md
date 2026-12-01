@@ -1,5 +1,13 @@
 # Third-party notices
 
+## Qwen3.8-27B
+
+HFTrainer adapts the Qwen3.5-family dense text and vision modules from Hugging Face Transformers for the Qwen3.8-27B checkpoint. The local changes include a differentiable chunked delta recurrence and integration with HFTrainer's training, checkpoint and generation paths. The code retains the Qwen and Hugging Face copyright notices. The published checkpoint and reference modules use Apache-2.0. [Checkpoint revision](https://huggingface.co/Qwen/Qwen3.8-27B/tree/37561816e66b5b9153b1b64c10968c18c1e6f4a0) · [Transformers Qwen3.5 reference](https://github.com/huggingface/transformers/tree/cc832f9055ba11c8c55f918ab4bda9472b910d48/src/transformers/models/qwen3_5) · [Included Apache license](hftrainer/models/qwen3_8/LICENSE).
+
+## DeepSeek-V4.1-Flash
+
+The image processor, prompt encoding, vision backbone and Engram hashing code adapt DeepSeek's MIT-licensed release. The native training path also adapts attention, context gathering, cache quantization and residual layers from NVIDIA NeMo AutoModel v0.7.0 under Apache-2.0. Source copyright notices and both license texts accompany the implementation. [DeepSeek reference revision](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/tree/314113f8a7dadb388215396ba5fbee2c610a04d6) · [NeMo AutoModel](https://github.com/NVIDIA-NeMo/Automodel/tree/48c88e16798246e8c7f1b9ea3974bfc488bd0849) · [Included MIT license](hftrainer/models/deepseek_v41/LICENSE) · [Included Apache license](hftrainer/models/deepseek_v41/LICENSE.apache-2.0).
+
 ## MiniMax-H3
 
 `hftrainer/models/minimax_h3` contains a repository-local, modified

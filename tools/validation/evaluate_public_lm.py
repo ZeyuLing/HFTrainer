@@ -47,7 +47,7 @@ def main():
                 if k in {"input_ids", "attention_mask", "labels"}
             }
             with torch.autocast("cuda", dtype=torch.bfloat16):
-                output = bundle.model(**batch)
+                output = bundle.forward_logits(**batch)
             n = int((batch["labels"][:, 1:] != -100).sum())
             total += float(output.loss) * n
             count += n

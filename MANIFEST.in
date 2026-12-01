@@ -1,7 +1,14 @@
 include README.md
 include THIRD_PARTY_NOTICES.md
 include mkdocs.yml
+include requirements.txt
 recursive-include configs *.py
+recursive-include configs/pretrained *.json
+include configs/public_data/datasets.json
+include hftrainer/models/qwen3_8/LICENSE
+include hftrainer/models/deepseek_v41/LICENSE hftrainer/models/deepseek_v41/LICENSE.apache-2.0
+include docs/validation/qwen38*.json docs/validation/deepseek_v41*.json docs/validation/beans_image_sft.json
+include docs/en/models/evidence/public_data/qwen3_8* docs/en/models/evidence/public_data/deepseek_v41*
 recursive-include docs *.md
 recursive-include assets *
 include tools/download_checkpoints.sh

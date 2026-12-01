@@ -15,6 +15,11 @@ Eight local implementations share a common release contract: a processed Hugging
 
 ## In progress
 
+| Vision-language model | Training recipes | Inference |
+| --- | --- | --- |
+| [Qwen3.8-27B](qwen3_8.md) | Full backbone and LoRA on WikiText-2, image-conditioned label training on Beans | Text and image prompts |
+| [DeepSeek-V4.1-Flash](deepseek_v41.md) | Full backbone and LoRA on WikiText-2, image-conditioned label training on Beans | Text and image prompts |
+
 [EdenLive 5B bidirectional](edenlive.md) completed 5B fine-tuning, checkpoint reload and a 1280 × 704 upstream inference comparison. Publication of the converted Hub checkpoint is pending.
 
 [MAGI-2 Preview 114B](magi2_preview.md) includes a 100-step audio/video demo and measured CREMA-D output-head training with checkpoint resume.

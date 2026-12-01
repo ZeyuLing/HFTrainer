@@ -15,6 +15,8 @@ TASK_DATA = {
     "edenlive": "crema_d_mini",
     "vit": "beans",
     "llama": "wikitext2",
+    "qwen3_8": "wikitext2",
+    "deepseek_v41": "wikitext2",
     "sd15": "smithsonian_butterflies",
     "dmd": "smithsonian_butterflies",
     "stylegan2": "smithsonian_butterflies",
@@ -158,13 +160,30 @@ def main():
     )
     parser.add_argument("--work-dir", help="Override training output directory")
     parser.add_argument("--prepare-only", action="store_true")
+    parser.add_argument("--mode", choices=("full", "lora", "vision", "full-offload"),
+                        help="Training recipe for Qwen3.8 and DeepSeek V4.1 (default: full)")
     args = parser.parse_args()
     os.chdir(ROOT)
     if str(ROOT) not in sys.path:
         sys.path.insert(0, str(ROOT))
-    data = download_dataset(TASK_DATA[args.model])
+    native_lm = args.model in {"qwen3_8", "deepseek_v41"}
+    if args.mode and not native_lm:
+        parser.error("--mode applies to qwen3_8 and deepseek_v41")
+    if args.mode == "full-offload" and args.model != "deepseek_v41":
+        parser.error("--mode full-offload requires deepseek_v41")
+    data = download_dataset("beans" if args.mode == "vision" else TASK_DATA[args.model])
+    releases = json.loads((ROOT / "configs/pretrained/checkpoints.json").read_text())
+
     if args.checkpoint:
         checkpoint = args.checkpoint.expanduser().resolve(strict=True)
+    elif native_lm and args.model not in releases:
+        from tools.prepare_pretrained_lm import prepare
+        source = json.loads((ROOT / f"configs/pretrained/sources/{args.model}.json").read_text())
+        checkpoint = ROOT / "checkpoints/hftrainer" / args.model / source["revision"]
+        if not checkpoint.exists():
+            prepare(args.model, checkpoint)
+        elif json.loads((checkpoint / "source_revision.json").read_text()) != source:
+            raise ValueError("Cached base checkpoint has a different source revision")
     elif args.model == "edenlive" and args.model not in json.loads(
         (ROOT / "configs/pretrained/checkpoints.json").read_text()
     ):
@@ -184,9 +203,7 @@ def main():
     else:
         from huggingface_hub import snapshot_download
 
-        record = json.loads((ROOT / "configs/pretrained/checkpoints.json").read_text())[
-            args.model
-        ]
+        record = releases[args.model]
         checkpoint = Path(
             snapshot_download(
                 record["repo_id"],
@@ -200,10 +217,14 @@ def main():
     if args.model in {"minimax_h3", "ltx_video"}:
         prepare_video_features(args.model, checkpoint, data)
     if not args.prepare_only:
+        recipe = (f"configs/{args.model}/train_{args.mode}.py" if args.mode in {"lora", "vision"}
+                  else f"configs/public_data/{args.model}.py")
+        if args.mode == "full-offload":
+            recipe = "configs/deepseek_v41/train_offload.py"
         command = [
             sys.executable,
             "tools/train.py",
-            f"configs/public_data/{args.model}.py",
+            recipe,
         ]
         if args.work_dir:
             command.extend(["--work-dir", args.work_dir])

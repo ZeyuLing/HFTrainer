@@ -1,0 +1,25 @@
+{
+  "scope": "Tiny CPU float32 random-weight conditional generation and backpropagation",
+  "architecture_source": "Qwen/Qwen3.8-27B@37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "reference": "transformers==5.8.1 Qwen3_5ForConditionalGeneration (eager)",
+  "torch": "2.10.0+cpu",
+  "seed": 20261201,
+  "fixtures_sha256": {
+    "config.json": "1132e882658b6bbe2217dc5475f371c273be8e3e7fbb6de733020e801844f32c",
+    "model.safetensors": "440239caf9c32b2015a097fc6fffdd3639726e8586c0f64a3747d12eb5cce7c8",
+    "expected.safetensors": "e7893275a88db5d95d652d69ffe7dde204c971a6a652062a4e0a4c10432def08"
+  },
+  "text_logits_max_abs": 8.940696716308594e-08,
+  "image_logits_max_abs": 1.043081283569336e-07,
+  "video_logits_max_abs": 1.043081283569336e-07,
+  "joint_loss_reference": 12.622804641723633,
+  "joint_loss_local": 12.622803688049316,
+  "gradients_compared": 89,
+  "max_gradient_abs": 5.960464477539062e-07,
+  "greedy_continuation_ids": [
+    63,
+    17,
+    21,
+    7
+  ]
+}

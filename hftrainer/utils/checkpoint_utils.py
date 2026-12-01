@@ -59,22 +59,23 @@ def find_latest_checkpoint(work_dir: str) -> Optional[str]:
     return latest
 
 
-def load_checkpoint(path: str, map_location='cpu') -> dict:
+def load_checkpoint(path: str, map_location='cpu', *, mmap=False) -> dict:
     """Load a checkpoint file (safetensors or pytorch)."""
     import torch
 
+    load_options = {"mmap": True} if mmap else {}
     if os.path.isfile(path):
         if path.endswith('.safetensors'):
             from safetensors.torch import load_file
             return load_file(path, device=map_location)
         else:
-            return torch.load(path, map_location=map_location, weights_only=False)
+            return torch.load(path, map_location=map_location, weights_only=False, **load_options)
     elif os.path.isdir(path):
         # Prefer HF-Trainer selective model weights over accelerator state files.
         pt_path = os.path.join(path, 'model.pt')
         if os.path.exists(pt_path):
             import torch
-            return torch.load(pt_path, map_location=map_location, weights_only=False)
+            return torch.load(pt_path, map_location=map_location, weights_only=False, **load_options)
         st_path = os.path.join(path, 'model.safetensors')
         if os.path.exists(st_path):
             from safetensors.torch import load_file
@@ -82,7 +83,7 @@ def load_checkpoint(path: str, map_location='cpu') -> dict:
         pt_path = os.path.join(path, 'pytorch_model.bin')
         if os.path.exists(pt_path):
             import torch
-            return torch.load(pt_path, map_location=map_location, weights_only=False)
+            return torch.load(pt_path, map_location=map_location, weights_only=False, **load_options)
     raise FileNotFoundError(f"No checkpoint found at: {path}")
 
 

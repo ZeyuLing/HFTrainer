@@ -32,6 +32,8 @@ runtime orchestration rather than model definitions.
 
 ## Public models and data
 
-All eight model families have processed Hugging Face checkpoints, public-data training recipes and a common English model-card format. Start with the [model catalog](models/index.md), [public datasets](models/demo-data.md) and [release standard](models/standard.md).
+The [Qwen3.8-27B](models/qwen3_8.md) and [DeepSeek-V4.1-Flash](models/deepseek_v41.md) cards describe the native fine-tuning and inference recipes and identify the settings verified so far.
+
+Eight released model families have processed Hugging Face checkpoints, public-data training recipes and a common English model-card format. Start with the [model catalog](models/index.md), [public datasets](models/demo-data.md) and [release standard](models/standard.md).
 
 Full-weight H3 T2VA and LTX dev generation were compared with independent official implementations on an H200. The cards distinguish these base-model comparisons from short public-data training, reduced-resolution checks and untested settings. Short runs do not establish convergence.

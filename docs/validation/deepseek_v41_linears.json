@@ -1,0 +1,76 @@
+{
+  "revision": "314113f8a7dadb388215396ba5fbee2c610a04d6",
+  "real_linear_probes": [
+    {
+      "parameter": "layers.0.ffn.experts.0.w1.weight",
+      "first_row": 5,
+      "shape": [
+        4,
+        64
+      ],
+      "activation_max_abs": 0.0,
+      "raw_weight_sha256": "9c5406baf9679c15f33c4e07853e7252db5f7fb1166664c6092ca3eeadea797a",
+      "forward_bf16_max_abs": 0.0,
+      "forward_rounding_vs_fp64_max_abs": 0.00047135353088378906,
+      "input_ste_grad_bf16_max_abs": 0.0,
+      "input_ste_grad_rounding_vs_fp64_max_abs": 0.000457763671875,
+      "dense_weight_grad_bf16_max_abs": 0.0,
+      "dense_weight_grad_rounding_vs_fp64_max_abs": 0.0126953125
+    },
+    {
+      "parameter": "layers.0.attn.wq_a.weight",
+      "first_row": 33,
+      "shape": [
+        4,
+        64
+      ],
+      "activation_max_abs": 0.0,
+      "raw_weight_sha256": "3477dbceba27eb01479c47aabec492cfea732e023e7a75e4fd2c4a46b4868536",
+      "forward_bf16_max_abs": 0.0,
+      "forward_rounding_vs_fp64_max_abs": 0.0004996657371520996,
+      "input_ste_grad_bf16_max_abs": 0.0,
+      "input_ste_grad_rounding_vs_fp64_max_abs": 0.00035858154296875,
+      "dense_weight_grad_bf16_max_abs": 0.0,
+      "dense_weight_grad_rounding_vs_fp64_max_abs": 0.0126953125
+    }
+  ],
+  "shard_count": 48,
+  "dense_backbone_slots": 47272,
+  "dense_parameter_count": 748979922544,
+  "dense_parameter_bytes": 1498232617408,
+  "tensor_count": 96085,
+  "header_schema_sha256": "38cf89ad50616da8549dd347208602c18b1967d244caf06fda5a6d5871f1c7b1",
+  "dtype_counts": {
+    "BF16": 520,
+    "F32": 387,
+    "F8_E8M0": 47589,
+    "F8_E4M3": 357,
+    "I8": 47232
+  },
+  "block_probes": [
+    {
+      "parameter": "layers.0.ffn.experts.0.w1.weight",
+      "row": 5,
+      "column": 32,
+      "values": 32,
+      "max_abs_error": 0.0,
+      "source_block_sha256": "11ede96ed13e672d7550e7011a75327bf1473692f2408a2ed1ce5074c45f02d2"
+    },
+    {
+      "parameter": "layers.0.attn.wq_a.weight",
+      "row": 33,
+      "column": 32,
+      "values": 32,
+      "max_abs_error": 0.0,
+      "source_block_sha256": "d81ee2f56663292df6f82df5be29c88d871b96dbf103436578c3f588f476aa34"
+    },
+    {
+      "parameter": "layers.1.engram.embed.weight",
+      "row": 33,
+      "column": 32,
+      "values": 32,
+      "max_abs_error": 0.0,
+      "source_block_sha256": "f6f3e54530c22ad41c9c1ae4f8576a644f9b18f7406d59b98444a11760a454b3"
+    }
+  ]
+}

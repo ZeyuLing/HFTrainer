@@ -1,0 +1,21 @@
+{
+  "scope": "Reduced-width DeepSeek, single CPU process. Exercises file-backed BF16 expert and Engram masters. Short token strings verify persistence.",
+  "config": "configs/deepseek_v41/train_offload.py",
+  "seed": 42,
+  "pytorch": "2.10.0+cpu",
+  "accelerate": "1.10.1",
+  "dataset_text": "healthy healthy healthy healthy healthy",
+  "losses": [
+    11.6615,
+    11.6606
+  ],
+  "resumed_from": "checkpoint-iter_1",
+  "continued_at_step": 2,
+  "checkpoint_layout": "dense_offloaded_v1",
+  "exported_config_sha256": "743c5fc4bc292f14ad6df5104ec36d8c0e8ab72a81f11facc57627b6224fc869",
+  "inference": {
+    "prompt": "healthy healthy",
+    "max_new_tokens": 1,
+    "output": "赶往"
+  }
+}

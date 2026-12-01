@@ -24,6 +24,8 @@ FAMILIES = {
         "text_generation",
         "hftrainer.tasks.causal_language_modeling",
     ),
+    "qwen3_8": ("Qwen38Bundle", "CausalLMPipeline", "text_generation", "hftrainer.tasks.causal_language_modeling"),
+    "deepseek_v41": ("DeepSeekV41Bundle", "CausalLMPipeline", "text_generation", "hftrainer.tasks.causal_language_modeling"),
     "sd15": ("SD15Bundle", "SD15Pipeline", "text_to_image", "hftrainer.pipelines.sd15"),
     "dmd": ("DMDBundle", "DMDPipeline", "text_to_image", "hftrainer.pipelines.dmd"),
     "stylegan2": (
@@ -108,6 +110,12 @@ def config_from_pretrained(model, *, revision=None, device=None):
     elif family == "llama":
         import hftrainer.models.llama
         import hftrainer.tasks.causal_language_modeling
+    elif family == "qwen3_8":
+        import hftrainer.models.qwen3_8
+        import hftrainer.tasks.causal_language_modeling
+    elif family == "deepseek_v41":
+        import hftrainer.models.deepseek_v41
+        import hftrainer.tasks.causal_language_modeling
     elif family == "sd15":
         import hftrainer.models.sd15
         import hftrainer.pipelines.sd15
@@ -135,6 +143,8 @@ def config_from_pretrained(model, *, revision=None, device=None):
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
     model_cfg = {"type": bundle, "from_pretrained": str(root)}
     pipeline_cfg = {"type": pipeline}
+    if family in {"qwen3_8", "deepseek_v41"}:
+        pipeline_cfg["do_sample"] = False
     if family in {"minimax_h3", "magi2_preview"}:
         # Place complete components sequentially; all weights remain local.
         pipeline_cfg["cpu_offload_device"] = device

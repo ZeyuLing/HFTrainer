@@ -6,6 +6,8 @@ from pathlib import Path
 
 IMPLEMENTATIONS = {
     'edenlive',
+    'qwen3_8',
+    'deepseek_v41',
     'llama',
     'dmd',
     'ltx_video',
@@ -19,6 +21,8 @@ IMPLEMENTATIONS = {
 
 BUNDLE_OWNERS = {
     'edenlive': ('EdenLiveBundle', 'hftrainer.models.edenlive.bundle'),
+    'qwen3_8': ('Qwen38Bundle', 'hftrainer.models.qwen3_8.bundle'),
+    'deepseek_v41': ('DeepSeekV41Bundle', 'hftrainer.models.deepseek_v41.bundle'),
     'llama': ('LlamaBundle', 'hftrainer.models.llama.bundle'),
     'dmd': ('DMDBundle', 'hftrainer.models.dmd.bundle'),
     'ltx_video': ('LTXVideoBundle', 'hftrainer.models.ltx_video.bundle'),
@@ -32,6 +36,8 @@ BUNDLE_OWNERS = {
 
 COMPONENT_OWNERS = {
     'EdenLiveTransformer': 'hftrainer.models.edenlive.network.transformer',
+    'LocalQwen38': 'hftrainer.models.qwen3_8.bundle',
+    'LocalDeepSeekV41': 'hftrainer.models.deepseek_v41.bundle',
     'AutoencoderKL': 'hftrainer.models.sd15.network.vae',
     'AutoencoderKLWan': 'hftrainer.models.wan.network.vae',
     'CLIPTextModel': 'hftrainer.models.sd15.network.clip',

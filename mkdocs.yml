@@ -30,6 +30,8 @@ nav:
     - EdenLive 5B: models/edenlive.md
     - ViT classification: models/vit.md
     - LLaMA causal LM: models/llama.md
+    - Qwen3.8-27B: models/qwen3_8.md
+    - DeepSeek-V4.1-Flash: models/deepseek_v41.md
     - Stable Diffusion 1.5: models/sd15.md
     - DMD: models/dmd.md
     - StyleGAN2: models/stylegan2.md

@@ -47,6 +47,8 @@ not only documented as a convention.
 
 ## Implementations
 
+[Qwen3.8-27B](docs/en/models/qwen3_8.md) and [DeepSeek-V4.1-Flash](docs/en/models/deepseek_v41.md) have native recipes for backbone fine-tuning, LoRA, image-conditioned label training and generation. Their model cards track release-weight validation and reduced-size checks.
+
 [Model cards](docs/en/models/index.md) · [Demo data availability](docs/en/models/demo-data.md) · [Public training evidence](docs/en/models/evidence/public_data/index.md)
 
 | Model | Task | Public training data | Verification scope |

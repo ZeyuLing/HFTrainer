@@ -10,6 +10,8 @@ trainer 与 pipeline 共享同一份本地组件图；Accelerate 负责分布式
 - [快速开始](quickstart.md)
 - [LTX-Video 2.5](models/ltx_video_2_5.md)
 - [模型接入](integration.md)
+- [Qwen3.8-27B 训练、推理与验证记录](../en/models/qwen3_8.md)
+- [DeepSeek-V4.1-Flash 训练、推理与验证记录](../en/models/deepseek_v41.md)
 - [API 参考](api_reference.md)
 - [显存与精度](memory.md)
 - [LoRA](lora.md)

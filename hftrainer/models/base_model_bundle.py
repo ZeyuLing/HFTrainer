@@ -303,7 +303,8 @@ class ModelBundle(nn.Module):
     def load_training_checkpoint(self, checkpoint_path: str, *, strict: bool = True):
         """Restore a training artifact at the shared bundle boundary."""
         from hftrainer.utils.checkpoint_utils import load_checkpoint
-        state = load_checkpoint(checkpoint_path, map_location='cpu')
+        use_mmap = any(getattr(module, 'mmap_training_checkpoint', False) for module in self.children())
+        state = load_checkpoint(checkpoint_path, map_location='cpu', mmap=use_mmap)
         return self.load_state_dict_selective(state, strict=strict)
 
     def save_pretrained(self, save_directory: str, **kwargs):

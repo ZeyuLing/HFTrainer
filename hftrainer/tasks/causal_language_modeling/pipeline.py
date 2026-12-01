@@ -56,8 +56,8 @@ class CausalLMPipeline(BasePipeline):
 
         return self.bundle.generate(
             prompts,
-            max_new_tokens=max_new_tokens or self.max_new_tokens,
-            temperature=temperature or self.temperature,
+            max_new_tokens=self.max_new_tokens if max_new_tokens is None else max_new_tokens,
+            temperature=self.temperature if temperature is None else temperature,
             do_sample=do_sample if do_sample is not None else self.do_sample,
             **kwargs,
         )

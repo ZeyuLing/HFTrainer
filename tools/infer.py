@@ -285,7 +285,8 @@ def _run_image_classification(pipeline, args):
 
 def _run_text_generation(pipeline, args):
     prompt = args.prompt or 'What is artificial intelligence?'
-    result = pipeline(prompt, max_new_tokens=args.max_new_tokens)
+    media = {"images": args.image} if args.image else {}
+    result = pipeline(prompt, max_new_tokens=args.max_new_tokens, **media)
     for text in result:
         print(text)
     return result

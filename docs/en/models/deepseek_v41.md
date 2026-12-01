@@ -1,0 +1,98 @@
+# DeepSeek-V4.1-Flash
+
+Native multimodal autoregressive generation and fine-tuning. Public release validation is in progress.
+
+## At a glance
+
+The 40-layer backbone includes the causal encoder and decoder, CSA2, routed experts, Engram tables, manifold-constrained hyper-connections, the vision encoder and the image projector. Dense fine-tuning updates the differentiable backbone parameters, including the routed experts and Engram embeddings. The hard top-k indexers stay frozen under the cross-entropy objective. The public text examples train on WikiText-2. The image-conditioned Beans recipe also exercises visual parameters. LoRA is a separate training configuration.
+
+## Sources
+
+[DeepSeek-V4.1-Flash technical report](https://arxiv.org/abs/2609.19969) · [Official inference source](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/tree/314113f8a7dadb388215396ba5fbee2c610a04d6/inference) · [Official model release](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/tree/314113f8a7dadb388215396ba5fbee2c610a04d6).
+
+## Settings and checkpoints
+
+| Setting | Source revision | Native training config | Native checkpoint |
+| --- | --- | --- | --- |
+| DeepSeek-V4.1-Flash, autoregressive | [`314113f8a7dadb388215396ba5fbee2c610a04d6`](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/tree/314113f8a7dadb388215396ba5fbee2c610a04d6) | [Full training](https://github.com/ZeyuLing/HFTrainer/blob/main/configs/public_data/deepseek_v41.py) · [LoRA](https://github.com/ZeyuLing/HFTrainer/blob/main/configs/deepseek_v41/train_lora.py) | Locally reproducible base conversion; public processed revision pending |
+
+## Setup
+
+Install HFTrainer with its Hub download helper. The full-recipe and inference memory requirements differ.
+
+```bash
+python -m pip install -e . 'huggingface_hub>=0.34,<2'
+python tools/prepare_pretrained_lm.py deepseek_v41 --output checkpoints/hftrainer/deepseek_v41/base
+```
+
+The converter verifies file sizes and pinned hashes and writes the architecture, local dispatch metadata, tokenizer and complete weight shards. Pass `--source /path/to/official/revision` to reuse an existing download. The 48 official shards occupy 510.30 GB. With the two Engram tables included, the dense autoregressive graph has 748,979,922,544 parameter elements. Its BF16/FP32 parameters occupy 1.50 TB before gradients, optimizer state and activations. A compact base permits on-demand decoding of frozen expert weights and selected Engram rows for inference and LoRA.
+
+## Data
+
+The public launcher verifies [WikiText-2](https://huggingface.co/datasets/ZeyuLing/hftrainer_wikitext2/tree/e9aaa6354f59bf18cb8d0fe53cd2e0dce1dd9aa4) in `data/hftrainer_wikitext2` and [Beans](https://huggingface.co/datasets/ZeyuLing/hftrainer_beans/tree/712f72df3166cf40eacae68df26330f7096b0685) in `data/hftrainer_beans` for image supervision. WikiText uses disjoint published line splits. Beans retains the image splits and supervises the disease label plus turn ending. [Data provenance and licenses](demo-data.md).
+
+## Train
+
+```bash
+python tools/run_public_demo.py deepseek_v41
+python tools/run_public_demo.py deepseek_v41 --mode lora
+python tools/run_public_demo.py deepseek_v41 --mode vision
+```
+
+The default `configs/public_data/deepseek_v41.py` recipe runs 20 optimizer steps with seed 42. Use `--checkpoint` to reuse a prepared base. For direct training, resume or export, set `HFTRAINER_CHECKPOINT` to the same base used for training.
+
+```bash
+export HFTRAINER_CHECKPOINT=checkpoints/hftrainer/deepseek_v41/base
+python tools/train.py configs/public_data/deepseek_v41.py --auto-resume --cfg-options train_cfg.max_iters=40
+python tools/export_model.py --config configs/public_data/deepseek_v41.py \
+  --checkpoint work_dirs/public_data/deepseek_v41/checkpoint-iter_20 --output exports/deepseek_v41
+```
+
+The single-process full SGD recipe places writable BF16 routed expert weights and the two Engram tables on local NVMe. Set `HFTRAINER_BANK_SCRATCH` to a scratch directory with capacity for masters and gradients and use a separate output directory for the large training checkpoint.
+
+```bash
+export HFTRAINER_BANK_SCRATCH=/path/to/local/nvme/scratch
+python tools/run_public_demo.py deepseek_v41 --mode full-offload \
+  --checkpoint checkpoints/hftrainer/deepseek_v41/base --work-dir /path/to/local/nvme/run
+```
+
+## Infer
+
+```bash
+python tools/infer.py --model checkpoints/hftrainer/deepseek_v41/base \
+  --device cuda --seed 42 --prompt "The capital of France is" --max-new-tokens 4
+python tools/infer.py --model exports/deepseek_v41 --image /path/to/bean-leaf.jpg \
+  --device cuda --seed 42 --prompt "Describe this leaf." --max-new-tokens 16
+```
+
+## Evidence and loss
+
+All 96,085 official tensor headers were checked. Representative FP4 expert, FP8 linear and Engram blocks matched the reference decoder. A reduced-width multimodal test checks optimizer updates to the router-selected experts, Engram table, vision encoder, projector, attention and language head. [Checkpoint audit](https://github.com/ZeyuLing/HFTrainer/blob/main/docs/validation/deepseek_v41_checkpoint.json).
+
+Two real 4×64 blocks from the official FP4 expert and FP8 attention weights matched an independent scalar reference for rounded outputs, input straight-through gradients and dense weight gradients. [Block-level comparison](https://github.com/ZeyuLing/HFTrainer/blob/main/docs/validation/deepseek_v41_linears.json).
+
+The official and local visual towers agreed exactly on the reduced-size patch test for both outputs and patch-input gradients. The local Engram mapping agreed with the reference on all 129,280 tokenizer IDs. [Component measurements](https://github.com/ZeyuLing/HFTrainer/blob/main/docs/validation/deepseek_v41_components.json).
+
+Full SGD with file-backed expert weights and sparse Engram gradients was exercised on a reduced-width model through the production trainer, one-step resume, native export and checkpoint-only inference. [Resume test](https://github.com/ZeyuLing/HFTrainer/blob/main/docs/validation/deepseek_v41_offload_resume.json).
+
+Three image-conditioned updates on real Beans images were also checked with a reduced-width model, including native export and image inference in a new process. [Image SFT execution records](https://github.com/ZeyuLing/HFTrainer/blob/main/docs/validation/beans_image_sft.json).
+
+## Demos
+
+Large-weight inference evidence is pending.
+
+## Limitations
+
+The autoregressive graph excludes the three auxiliary DSpark draft layers. Cross-entropy reaches the router-selected experts; hard top-k index selection has no differentiable scoring objective in this recipe. The raw scale reader supports the Koala PyTorch 2.6 build. The official low-precision reference uses hardware-specific kernels. Numerical comparisons need a stated precision and protocol. Current training evidence does not establish convergence. The upstream checkpoint license is MIT.
+
+## Citation
+
+```bibtex
+@misc{deepseekv41flash,
+  author = {{DeepSeek-AI}},
+  title = {{DeepSeek-V4.1-Flash}: Pushing the Limits of KV Cache Compression},
+  year = {2026},
+  eprint = {2609.19969},
+  archivePrefix = {arXiv}
+}
+```

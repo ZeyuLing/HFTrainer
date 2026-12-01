@@ -1,2 +1,3 @@
 # Local development convenience. Dependency versions live in pyproject.toml.
 -e .
+regex

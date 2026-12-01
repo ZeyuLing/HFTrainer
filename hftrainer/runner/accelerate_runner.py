@@ -209,7 +209,10 @@ class AccelerateRunner:
             and self.bundle.get_module_checkpoint_format(name) == 'lora'
             for name in names
         )
-        if not self._adapter_only_resume:
+        self._mmap_resume = (backend == "NO" and len(names) == 1
+                             and names[0] in self.bundle._save_ckpt_modules
+                             and getattr(getattr(self.bundle, names[0]), "mmap_training_checkpoint", False))
+        if not (self._adapter_only_resume or self._mmap_resume):
             return
 
         def save_adapters(models, weights, output_dir):
@@ -220,11 +223,11 @@ class AccelerateRunner:
             if not os.path.isfile(meta_path):
                 return
             meta = torch.load(meta_path, map_location='cpu', weights_only=False)
-            if not meta.get('adapter_only_resume', False):
+            if not (meta.get('adapter_only_resume', False) or meta.get('mmap_resume', False)):
                 return  # Older checkpoints still contain full Accelerate models.
             from hftrainer.utils.checkpoint_utils import load_checkpoint
 
-            state = load_checkpoint(input_dir, map_location='cpu')
+            state = load_checkpoint(input_dir, map_location='cpu', mmap=meta.get('mmap_resume', False))
             self.bundle.load_state_dict_selective(state, strict=True)
             models.clear()
 
@@ -1023,6 +1026,7 @@ class AccelerateRunner:
             'global_step': self.global_step,
             'current_epoch': self.current_epoch,
             'adapter_only_resume': getattr(self, '_adapter_only_resume', False),
+            'mmap_resume': getattr(self, '_mmap_resume', False),
             'optimizer_classes': optimizer_classes(self.optimizers),
         }
         torch.save(meta, os.path.join(ckpt_dir, 'meta.pt'))

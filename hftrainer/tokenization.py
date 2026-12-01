@@ -312,6 +312,16 @@ class LocalTokenizer:
                 unk_token = next(
                     (token for token, index in vocab.items() if index == unk_id), None
                 )
+        # Execute the isolated regex pre-tokenizer used in the Qwen3.8 and
+        # DeepSeek V4.1 vocabularies before running the ordinary BPE merges.
+        steps = pre_tokenizer.get('pretokenizers', [])
+        if (cls is LocalTokenizer and model_type == 'BPE' and len(steps) >= 2
+                and steps[-1].get('type') == 'ByteLevel' and not steps[-1].get('use_regex', True)
+                and not steps[-1].get('add_prefix_space', False)
+                and all(item.get('type') == 'Split' and item.get('behavior') == 'Isolated'
+                        and not item.get('invert') and 'Regex' in item['pattern'] for item in steps[:-1])):
+            from hftrainer.byte_bpe import RegexByteTokenizer
+            cls = RegexByteTokenizer
         return cls(
             vocab=vocab,
             model_type=model_type,

@@ -1,0 +1,107 @@
+"""Compare the native Engram vocabulary and a reduced visual tower to pinned official code.
+
+Pass the official DeepSeek-V4.1-Flash snapshot, including its inference directory.
+The development environment needs the Rust tokenizers package.
+"""
+import argparse
+import hashlib
+import importlib.util
+import json
+import sys
+from pathlib import Path
+from types import SimpleNamespace
+
+import numpy as np
+import torch
+from tokenizers import Tokenizer
+
+from hftrainer.models.deepseek_v41 import checkpoint
+from hftrainer.models.deepseek_v41.network.decoder_config import DecoderConfig
+from hftrainer.models.deepseek_v41.network.engram import build_compressed_token_map
+from hftrainer.models.deepseek_v41.network.memory import EngramHasher
+from hftrainer.models.deepseek_v41.vision import DeepSeekV41Vision
+from hftrainer.tokenization import LocalTokenizer
+
+
+DIGESTS = {
+    "config.json": checkpoint.CONFIG_SHA256,
+    "inference/engram.py": "11f35ecbead8150c35aa002b3d180ef290b05a25afe883a11884f94d476d3897",
+    "inference/vision.py": "5d49edc196a4ef22384abe76d35a40098cbe1e74b586c8f66a2edff4f076b26c",
+    "tokenizer.json": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b",
+    "tokenizer_config.json": "6ac8c8dc065ed118161d02dd532749ae3f52c243deac27872134fae2f50d8547",
+}
+
+
+def source_module(root, stem):
+    spec = importlib.util.spec_from_file_location(f"official_deepseek_{stem}", root / "inference" / f"{stem}.py")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+class OfficialTokenizer:
+    def __init__(self, path):
+        self.backend_tokenizer = Tokenizer.from_file(str(path))
+
+    def __len__(self):
+        return self.backend_tokenizer.get_vocab_size()
+
+
+def compare(root):
+    for name, expected in DIGESTS.items():
+        if hashlib.sha256((root / name).read_bytes()).hexdigest() != expected:
+            raise ValueError(f"{name} differs from the pinned comparison source")
+    local_tokenizer = LocalTokenizer.from_pretrained(root)
+    ids, compressed = build_compressed_token_map(local_tokenizer)
+    ref_ids, ref_size = source_module(root, "engram").build_compressed_token_map(OfficialTokenizer(root / "tokenizer.json"))
+    assert ids == ref_ids and compressed == ref_size
+    source_engram = source_module(root, "engram")
+    cfg = DecoderConfig.from_checkpoint(json.loads((root/"config.json").read_text()))
+    native_hash = EngramHasher(cfg, local_tokenizer)
+    args = SimpleNamespace(**vars(cfg), engram_pad_id=cfg.engram_pad_token_id,
+                           max_batch_size=2, max_seq_len=16)
+    reference_hash = source_engram.NgramHashState(args, source_engram.EngramLayout.from_args(args),
+                                                  OfficialTokenizer(root / "tokenizer.json"))
+    tokens = torch.tensor([[0, 12, 659, 129264, 129264, 921, 1032, 458, 829, 103, 231, 1],
+                           [0, 84, 252, 1010, 829, 129264, 10, 145, 87, 299, 29, 1]])
+    is_text = tokens != 129264
+    hashes = native_hash(tokens, is_text, 0, tokens.size(1))
+    prefill = reference_hash(tokens, 0, is_text)
+    prefix = 7
+    decoded = [reference_hash(tokens[:, :prefix], 0, is_text[:, :prefix])]
+    for i in range(prefix, tokens.size(1)):
+        decoded.append(reference_hash(tokens[:, i:i+1], i, is_text[:, i:i+1]))
+    torch.testing.assert_close(hashes, prefill, atol=0, rtol=0)
+    torch.testing.assert_close(hashes, torch.cat(decoded, dim=1), atol=0, rtol=0)
+    source = source_module(root, "vision")
+    torch.manual_seed(41)
+    config = dict(image_token_id=63, text_config=dict(hidden_size=32), vision_config=dict(
+        num_hidden_layers=2, hidden_size=16, num_attention_heads=2, intermediate_size=24,
+        patch_size=2, rope_theta=10000., downsample_ratio=2, max_image_tokens=16,
+        min_pixels=16, max_wh_ratio=None))
+    native = DeepSeekV41Vision(config)
+    tower, aligner = source.ViT(native.args), source.Aligner(native.args)
+    for reference, local in ((tower, native.vision), (aligner, native.aligner)):
+        reference.load_state_dict(local.state_dict(), strict=True, assign=True)
+    patches = torch.randn(15, 3, 2, 2, dtype=torch.bfloat16, requires_grad=True)
+    actual = native(patches, 3, 5)
+    expected = aligner(tower(patches, 3, 5), 3, 5)
+    grad = torch.randn_like(actual)
+    native_grad = torch.autograd.grad(actual, patches, grad)[0]
+    reference_grad = torch.autograd.grad(expected, patches, grad)[0]
+    for a, b in ((actual, expected), (native_grad, reference_grad)):
+        torch.testing.assert_close(a, b, rtol=0, atol=0)
+    return dict(revision=checkpoint.OFFICIAL_REVISION, raw_vocab_size=len(ids),
+                compressed_vocab_size=compressed,
+                compared_ngram_buckets=hashes.numel(), engram_prefill_and_cached_decode_equal=True,
+                compressed_ids_sha256=hashlib.sha256(np.asarray(ids, dtype="<i8").tobytes()).hexdigest(),
+                visual_tower="random tiny, 3x5 patches, 2 layers",
+                visual_max_abs_error=(actual - expected).abs().max().item(),
+                visual_input_grad_max_abs_error=(native_grad - reference_grad).abs().max().item())
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("snapshot", type=Path)
+    print(json.dumps(compare(parser.parse_args().snapshot), indent=2))

@@ -32,6 +32,11 @@ class CausalLMTrainer(BaseTrainer):
         self.val_max_new_tokens = val_max_new_tokens
         self.do_sample = do_sample
 
+    def _forward_batch(self, batch):
+        keys = ("input_ids", "attention_mask", "labels", "pixel_values", "image_grid_thw",
+                "pixel_values_videos", "video_grid_thw", "image_grid_hws", "vision_token_types")
+        return self.bundle.forward_logits(**{k: batch[k] for k in keys if k in batch})
+
     def train_step(self, batch: Dict[str, Any]) -> Dict[str, Any]:
         """
         Args:
@@ -40,18 +45,7 @@ class CausalLMTrainer(BaseTrainer):
         Returns:
             {'loss': Tensor}
         """
-        input_ids = batch['input_ids']
-        attention_mask = batch['attention_mask']
-        labels = batch['labels']
-
-        outputs = self.bundle.forward_logits(
-            input_ids=input_ids,
-            attention_mask=attention_mask,
-            labels=labels,
-        )
-        loss = outputs.loss
-
-        return {'loss': loss}
+        return {'loss': self._forward_batch(batch).loss}
 
     def val_step(self, batch: Dict[str, Any]) -> Dict[str, Any]:
         """
@@ -69,18 +63,13 @@ class CausalLMTrainer(BaseTrainer):
         input_prompts = batch.get('input_prompts', [''] * batch['input_ids'].shape[0])
         gt_texts = batch.get('output_texts', [''] * batch['input_ids'].shape[0])
 
-        outputs = self.bundle.forward_logits(
-            input_ids=batch['input_ids'],
-            attention_mask=batch['attention_mask'],
-            labels=batch['labels'],
-        )
-
-        # Generate
-        preds = self.bundle.generate(
-            input_prompts,
-            max_new_tokens=self.val_max_new_tokens,
-            do_sample=self.do_sample,
-        )
+        outputs = self._forward_batch(batch)
+        generation = dict(max_new_tokens=self.val_max_new_tokens, do_sample=self.do_sample)
+        if 'image_paths' in batch:
+            preds = [self.bundle.generate([prompt], images=[image], **generation)[0]
+                     for prompt, image in zip(input_prompts, batch['image_paths'], strict=True)]
+        else:
+            preds = self.bundle.generate(input_prompts, **generation)
 
         return {
             'preds': preds,
