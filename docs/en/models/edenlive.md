@@ -4,6 +4,8 @@ Render a proxy video using a styled first frame and a single text prompt. The 5B
 
 ## At a glance
 
+VAST calls this profile bidirectional because the denoiser uses non-causal self-attention over the video latents. Each latent frame can attend to earlier and later frames in the same video window. VAST also publishes a separate few-step model for chunk-autoregressive rendering. [Upstream profiles](https://github.com/VAST-AI-Research/EdenLive/tree/2ea01626e6eaa32592a3b466d99d9739ceca35b0#model-weights)
+
 The transformer, text encoder, visual control encoder, VAE and flow UniPC sampler run locally. The public recipe fine-tunes the denoising transformer. The text encoder, visual encoder and VAE stay frozen. The execution check uses one H200, BF16, batch size one and 20 Adafactor steps at learning rate 0.001. Training convergence and real-time performance are unmeasured.
 
 ## Sources

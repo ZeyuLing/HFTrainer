@@ -9,6 +9,8 @@ trainer 与 pipeline 共享同一份本地组件图；Accelerate 负责分布式
 - [安装说明](installation.md)
 - [快速开始](quickstart.md)
 - [LTX-Video 2.5](models/ltx_video_2_5.md)
+- [EdenLive 5B 训练与推理](models/edenlive.md)
+- [EdenLive 14B 训练与推理](models/edenlive_14b.md)
 - [模型接入](integration.md)
 - [Qwen3.8-27B 训练、推理与验证记录](../en/models/qwen3_8.md)
 - [DeepSeek-V4.1-Flash 训练、推理与验证记录](../en/models/deepseek_v41.md)

@@ -4,6 +4,8 @@ The HFTrainer Wan2.1 I2V profile renders a proxy recording from a supplied style
 
 ## At a glance
 
+VAST calls this profile bidirectional because the denoiser uses non-causal self-attention over the video latents. Each latent frame can attend to earlier and later frames in the same video window. VAST also publishes a separate few-step model for chunk-autoregressive rendering. [Upstream profiles](https://github.com/VAST-AI-Research/EdenLive/tree/2ea01626e6eaa32592a3b466d99d9739ceca35b0#model-weights)
+
 The native 14B denoiser combines noisy video latents, a first-frame mask, masked-video VAE latents and DINOv3 proxy features. Separate cross-attention conditions on UMT5 text and the penultimate CLIP visual layer. The public training recipe updates the complete denoiser with BF16 Adafactor. The codec and conditioning encoders are frozen.
 
 ## Sources

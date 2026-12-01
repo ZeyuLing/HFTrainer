@@ -186,6 +186,8 @@ download, training/inference configs, source licenses and validation scope.
 | Wan 2.1 T2V 1.3B | [ZeyuLing/HFTrainer-Wan2.1-T2V-1.3B](https://huggingface.co/ZeyuLing/HFTrainer-Wan2.1-T2V-1.3B) | Public |
 | LTX 2.5 22B Dev | [ZeyuLing/HFTrainer-LTX-2.5-22B-Dev](https://huggingface.co/ZeyuLing/HFTrainer-LTX-2.5-22B-Dev) | Accept agreement |
 | MiniMax H3 Base FL2VA | [ZeyuLing/HFTrainer-MiniMax-H3-Base-FL2VA](https://huggingface.co/ZeyuLing/HFTrainer-MiniMax-H3-Base-FL2VA) | Manual access approval |
+| EdenLive 5B | [ZeyuLing/HFTrainer-EdenLive-5B-Bidirectional](https://huggingface.co/ZeyuLing/HFTrainer-EdenLive-5B-Bidirectional) | Public |
+| EdenLive 14B | [ZeyuLing/HFTrainer-EdenLive-14B-Bidirectional](https://huggingface.co/ZeyuLing/HFTrainer-EdenLive-14B-Bidirectional) | Public |
 
 These are real pretrained weights exported or packaged through our native
 bundle contract. They are not random-initialization artifacts or claims of
