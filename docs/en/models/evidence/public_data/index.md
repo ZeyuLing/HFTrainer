@@ -1,6 +1,6 @@
 # Public-data training evidence
 
-The current release uses four downloadable public datasets and eight model recipes. Every recipe targets 20 optimizer steps from a processed pretrained checkpoint, with seed 42. Curves are raw and unsmoothed; short runs do not establish convergence.
+The original eight recipes use four downloadable public datasets and target 20 optimizer steps from a processed pretrained checkpoint, with seed 42. The Qwen and DeepSeek records give the step counts and training modes for each run. Curves are raw and unsmoothed; short runs do not establish convergence.
 
 | Model | Dataset | Raw measurements | Loss trace |
 | :--- | :--- | :--- | :--- |
@@ -12,6 +12,8 @@ The current release uses four downloadable public datasets and eight model recip
 | Wan | CREMA-D video | [JSON](wan.json) | [Curve](wan_loss.png) |
 | LTX 2.5 | CREMA-D audio-video | [JSON](ltx_video.json) | [Curve](ltx_video_loss.png) |
 | H3 | CREMA-D audio-video | [JSON](minimax_h3.json) | [Curve](minimax_h3_loss.png) |
+| Qwen3.8-27B | WikiText-2 and Beans | [JSON](qwen3_8_training.json) | [Curve](qwen3_8_loss.png) |
+| DeepSeek-V4.1-Flash | WikiText-2 | [JSON](deepseek_v41_training.json) | [Curve](deepseek_v41_loss.png) |
 
 [Checkpoint-only execution and media verification](execution_verification.json) records the produced files and LTX final-weight check.
 
@@ -19,7 +21,7 @@ The current release uses four downloadable public datasets and eight model recip
 
 Dataset IDs, immutable revisions, split counts and verification hashes are recorded in each model JSON. [Anonymous dataset-access checks](datasets_verified.json) confirm that the datasets are public and ungated. Model weights have their own separate access agreements.
 
-All runs use one NVIDIA H200 and PyTorch 2.8.0+cu128. H3 and LTX optimize rank-2 LoRAs using locally prepared text, video and audio features; TinyLlama uses rank-16 LoRA. Other recipes update the full trainable components named in their model cards. Saved optimizer state is separate from the public pretrained bases.
+The original eight recipes use one NVIDIA H200 and PyTorch 2.8.0+cu128. Qwen and DeepSeek used the Koala PyTorch 2.6.0a0 build. H3 and LTX optimize rank-2 LoRAs using locally prepared text, video and audio features; TinyLlama uses rank-16 LoRA. Other recipes update the full trainable components named in their model cards. Saved optimizer state is separate from the public pretrained bases.
 
 ViT reports accuracy on all 133 held-out validation images. TinyLlama reports token-weighted NLL/perplexity on the first 128 nonempty validation lines, independently truncated to 256 tokens. H3 reports stochastic flow loss on eight actor-disjoint clips. No FID, FVD or cross-model perceptual benchmark is claimed.
 
@@ -31,6 +33,8 @@ Run the recipes from the [model catalog](../../index.md), retain their logs, the
 python -m pip install matplotlib
 python tools/validation/report_public_training.py --logs path/to/logs
 ```
+
+For the Qwen and DeepSeek records, run `python tools/validation/plot_lm_training.py RECORD.json LOSS.png` to redraw the measured optimizer steps.
 
 The report script expects `train_{model}.log` files and final checkpoints in the recipe work directories. LTX's full-precision local metrics are retained as JSONL; other loss values reflect the logger's four-decimal display precision. H3 validation resamples noise/timesteps, so its endpoint is not a fixed-noise convergence comparison.
 

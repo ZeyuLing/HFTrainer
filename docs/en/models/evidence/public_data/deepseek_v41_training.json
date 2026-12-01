@@ -1,0 +1,223 @@
+{
+  "model": "DeepSeek-V4.1-Flash",
+  "source": {
+    "repo_id": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "revision": "314113f8a7dadb388215396ba5fbee2c610a04d6",
+    "index_sha256": "74b0686a3d2891980d5e303251b075a3bccae2c2ff650747db2620a649b98fa8",
+    "audit": "All 48 shards verified against the pinned upstream LFS payload digests.",
+    "shard_count": 48,
+    "header_schema_sha256": "38cf89ad50616da8549dd347208602c18b1967d244caf06fda5a6d5871f1c7b1",
+    "dtype_counts": {
+      "BF16": 520,
+      "F32": 387,
+      "F8_E8M0": 47589,
+      "F8_E4M3": 357,
+      "I8": 47232
+    },
+    "tensor_count": 96085,
+    "dense_backbone_slots": 47272,
+    "dense_parameter_count": 748979922544,
+    "dense_parameter_bytes": 1498232617408,
+    "scope": "Autoregressive backbone including vision, Engram and all routed experts. Excludes auxiliary speculative MTP."
+  },
+  "device": "NVIDIA H200",
+  "torch": "2.6.0a0+ecf3bae40a.nv25.01",
+  "dataset": {
+    "repo_id": "ZeyuLing/hftrainer_wikitext2",
+    "revision": "e9aaa6354f59bf18cb8d0fe53cd2e0dce1dd9aa4",
+    "manifest_sha256": "af6c7e4557e3b0cd17dbe11c26eea38a0861363555b3b65f2f206fbf29dee219"
+  },
+  "generation": {
+    "entrypoint": "tools/infer.py --model MODEL --device cuda",
+    "decoding": "greedy",
+    "seed": 42,
+    "base_text": {
+      "prompt": "Homarus gammarus , known as the European lobster or common",
+      "source_row": 3,
+      "max_new_tokens": 4,
+      "output": " lobster, is a",
+      "seconds_including_load": 91.88382208067924
+    },
+    "base_image": {
+      "prompt": "Name the vegetable. Answer in English.",
+      "source": "inference/examples/images/carrots.jpeg",
+      "image_sha256": "5df896a4a07e127281c60fc957f8b3d73f4735b3258a0bf762b4383557f8fa9a",
+      "max_new_tokens": 3,
+      "output": "Carrot",
+      "seconds_including_load": 279.8685957826674
+    },
+    "merged_text": {
+      "prompt": "Homarus gammarus , known as the European lobster or common",
+      "max_new_tokens": 4,
+      "output": " lobster, is a",
+      "seconds_including_load": 66.85840542428195
+    }
+  },
+  "training": {
+    "lora": {
+      "entrypoint": "tools/run_public_demo.py deepseek_v41 --mode lora",
+      "config": "configs/deepseek_v41/train_lora.py",
+      "iters": 20,
+      "seed": 42,
+      "batch_size": 1,
+      "max_train_sequence_length": 128,
+      "adapter_parameters": 26574848,
+      "rank": 16,
+      "alpha": 32,
+      "train_seconds_including_model_load_and_checkpoint": 1080.4622189030051,
+      "tensorboard_event_sha256": "3292054ae6e2b8793083e28c96f6a445557bb5faa505699a1c60914f676296b1",
+      "mean_loss": 3.8939928710460663,
+      "steps": [
+        {
+          "step": 1,
+          "loss": 7.56522274017334,
+          "lr": 9.999999747378752e-06
+        },
+        {
+          "step": 2,
+          "loss": 3.420680522918701,
+          "lr": 9.999999747378752e-06
+        },
+        {
+          "step": 3,
+          "loss": 2.450678586959839,
+          "lr": 9.999999747378752e-06
+        },
+        {
+          "step": 4,
+          "loss": 4.568728446960449,
+          "lr": 9.999999747378752e-06
+        },
+        {
+          "step": 5,
+          "loss": 5.003089427947998,
+          "lr": 9.999999747378752e-06
+        },
+        {
+          "step": 6,
+          "loss": 1.732187032699585,
+          "lr": 9.999999747378752e-06
+        },
+        {
+          "step": 7,
+          "loss": 4.572971820831299,
+          "lr": 9.999999747378752e-06
+        },
+        {
+          "step": 8,
+          "loss": 2.747103214263916,
+          "lr": 9.999999747378752e-06
+        },
+        {
+          "step": 9,
+          "loss": 1.838307499885559,
+          "lr": 9.999999747378752e-06
+        },
+        {
+          "step": 10,
+          "loss": 3.3693981170654297,
+          "lr": 9.999999747378752e-06
+        },
+        {
+          "step": 11,
+          "loss": 1.996849775314331,
+          "lr": 9.999999747378752e-06
+        },
+        {
+          "step": 12,
+          "loss": 2.2673678398132324,
+          "lr": 9.999999747378752e-06
+        },
+        {
+          "step": 13,
+          "loss": 5.243161678314209,
+          "lr": 9.999999747378752e-06
+        },
+        {
+          "step": 14,
+          "loss": 2.531965732574463,
+          "lr": 9.999999747378752e-06
+        },
+        {
+          "step": 15,
+          "loss": 7.891595363616943,
+          "lr": 9.999999747378752e-06
+        },
+        {
+          "step": 16,
+          "loss": 2.2787792682647705,
+          "lr": 9.999999747378752e-06
+        },
+        {
+          "step": 17,
+          "loss": 7.5453267097473145,
+          "lr": 9.999999747378752e-06
+        },
+        {
+          "step": 18,
+          "loss": 4.553762435913086,
+          "lr": 9.999999747378752e-06
+        },
+        {
+          "step": 19,
+          "loss": 2.5976083278656006,
+          "lr": 9.999999747378752e-06
+        },
+        {
+          "step": 20,
+          "loss": 3.7050728797912598,
+          "lr": 9.999999747378752e-06
+        }
+      ],
+      "optimizer": "AdamW",
+      "differentiable_adapter_parameters": 25886720,
+      "hard_top_k_adapter_parameters": 688128,
+      "source_archive_sha256": "d013eaec66158947124b31fc213760f34f38c923102388751755c50b659616cc",
+      "standalone_export": {
+        "adapter_tensor_keys": 176,
+        "adapter_b_matrices": 88,
+        "nonzero_b_matrices": 80,
+        "zero_score_only_indexers": 8,
+        "adapter_model_sha256": "6e9944ad46412240f91827e957b022790b8b63b741a8baee81d78910df4ab39c",
+        "merge_probes": {
+          "layers.0.attn.wq_a.weight": {
+            "shape": [
+              64,
+              5120
+            ],
+            "changed_from_base": 13867,
+            "max_abs_from_base": 3.0517578125e-05,
+            "max_abs_from_merge": 0.0
+          },
+          "layers.39.attn.wq_a.weight": {
+            "shape": [
+              64,
+              5120
+            ],
+            "changed_from_base": 12807,
+            "max_abs_from_base": 3.0517578125e-05,
+            "max_abs_from_merge": 0.0
+          }
+        },
+        "source_shards_hardlinked": 48,
+        "trained_contains_symlinks": false
+      },
+      "heldout_2": {
+        "protocol": "First 2 nonempty validation lines; independently truncate to 256 tokens, include EOS when space permits; token-weighted shifted NLL; BF16 autocast.",
+        "seed": 42,
+        "base": {
+          "nll": 0.8966712341337146,
+          "perplexity": 2.451429280208284,
+          "predicted_tokens": 167,
+          "samples": 2
+        },
+        "trained": {
+          "nll": 0.9255833625793457,
+          "perplexity": 2.5233398531256235,
+          "predicted_tokens": 167,
+          "samples": 2
+        }
+      }
+    }
+  }
+}

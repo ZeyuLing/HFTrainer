@@ -57,3 +57,48 @@ def test_large_shard_roundtrip(tmp_path):
     load_shards(result, tmp_path)
     for value, expected in zip(result.parameters(), source.parameters(), strict=True):
         torch.testing.assert_close(value, expected, rtol=0, atol=0)
+
+
+def test_full_checkpoint_export_without_base_weight_files(tmp_path):
+    import json
+
+    from hftrainer.models.deepseek_v41.bundle import LocalDeepSeekV41
+    from hftrainer.models.deepseek_v41.offload import export_full_training_checkpoint
+    from test_deepseek_v41_network import tiny_config
+
+    base = tmp_path / "base"
+    base.mkdir()
+    config = tiny_config()
+    (base / "config.json").write_text(json.dumps(config))
+    vocab = {"[UNK]": 0, **{f"word{i}": i for i in range(1, 64)}}
+    (base / "tokenizer.json").write_text(json.dumps({
+        "model": {"type": "WordPiece", "vocab": vocab, "unk_token": "[UNK]"},
+    }))
+    (base / "tokenizer_config.json").write_text(json.dumps({"unk_token": "[UNK]"}))
+
+    network = LocalDeepSeekV41(config)
+    state = network.state_dict()
+    checkpoint = tmp_path / "model.pt"
+    torch.save({
+        "model": state,
+        "__hftrainer_meta__": {"modules": {"model": {"checkpoint_format": "full", "is_lora": False}}},
+    }, checkpoint)
+    exported = tmp_path / "export"
+    export_full_training_checkpoint(base, checkpoint, exported)
+    reloaded = LocalDeepSeekV41.from_pretrained(exported)
+    assert json.loads((exported / "config.json").read_text())["_hftrainer_weight_layout"] == "dense_offloaded_v1"
+    assert state.keys() == reloaded.state_dict().keys()
+    for name, value in reloaded.state_dict().items():
+        torch.testing.assert_close(value, state[name], rtol=0, atol=0)
+
+    from hftrainer.models.deepseek_v41.bundle import DeepSeekV41Bundle
+
+    adapter = DeepSeekV41Bundle.from_pretrained(
+        str(exported), model_kwargs=dict(bank_mode="streamed"),
+        model_overrides=dict(trainable="lora", lora_cfg=dict(rank=2, target_modules=["attn.wq_a"])),
+    )
+    ids = torch.tensor([[1, 2, 3, 4]])
+    loss = adapter.forward_logits(ids, torch.ones_like(ids), labels=ids).loss
+    loss.backward()
+    grads = [p.grad for p in adapter.trainable_parameters() if p.grad is not None]
+    assert grads and any(torch.count_nonzero(g) for g in grads)

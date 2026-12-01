@@ -65,8 +65,13 @@ class DeepSeekV41ForCausalLM(nn.Module):
             tensor = torch.empty(config.hidden_size, dtype=config.dtype)
             self.register_parameter(name, nn.Parameter(nn.init.normal_(tensor, std=config.initializer_range)))
         self.frozen_banks = None
+        self.read_only_banks = False
         self.hashes = None
         self.hash_slots = {layer: index for index, layer in enumerate(config.engram_layer_ids)}
+
+    @property
+    def has_read_only_banks(self):
+        return self.frozen_banks is not None or self.read_only_banks
 
     def prepare_tokenizer(self, tokenizer):
         if self.hash_slots:
@@ -133,7 +138,7 @@ class DeepSeekV41ForCausalLM(nn.Module):
     @torch.autocast(device_type="cpu", enabled=False)
     def forward(self, input_ids, attention_mask=None, *, vision_token_types=None,
                 pixel_values=None, image_grid_hws=None):
-        if self.frozen_banks is not None and torch.is_grad_enabled() and any(
+        if self.has_read_only_banks and torch.is_grad_enabled() and any(
             p.requires_grad and ".lora_" not in name for name, p in self.named_parameters()
         ):
             raise RuntimeError("Full DeepSeek training requires bank_mode='dense'")

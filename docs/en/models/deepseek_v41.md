@@ -1,6 +1,6 @@
 # DeepSeek-V4.1-Flash
 
-Native multimodal autoregressive generation and fine-tuning. Public release validation is in progress.
+Native multimodal autoregressive generation and fine-tuning. The base and merged LoRA export have been exercised on Koala H200 hardware. Publication of the processed base on Hugging Face is pending.
 
 ## At a glance
 
@@ -69,6 +69,14 @@ python tools/infer.py --model exports/deepseek_v41 --image /path/to/bean-leaf.jp
 
 ## Evidence and loss
 
+On one NVIDIA H200 with PyTorch 2.6.0a0, the WikiText-2 LoRA recipe completed 20 AdamW updates with seed 42, batch size one, maximum length 128 and learning rate 1e-5. Minibatch loss ranged from 1.7322 to 7.8916. The 88 target modules contained 26,574,848 adapter parameters. All 80 attention B matrices changed, while all eight hard-indexer B matrices remained zero. Two independently recomputed slices from layers 0 and 39 matched the merged export exactly.
+
+![Raw optimizer-step losses from the DeepSeek-V4.1-Flash reproduction runs](evidence/public_data/deepseek_v41_loss.png)
+
+[Per-step loss, learning rates, source revisions, merge checks and evaluation](evidence/public_data/deepseek_v41_training.json).
+
+On the first two nonempty held-out WikiText lines (167 predicted tokens total, independently truncated to 256), base and post-LoRA perplexities were 2.4514 and 2.5233, respectively.
+
 All 96,085 official tensor headers were checked. Representative FP4 expert, FP8 linear and Engram blocks matched the reference decoder. A reduced-width multimodal test checks optimizer updates to the router-selected experts, Engram table, vision encoder, projector, attention and language head. [Checkpoint audit](https://github.com/ZeyuLing/HFTrainer/blob/main/docs/validation/deepseek_v41_checkpoint.json).
 
 Two real 4×64 blocks from the official FP4 expert and FP8 attention weights matched an independent scalar reference for rounded outputs, input straight-through gradients and dense weight gradients. [Block-level comparison](https://github.com/ZeyuLing/HFTrainer/blob/main/docs/validation/deepseek_v41_linears.json).
@@ -81,7 +89,7 @@ Three image-conditioned updates on real Beans images were also checked with a re
 
 ## Demos
 
-On one Koala H200, the official base completed the held-out WikiText prefix `Homarus gammarus , known as the European lobster or common` with ` lobster, is a` (four greedy tokens). The large-model image and training evaluations are in progress.
+On one Koala H200, the official base completed the held-out WikiText prefix `Homarus gammarus , known as the European lobster or common` with ` lobster, is a` (four greedy tokens). The standalone merged LoRA export gave the same continuation. With the official carrots JPEG and the prompt `Name the vegetable. Answer in English.`, the base returned `Carrot` using greedy decoding, seed 42 and a three-token limit. [Input image](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/examples/images/carrots.jpeg).
 
 ## Limitations
 

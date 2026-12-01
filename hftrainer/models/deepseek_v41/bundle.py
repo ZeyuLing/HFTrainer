@@ -41,13 +41,15 @@ class LocalDeepSeekV41(DeepSeekV41ForCausalLM):
         if architecture.get("quantization_config"):
             load_official_backbone(model, source, device=device, stream_banks=(mode == "streamed"))
         else:
-            if mode == "streamed":
-                raise ValueError("Streaming requires the official quantized expert and Engram banks")
-            if layout == "dense_offloaded_v1" and bank_mode is None:
+            mapped = mode == "streamed" or (layout == "dense_offloaded_v1" and bank_mode is None)
+            if mapped:
                 from .offload import install_offload_modules
                 install_offload_modules(model)
                 model.native_export_layout = layout
             load_shards(model, root)
+            if mapped:
+                model.read_only_banks = True
+                model.requires_grad_(False)
             model.to(device)
         if config.get("_hftrainer_resident_weights"):
             if not upstream:
@@ -66,7 +68,7 @@ class DeepSeekV41Bundle(AutoregressiveBundle):
 
     def forward_logits(self, input_ids, attention_mask, labels=None, **media):
         if (labels is not None and torch.is_grad_enabled() and self.training
-                and self.model.frozen_banks is not None and not self.is_lora_module("model")):
+                and self.model.has_read_only_banks and not self.is_lora_module("model")):
             raise RuntimeError("Select LoRA adapters or use bank_mode='dense' for full DeepSeek training")
         return super().forward_logits(input_ids, attention_mask, labels=labels, **media)
 
