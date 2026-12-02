@@ -119,9 +119,49 @@ These are raw, unsmoothed objectives on the public dataset. Twenty steps establi
 
 ## Demos
 
-[![MiniMax-H3 · Base FL2VA video preview, pretrained base and seed 42](evidence/public_data/minimax_h3_poster.jpg)](evidence/public_data/minimax_h3_demo.mp4)
+[Play the full gallery on the Hugging Face model card](https://huggingface.co/ZeyuLing/HFTrainer-MiniMax-H3-Base-FL2VA#demos)
 
-[Play/download the generated video](evidence/public_data/minimax_h3_demo.mp4). Untouched published base, seed 42; prompt and sampler settings match the inference command above. Includes generated stereo audio. This is separate from the short public-data fine-tuning run.
+HFTrainer generated these four silent clips from body-motion references on one H20 using four-step Ref2VA Turbo, 24 fps and seed 42. The final three clips use Pose ControlNet at strength 1. [Weights and inference command](https://github.com/ZeyuLing/HFTrainer/blob/main/docs/en/models/minimax_h3_reference.md#four-step-ref2va-turbo-with-optional-pose-control).
+
+### Street festival dancer
+
+The same motion and prompt, with four-step Turbo on the left and Turbo + Pose on the right.
+
+<video controls playsinline preload="metadata" width="640" src="https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@12cd06dada8400613f81efe1a729e7c53c1d4f59/docs/en/models/evidence/public_data/minimax_h3/street.mp4"></video>
+
+[Open MP4](https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@12cd06dada8400613f81efe1a729e7c53c1d4f59/docs/en/models/evidence/public_data/minimax_h3/street.mp4)
+
+### Canyon athlete
+
+An athlete in a yellow windbreaker moves along a canyon path in a stylized game scene.
+
+<video controls playsinline preload="metadata" width="640" src="https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@12cd06dada8400613f81efe1a729e7c53c1d4f59/docs/en/models/evidence/public_data/minimax_h3/combo.mp4"></video>
+
+[Open MP4](https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@12cd06dada8400613f81efe1a729e7c53c1d4f59/docs/en/models/evidence/public_data/minimax_h3/combo.mp4)
+
+### Rooftop runner
+
+A runner in an orange jacket jumps on a rooftop above a tropical town.
+
+<video controls playsinline preload="metadata" width="640" src="https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@12cd06dada8400613f81efe1a729e7c53c1d4f59/docs/en/models/evidence/public_data/minimax_h3/jump.mp4"></video>
+
+[Open MP4](https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@12cd06dada8400613f81efe1a729e7c53c1d4f59/docs/en/models/evidence/public_data/minimax_h3/jump.mp4)
+
+### Parking garage cleaner
+
+A cleaner in a blue work uniform turns in a parking garage, seen from a fixed surveillance viewpoint.
+
+<video controls playsinline preload="metadata" width="640" src="https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@12cd06dada8400613f81efe1a729e7c53c1d4f59/docs/en/models/evidence/public_data/minimax_h3/turn.mp4"></video>
+
+[Open MP4](https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@12cd06dada8400613f81efe1a729e7c53c1d4f59/docs/en/models/evidence/public_data/minimax_h3/turn.mp4)
+
+### Pretrained base · speaking portrait
+
+The pretrained base generates a speaking portrait and stereo audio from text, using the inference prompt above and seed 42.
+
+<video controls playsinline preload="metadata" width="640" src="https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@12cd06dada8400613f81efe1a729e7c53c1d4f59/docs/en/models/evidence/public_data/minimax_h3_demo.mp4"></video>
+
+[Open MP4](https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@12cd06dada8400613f81efe1a729e7c53c1d4f59/docs/en/models/evidence/public_data/minimax_h3_demo.mp4)
 
 ## Limitations
 
