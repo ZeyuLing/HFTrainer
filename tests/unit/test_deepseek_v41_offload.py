@@ -102,3 +102,31 @@ def test_full_checkpoint_export_without_base_weight_files(tmp_path):
     loss.backward()
     grads = [p.grad for p in adapter.trainable_parameters() if p.grad is not None]
     assert grads and any(torch.count_nonzero(g) for g in grads)
+
+
+def test_master_sgd_accumulates_and_resumes(tmp_path):
+    from hftrainer.optim.master_sgd import MasterSGD
+
+    dense = nn.Parameter(torch.ones(3, dtype=torch.bfloat16))
+    table = nn.Parameter(torch.ones(5, 2, dtype=torch.bfloat16))
+    reference = [p.detach().float().clone() for p in (dense, table)]
+    optimizer = MasterSGD([dense, table], lr=.001, scratch_directory=tmp_path)
+    for step in range(12):
+        indices = torch.tensor([[step % 3, 2]])
+        values = torch.ones(2, 2, dtype=torch.bfloat16)
+        table.grad = torch.sparse_coo_tensor(indices, values, table.shape)
+        dense.grad = torch.ones_like(dense)
+        gradients = [dense.grad.float(), table.grad.float().to_dense()]
+        norm = torch.cat([g.flatten() for g in gradients]).norm().item()
+        for master, grad in zip(reference, gradients, strict=True):
+            master.add_(grad, alpha=-.001 / (norm + 1e-6))
+        optimizer.step()
+        for param, master in zip((dense, table), reference, strict=True):
+            torch.testing.assert_close(param, master.bfloat16(), rtol=0, atol=0)
+        if step == 4:
+            path = tmp_path / "optimizer.bin"
+            torch.save(optimizer.state_dict(), path)
+            optimizer = MasterSGD([dense, table], lr=1, scratch_directory=tmp_path)
+            optimizer.load_state_dict(torch.load(path, weights_only=True, mmap=True))
+    assert torch.all(dense < 1)
+    torch.testing.assert_close(optimizer.state[dense]["master"], reference[0], rtol=0, atol=0)

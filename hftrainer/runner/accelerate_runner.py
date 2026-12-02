@@ -971,7 +971,10 @@ class AccelerateRunner:
                     'Checkpoint optimizer classes differ from this run. Use load_scope=model to start a new optimizer.'
                 )
             self._ensure_bundle_orphan_custom_ckpt(path)
-            self.accelerator.load_state(path)
+            if getattr(self, "_mmap_resume", False):
+                self.accelerator.load_state(path, map_location="cpu", load_kwargs={"mmap": True})
+            else:
+                self.accelerator.load_state(path)
             self.global_step = meta.get('global_step', 0)
             self.current_epoch = meta.get('current_epoch', 0)
             logger.info(
