@@ -16,6 +16,22 @@ The canonical model card is maintained in English.
 
 [在 Hugging Face 模型卡中播放](https://huggingface.co/ZeyuLing/HFTrainer-MiniMax-H3-Base-FL2VA#demos)
 
+### 书店访谈
+
+文字生成音视频。随机种子 137。 书店里的老人笑着说：“That was my favorite summer.”
+
+<video controls playsinline preload="metadata" width="640" src="https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@ba7bc7c27324cd051a4f30e8ddc58f4c095a0f47/docs/en/models/evidence/public_data/minimax_h3/storyteller.mp4"></video>
+
+[打开 MP4](https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@ba7bc7c27324cd051a4f30e8ddc58f4c095a0f47/docs/en/models/evidence/public_data/minimax_h3/storyteller.mp4)
+
+### 浓缩咖啡萃取
+
+文字生成音视频。随机种子 206。 镜头固定在咖啡机出水口，两股咖啡流注入杯中。
+
+<video controls playsinline preload="metadata" width="640" src="https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@ba7bc7c27324cd051a4f30e8ddc58f4c095a0f47/docs/en/models/evidence/public_data/minimax_h3/espresso.mp4"></video>
+
+[打开 MP4](https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@ba7bc7c27324cd051a4f30e8ddc58f4c095a0f47/docs/en/models/evidence/public_data/minimax_h3/espresso.mp4)
+
 ## Ref2VA 四步 Turbo 和姿态控制
 
 `configs/minimax_h3/infer_h3_ref2va_turbo.py` 支持一段 24 fps 静音白模视频作为动作参考。用

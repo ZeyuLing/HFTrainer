@@ -18,6 +18,22 @@ The pretrained base generates a speaking portrait and stereo audio from text, us
 
 [Play on the Hugging Face model card](https://huggingface.co/ZeyuLing/HFTrainer-MiniMax-H3-Base-FL2VA#demos)
 
+### Bookshop interview
+
+Text-to-audio/video. Seed 137. A bookseller smiles and says, “That was my favorite summer.”
+
+<video controls playsinline preload="metadata" width="640" src="https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@ba7bc7c27324cd051a4f30e8ddc58f4c095a0f47/docs/en/models/evidence/public_data/minimax_h3/storyteller.mp4"></video>
+
+[Open MP4](https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@ba7bc7c27324cd051a4f30e8ddc58f4c095a0f47/docs/en/models/evidence/public_data/minimax_h3/storyteller.mp4)
+
+### Espresso pouring
+
+Text-to-audio/video. Seed 206. A fixed macro shot follows two streams of espresso as the crema rises in the cup.
+
+<video controls playsinline preload="metadata" width="640" src="https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@ba7bc7c27324cd051a4f30e8ddc58f4c095a0f47/docs/en/models/evidence/public_data/minimax_h3/espresso.mp4"></video>
+
+[Open MP4](https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@ba7bc7c27324cd051a4f30e8ddc58f4c095a0f47/docs/en/models/evidence/public_data/minimax_h3/espresso.mp4)
+
 ## At a glance
 
 | Property | Released setting |
