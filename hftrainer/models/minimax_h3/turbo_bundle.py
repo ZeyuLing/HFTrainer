@@ -94,7 +94,7 @@ class _TurboVision(Qwen3VLVisionModel):
 
 
 class _RotatedInt8Linear(nn.Module):
-    """Row-scaled INT8 projection with input rotation and dynamic quantization."""
+    """ConvRot INT8 storage with full-precision text-encoding matmul."""
 
     def __init__(self, weight, scale, group_size):
         super().__init__()
@@ -103,20 +103,15 @@ class _RotatedInt8Linear(nn.Module):
         self.group_size = group_size
 
     def forward(self, x):
-        # comfy-kitchen provides the low-level INT8 GEMM, not a model runtime.
+        # Dequantize one projection at a time so a 32B FP32 encoder fits on one H20.
+        # The reference text-encoding path preserves FP32 activations.
         import comfy_kitchen as ck
 
         with ck.use_backend("eager"):
-            output = torch.ops.comfy_kitchen.int8_linear(
-                x.reshape(-1, x.shape[-1]).contiguous(),
-                self.weight,
-                self.scale,
-                None,
-                0,
-                True,
-                self.group_size,
+            weight = torch.ops.comfy_kitchen.dequantize_int8_convrot_weight_dtype(
+                self.weight, self.scale, self.group_size, 0
             )
-        return output.view(*x.shape[:-1], self.weight.shape[0])
+        return F.linear(x, weight)
 
 
 def _text_encoder(path, device):
@@ -148,6 +143,7 @@ def _text_encoder(path, device):
                 )
             elif isinstance(layer, Qwen3VLTextAttention):
                 layer.apply_rotary = _text_rotary
+                layer.attention_backend = "sdpa_repeat_kv"
         del encoder.lm_head
         encoder.model.language_model.norm = nn.Identity()
     state = {}
@@ -184,24 +180,110 @@ def _text_encoder(path, device):
                 )
     encoder.load_state_dict(state, assign=True, strict=True)
     encoder._materialize_nonpersistent_buffers(device)
+    patch = encoder.model.visual.patch_embed.proj
+    patch.to(memory_format=torch.channels_last_3d)
+    # CUDA pow rounds differently from the reference CPU frequency table.
+    vision_rope = encoder.model.visual.rotary_pos_emb
+    vision_rope.reset_inv_freq("cpu")
+    vision_rope.to(device)
     return encoder.eval()
 
 
-def _split_video_vae_qkv(tensor, config):
-    # The decoder packs Q, K, V inside each head, for both weights and biases.
-    heads = config.decoder_num_attention_heads
-    head_dim = config.decoder_attention_head_dim
-    parts = tensor.unflatten(0, (heads, 3, head_dim)).unbind(1)
-    return [part.flatten(0, 1).contiguous() for part in parts]
+class _TurboVideoBlock(nn.Module):
+    """Decode the release's head-interleaved QKV with FP16 residual arithmetic."""
+
+    def __init__(self, block):
+        super().__init__()
+        self.norm1, self.norm2 = block.norm1, block.norm2
+        self.scale1, self.scale2 = block.scale1, block.scale2
+        self.ff = block.ff
+        self.attn = block.attn
+        dim = self.attn.to_q.in_features
+        self.attn.to_qkv = nn.Linear(dim, dim * 3)
+        del self.attn.to_q, self.attn.to_k, self.attn.to_v
+
+    def forward(self, x, rotary_emb):
+        qkv = self.attn.to_qkv(self.norm1(x))
+        q, k, v = qkv.unflatten(-1, (self.attn.heads, 3, -1)).unbind(-2)
+        cos, sin = (t.to(q.dtype) for t in rotary_emb)
+        rot_dim = cos.shape[-1]
+
+        def norm_rotate(t, norm):
+            t = norm(t)
+            return torch.cat(
+                (_rotate(t[..., :rot_dim], cos, sin), t[..., rot_dim:]), -1
+            )
+
+        q = norm_rotate(q, self.attn.norm_q)
+        k = norm_rotate(k, self.attn.norm_k)
+        out = F.scaled_dot_product_attention(*(t.transpose(1, 2) for t in (q, k, v)))
+        out = self.attn.to_out[0](out.transpose(1, 2).flatten(2).nan_to_num())
+        x = torch.addcmul(x, out, self.scale1)
+        return torch.addcmul(x, self.ff(self.norm2(x)), self.scale2)
+
+
+class _TurboVideoCodec(AutoencoderKLMiniMaxH3):
+    """Blend decoder tiles against the already composited left and upper strips."""
+
+    def _decode_clip(self, z):
+        if not self.use_tiling:
+            return super()._decode_clip(z)
+        ratio = self.spatial_compression_ratio
+        ys, heights, overlaps_y = self._split_tiles(
+            z.size(-2) * ratio,
+            self.tile_sample_min_height,
+            self.tile_sample_min_overlap_height,
+        )
+        xs, widths, overlaps_x = self._split_tiles(
+            z.size(-1) * ratio,
+            self.tile_sample_min_width,
+            self.tile_sample_min_overlap_width,
+        )
+        rows = []
+        previous_strip = None
+        for i, (y, h) in enumerate(zip(ys, heights)):
+            strip = z[..., y // ratio : (y + h) // ratio, :]
+            tiles = [
+                strip[..., x // ratio : (x + w) // ratio] for x, w in zip(xs, widths)
+            ]
+            pieces = []
+            left = None
+            group_size = 4
+            if z.is_cuda:
+                free, _ = torch.cuda.mem_get_info(z.device)
+                group_size = max(1, min(4, free // (128 * 2**20 * z.size(0))))
+            for start in range(0, len(tiles), group_size):
+                group = tiles[start : start + group_size]
+                decoded = self.decoder(self.post_quant_conv(torch.cat(group)))
+                for j, tile in enumerate(decoded.chunk(len(group)), start):
+                    if previous_strip is not None:
+                        above = previous_strip[..., xs[j] : xs[j] + widths[j]]
+                        tile = self._blend(above, tile, overlaps_y[i - 1], -2)
+                    if left is not None:
+                        tile = self._blend(left, tile, overlaps_x[j - 1], -1)
+                    if j < len(xs) - 1:
+                        left = tile[..., -overlaps_x[j] :]
+                        tile = tile[..., : -overlaps_x[j]]
+                    pieces.append(tile)
+            row = torch.cat(pieces, -1)
+            if i < len(ys) - 1:
+                previous_strip = row[..., -overlaps_y[i] :, :]
+                row = row[..., : -overlaps_y[i], :]
+            rows.append(row)
+        return torch.cat(rows, -2)
 
 
 def _video_vae(path, device):
     with safe_open(str(path), framework="pt", device="cpu") as weights:
         with torch.device("meta"):
-            model = AutoencoderKLMiniMaxH3(
+            model = _TurboVideoCodec(
                 latents_mean=weights.get_tensor("latents_mean").tolist(),
                 latents_std=weights.get_tensor("latents_std").tolist(),
             )
+            model.decoder.transformer_blocks = nn.ModuleList(
+                _TurboVideoBlock(block) for block in model.decoder.transformer_blocks
+            )
+            model.decoder.position_dtype = None
         state = {}
         for key in weights.keys():  # noqa: SIM118 - safetensors reader
             if key in {"latents_mean", "latents_std", "decoder.mask_token"}:
@@ -214,12 +296,6 @@ def _video_vae(path, device):
                 .replace("decoder.x_embedder.", "decoder.proj_in.")
             )
             tensor = weights.get_tensor(key).to(device)
-            if ".attn.to_qkv." in name:
-                for letter, part in zip(
-                    "qkv", _split_video_vae_qkv(tensor, model.config)
-                ):
-                    state[name.replace("to_qkv", "to_" + letter)] = part
-                continue
             if ".ff.w1." in name:
                 gate, value = tensor.chunk(2)
                 tensor = torch.cat((value, gate))
@@ -231,6 +307,8 @@ def _video_vae(path, device):
             state[name] = tensor
     model.load_state_dict(state, assign=True, strict=True)
     model._materialize_nonpersistent_buffers(device)
+    model.decoder.rope.materialize("cpu")
+    model.decoder.rope.to(device=device, dtype=next(model.decoder.parameters()).dtype)
     if torch.device(device).type == "cuda":
         # Match the released VAE's cuDNN convolution layout and FP16 rounding.
         for layer in model.encoder.modules():

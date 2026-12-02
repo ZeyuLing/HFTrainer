@@ -75,6 +75,13 @@ def test_turbo_cli_preserves_silent_video_and_reads_float_color(tmp_path):
     _save_audio_video(frames, None, str(path), 24, 32000)
     with av.open(str(path)) as container:
         assert not container.streams.audio
+        codec = container.streams.video[0].codec_context
+        assert (
+            codec.color_primaries,
+            codec.colorspace,
+            codec.color_trc,
+            codec.color_range,
+        ) == (1, 1, 13, 1)
         expected = next(container.decode(video=0)).to_ndarray(format="gbrpf32le")
     reference = MiniMaxH3TurboPipeline.load_video_reference(path)
     torch.testing.assert_close(
@@ -97,22 +104,39 @@ def test_turbo_cli_preserves_silent_video_and_reads_float_color(tmp_path):
     assert args._ordered_references == [("video", "body.mp4")]
 
 
-def test_video_vae_qkv_matches_interleaved_heads_for_weights_and_bias():
-    from types import SimpleNamespace
-
-    from hftrainer.models.minimax_h3.turbo_bundle import _split_video_vae_qkv
-
-    heads, width = 2, 3
-    cfg = SimpleNamespace(
-        decoder_num_attention_heads=heads, decoder_attention_head_dim=width
+def test_turbo_video_block_uses_head_interleaved_qkv():
+    from hftrainer.models.minimax_h3.network.video_vae import (
+        MiniMaxH3VideoTransformerBlock,
     )
-    tensor = torch.arange(heads * 3 * width * 4).reshape(-1, 4).float()
-    bias = torch.arange(tensor.shape[0]).float()
-    inputs = torch.randn(5, 4)
-    fused = torch.nn.functional.linear(inputs, tensor, bias).reshape(5, heads, 3, width)
-    for index, (w, b) in enumerate(
-        zip(_split_video_vae_qkv(tensor, cfg), _split_video_vae_qkv(bias, cfg))
-    ):
-        torch.testing.assert_close(
-            torch.nn.functional.linear(inputs, w, b), fused[:, :, index].flatten(1)
+    from hftrainer.models.minimax_h3.turbo_bundle import _TurboVideoBlock
+
+    block = _TurboVideoBlock(MiniMaxH3VideoTransformerBlock(12, 2, 6))
+    x = torch.randn(1, 9, 12)
+    block.scale1.data.fill_(1)
+    q, k, v = block.attn.to_qkv(block.norm1(x)).reshape(1, 9, 2, 3, 6).unbind(-2)
+    attended = torch.nn.functional.scaled_dot_product_attention(
+        block.attn.norm_q(q).transpose(1, 2),
+        block.attn.norm_k(k).transpose(1, 2),
+        v.transpose(1, 2),
+    )
+    expected = x + block.attn.to_out[0](attended.transpose(1, 2).flatten(2))
+    cos = torch.ones(1, 9, 1, 4)
+    torch.testing.assert_close(block(x, (cos, torch.zeros_like(cos))), expected)
+
+
+def test_convrot_text_projection_preserves_full_precision_activations():
+    import pytest
+
+    ck = pytest.importorskip("comfy_kitchen")
+    from hftrainer.models.minimax_h3.turbo_bundle import _RotatedInt8Linear
+
+    rng = torch.Generator().manual_seed(42)
+    codes = torch.randint(-120, 121, (32, 256), dtype=torch.int8, generator=rng)
+    scale = torch.rand(32, 1, generator=rng)
+    x = torch.randn(2, 5, 256, generator=rng)
+    with ck.use_backend("eager"):
+        weight = torch.ops.comfy_kitchen.dequantize_int8_convrot_weight_dtype(
+            codes, scale, 256, 0
         )
+    expected = torch.nn.functional.linear(x, weight)
+    assert torch.equal(_RotatedInt8Linear(codes, scale, 256)(x), expected)

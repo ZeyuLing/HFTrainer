@@ -66,8 +66,8 @@ def _decode(vae, z):
     z = z.to(next(vae.parameters()))
     mean, std = _latent_stats(vae, z)
     decoded = vae.decode(z * std + mean).sample.float()
-    mean, std = _rgb_stats(decoded)
-    return (decoded * std + mean).clamp_(0, 1).transpose(1, 2).cpu()
+    mean, std = _rgb_stats(z)
+    return (decoded * std.float() + mean.float()).clamp_(0, 1).transpose(1, 2).cpu()
 
 
 def _reference_frames(video, length):
@@ -253,6 +253,10 @@ class MiniMaxH3TurboPipeline(BasePipeline):
             else len(references[0].frames)
         )
         frames = _reference_frames(references[0], length)
+        # Encode the reference first, matching the release's cuDNN initialization
+        # before the visual patch projection runs in the text encoder.
+        vae = self.bundle.load_codec()
+        reference = _encode(vae, frames)
         presentation = self.bundle.processor.encode_presentation(
             prompt, mode="ref2va", references=[MiniMaxH3VideoReference(frames, FPS)]
         )
@@ -264,8 +268,6 @@ class MiniMaxH3TurboPipeline(BasePipeline):
             dtype=torch.bfloat16,
         )
         del encoder
-        vae = self.bundle.load_codec()
-        reference = _encode(vae, frames)
         hint = (
             _encode(vae, _pose_frames(pose_video, length, height, width))
             if pose_video is not None

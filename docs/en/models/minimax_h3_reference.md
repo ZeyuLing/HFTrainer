@@ -266,7 +266,7 @@ text encoder, FP16 video VAE, and (for pose) Fun ControlNet Union 2.0 from
 Keep the published `diffusion_models`, `loras`, `text_encoders`, `vae`,
 and `model_patches` subdirectories. Set `MINIMAX_H3_TOKENIZER` to the local
 Qwen tokenizer directory containing `vocab.json` and `merges.txt`.
-Install the MiniMax-H3 extra and the INT8 projection kernel in the inference environment.
+The text encoder expands each ConvRot INT8 weight to FP32 for its projection, keeping activations in FP32. Install the MiniMax-H3 extra and the ConvRot dequantization kernel in the inference environment.
 
 ```bash
 pip install -e '.[minimax-h3]' 'comfy-kitchen==0.2.42'
@@ -286,6 +286,11 @@ renders. It merges the Turbo adapter at strength 1 and runs deterministic
 RES multistep with video/audio shifts 12/3. The output is a silent 24 fps MP4.
 The tokenizer, vision encoder, denoiser, control branch, sampler and video
 decoder run inside HFTrainer.
+
+On the 192-frame, 960×544 dance reference (seed 42), the final video latent
+and all decoded FP32 pixels matched the pinned ComfyUI graph exactly on H20
+for both Turbo alone and Turbo with pose strength 1. The MP4 is encoded
+separately using H.264 with BT.709 matrix coefficients and sRGB transfer.
 
 ## Verification boundary
 

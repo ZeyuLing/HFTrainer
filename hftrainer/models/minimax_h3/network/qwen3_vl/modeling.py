@@ -684,7 +684,7 @@ class Qwen3VLTextAttention(nn.Module):
                     attn_mask=attention_mask,
                     dropout_p=dropout_p,
                 )
-            elif _SDPA_SUPPORTS_GQA:
+            elif _SDPA_SUPPORTS_GQA and self.attention_backend != "sdpa_repeat_kv":
                 # Modern torch dispatches this to its native grouped-query
                 # kernels without repeating KV or materializing scores.
                 output = F.scaled_dot_product_attention(

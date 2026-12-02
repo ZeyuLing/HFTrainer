@@ -382,7 +382,7 @@ class MiniMaxH3VideoRotaryPosEmbed(nn.Module):
         angles = (
             2.0
             * math.pi
-            * position_ids[:, :, :, None]
+            * position_ids[:, :, :, None].float()
             * self.inv_freq[None, None, None, :]
         )
         angles = angles.flatten(2, 3).tile(2).unsqueeze(2)
@@ -511,6 +511,8 @@ class MiniMaxH3VideoViTDecoder3d(nn.Module):
     before the patch projection expands each token into a `patch_size_t x patch_size x patch_size` pixel block.
     """
 
+    position_dtype = torch.float32
+
     def __init__(
         self,
         in_channels: int = 24,
@@ -574,7 +576,7 @@ class MiniMaxH3VideoViTDecoder3d(nn.Module):
             2.0
             * (
                 torch.arange(
-                    0.5, size, dtype=torch.float32, device=hidden_states.device
+                    0.5, size, dtype=self.position_dtype or hidden_states.dtype, device=hidden_states.device
                 )
                 / size
             )

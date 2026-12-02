@@ -202,12 +202,24 @@ def _save_audio_video(videos, audio, output: str | None, fps: float, sample_rate
     video_time_base = Fraction(frame_rate.denominator, frame_rate.numerator)
     audio_time_base = Fraction(1, int(sample_rate))
 
+    def set_srgb(target):
+        # ISO/IEC 23091-2 codes for BT.709 primaries/matrix, sRGB transfer and limited range.
+        # Older PyAV versions expose primaries and transfer only on the codec context.
+        if hasattr(target, 'color_primaries'):
+            target.color_primaries = 1
+        if hasattr(target, 'color_trc'):
+            target.color_trc = 13
+        target.colorspace = 1
+        target.color_range = 1
+
     try:
         with av.open(str(path), mode='w', options={'movflags': '+faststart'}) as container:
             video_stream = container.add_stream(video_codec, rate=frame_rate)
             video_stream.width = int(width)
             video_stream.height = int(height)
             video_stream.pix_fmt = 'yuv420p'
+            if audio is None:
+                set_srgb(video_stream.codec_context)
             if audio is None and video_codec == 'libx264':
                 video_stream.options = {'crf': '18'}
 
@@ -224,6 +236,9 @@ def _save_audio_video(videos, audio, output: str | None, fps: float, sample_rate
             frames = (pixels.round() if audio is not None else pixels).to(torch.uint8).numpy()
             for index, pixels in enumerate(frames):
                 frame = av.VideoFrame.from_ndarray(pixels, format='rgb24')
+                if audio is None:
+                    frame = frame.reformat(format='yuv420p', dst_colorspace=1)
+                    set_srgb(frame)
                 frame.pts = index
                 frame.time_base = video_time_base
                 for packet in video_stream.encode(frame):
