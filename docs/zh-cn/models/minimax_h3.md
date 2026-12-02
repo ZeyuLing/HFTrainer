@@ -32,6 +32,22 @@ The canonical model card is maintained in English.
 
 [打开 MP4](https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@ba7bc7c27324cd051a4f30e8ddc58f4c095a0f47/docs/en/models/evidence/public_data/minimax_h3/espresso.mp4)
 
+### 电台主播
+
+文字生成音视频。随机种子 511。 主播对着麦克风说：“Good evening and welcome back.”
+
+<video controls playsinline preload="metadata" width="640" src="https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@4c413329a2bcb35384cfab4ce39325b521683a87/docs/en/models/evidence/public_data/minimax_h3/radio.mp4"></video>
+
+[打开 MP4](https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@4c413329a2bcb35384cfab4ce39325b521683a87/docs/en/models/evidence/public_data/minimax_h3/radio.mp4)
+
+### 单张人像续拍
+
+首帧生成音视频。输入取自原版说话人像的第 0.3 秒。随机种子 308。 人物在续拍片段中说：“It is lovely to see you.”
+
+<video controls playsinline preload="metadata" width="640" src="https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@4c413329a2bcb35384cfab4ce39325b521683a87/docs/en/models/evidence/public_data/minimax_h3/first-frame.mp4"></video>
+
+[打开 MP4](https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@4c413329a2bcb35384cfab4ce39325b521683a87/docs/en/models/evidence/public_data/minimax_h3/first-frame.mp4)
+
 ## Ref2VA 四步 Turbo 和姿态控制
 
 `configs/minimax_h3/infer_h3_ref2va_turbo.py` 支持一段 24 fps 静音白模视频作为动作参考。用

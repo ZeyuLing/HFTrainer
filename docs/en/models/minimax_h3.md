@@ -34,6 +34,22 @@ Text-to-audio/video. Seed 206. A fixed macro shot follows two streams of espress
 
 [Open MP4](https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@ba7bc7c27324cd051a4f30e8ddc58f4c095a0f47/docs/en/models/evidence/public_data/minimax_h3/espresso.mp4)
 
+### Radio studio
+
+Text-to-audio/video. Seed 511. The host leans toward the microphone and says, “Good evening and welcome back.”
+
+<video controls playsinline preload="metadata" width="640" src="https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@4c413329a2bcb35384cfab4ce39325b521683a87/docs/en/models/evidence/public_data/minimax_h3/radio.mp4"></video>
+
+[Open MP4](https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@4c413329a2bcb35384cfab4ce39325b521683a87/docs/en/models/evidence/public_data/minimax_h3/radio.mp4)
+
+### Portrait continuation
+
+First-frame-to-audio/video. The input is a still from 0.3 s into the original speaking portrait. Seed 308. In the continuation, she says, “It is lovely to see you.”
+
+<video controls playsinline preload="metadata" width="640" src="https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@4c413329a2bcb35384cfab4ce39325b521683a87/docs/en/models/evidence/public_data/minimax_h3/first-frame.mp4"></video>
+
+[Open MP4](https://cdn.jsdelivr.net/gh/ZeyuLing/HFTrainer@4c413329a2bcb35384cfab4ce39325b521683a87/docs/en/models/evidence/public_data/minimax_h3/first-frame.mp4)
+
 ## At a glance
 
 | Property | Released setting |
@@ -147,7 +163,7 @@ These are raw, unsmoothed objectives on the public dataset. Twenty steps establi
 
 ## Limitations
 
-The original article link is the official technical overview; no standalone H3 paper is claimed. Full-weight verification covers base T2VA and the separate four-step Ref2VA video workflows above. FL2VA keyframe conditioning and other Ref2VA input combinations still require full-run validation. Context-IR and Regenerate-2K are hosted components and are not implemented. Training is an experimental rectified-flow objective, not an official training recipe. The model agreement includes territorial exclusions (EU, UK, South Korea and USA) and applies to outputs. Access requires manual approval.
+The original article link is the official technical overview; no standalone H3 paper is claimed. Full-weight verification covers base T2VA and the separate four-step Ref2VA video workflows above. Full-weight FL2VA inference was also run with a single first frame and with both first and last frames at 768 × 768. The gallery shows the single-frame example. Other Ref2VA input combinations still require full-run validation. Context-IR and Regenerate-2K are hosted components and are not implemented. Training is an experimental rectified-flow objective, not an official training recipe. The model agreement includes territorial exclusions (EU, UK, South Korea and USA) and applies to outputs. Access requires manual approval.
 
 ## Citation
 
