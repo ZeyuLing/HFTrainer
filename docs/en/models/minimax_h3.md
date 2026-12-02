@@ -92,6 +92,17 @@ Then run the inference command above with `--model exports/minimax_h3` and omit 
 
 For the cached-feature H3 recipe, use `configs/pretrained/export_minimax_h3.py` for export so that the frozen conditioner and both VAEs are included. The training-only bundle omits these components.
 
+### Ref2VA four-step Turbo inference
+
+HFTrainer also supports inference from a silent body-motion reference with the separate Comfy-Org Ref2VA weights, four-step Turbo LoRA and optional Pose ControlNet. [Weights, setup and CLI example](minimax_h3_reference.md#four-step-ref2va-turbo-with-optional-pose-control).
+
+On one H20, HFTrainer and ComfyUI rendered the same eight-second dance clip and prompt at 960 × 544, 24 fps and seed 42. For both variants, the final video latents matched elementwise and the uncompressed FP32 RGB frames had identical SHA-256 digests across all 192 frames.
+
+| Variant | HFTrainer MP4 vs. original ComfyUI (SSIM) | ComfyUI rerun vs. original (SSIM) |
+| :--- | ---: | ---: |
+| Four-step Turbo | 0.993171 | 0.993360 |
+| Four-step Turbo + Pose ControlNet (strength 1) | 0.986930 | 0.987124 |
+
 ## Evidence and loss
 
 [Detailed implementation notes](minimax_h3_reference.md) · [Historical official comparison protocol and measurements](evidence/official_base_comparison.json).
@@ -114,7 +125,7 @@ These are raw, unsmoothed objectives on the public dataset. Twenty steps establi
 
 ## Limitations
 
-The original article link is the official technical overview; no standalone H3 paper is claimed. Full-weight verification covers T2VA. FL2VA keyframe conditioning and Ref2VA require separate full-run validation; Ref2VA is not a packaged checkpoint. Context-IR and Regenerate-2K are hosted components and are not implemented. Training is an experimental rectified-flow objective, not an official training recipe. The model agreement includes territorial exclusions (EU, UK, South Korea and USA) and applies to outputs. Access requires manual approval.
+The original article link is the official technical overview; no standalone H3 paper is claimed. Full-weight verification covers base T2VA and the separate four-step Ref2VA video workflows above. FL2VA keyframe conditioning and other Ref2VA input combinations still require full-run validation. Context-IR and Regenerate-2K are hosted components and are not implemented. Training is an experimental rectified-flow objective, not an official training recipe. The model agreement includes territorial exclusions (EU, UK, South Korea and USA) and applies to outputs. Access requires manual approval.
 
 ## Citation
 
