@@ -258,6 +258,35 @@ Items in one minibatch must share the same packed row geometry. Bucket by
 resolution, latent duration, prompt-presentation length, and reference layout,
 or use `batch_size=1`.
 
+## Four-step Ref2VA Turbo with optional pose control
+
+Use the pruned Ref2VA denoiser, 4-step v0.1 adapter, ConvRot INT8 Qwen3-VL
+text encoder, FP16 video VAE, and (for pose) Fun ControlNet Union 2.0 from
+[Comfy-Org/MiniMax-H3 at 4b53a35](https://huggingface.co/Comfy-Org/MiniMax-H3/tree/4b53a35191437de05370da548e59aeabe2a5a09a).
+Keep the published `diffusion_models`, `loras`, `text_encoders`, `vae`,
+and `model_patches` subdirectories. Set `MINIMAX_H3_TOKENIZER` to the local
+Qwen tokenizer directory containing `vocab.json` and `merges.txt`.
+Install the MiniMax-H3 extra and the INT8 projection kernel in the inference environment.
+
+```bash
+pip install -e '.[minimax-h3]' 'comfy-kitchen==0.2.42'
+export MINIMAX_H3_TURBO_ROOT=/path/to/MiniMax-H3
+export MINIMAX_H3_TOKENIZER=/path/to/qwen25_tokenizer
+hftrainer-infer \
+  --config configs/minimax_h3/infer_h3_ref2va_turbo.py --mode ref2va \
+  --reference-video dance-body.mp4 --pose-video dance-pose.mp4 --pose-strength 1 \
+  --prompt "$(cat prompt.txt)" --height 544 --width 960 --num-frames 192 \
+  --num-steps 4 --seed 42 --output dance-pose-turbo.mp4
+```
+
+Omit both pose arguments for the reference-only render. Supply one silent
+24 fps body reference. The optional skeleton video uses the same camera view
+and timeline. The pipeline loads the pose checkpoint only for controlled
+renders. It merges the Turbo adapter at strength 1 and runs deterministic
+RES multistep with video/audio shifts 12/3. The output is a silent 24 fps MP4.
+The tokenizer, vision encoder, denoiser, control branch, sampler and video
+decoder run inside HFTrainer.
+
 ## Verification boundary
 
 Repository tests exercise tiny transformer, scheduler, VAE, Qwen/tokenizer,

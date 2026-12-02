@@ -75,6 +75,8 @@ def parse_args(argv: list[str] | None = None):
         reference_kind='audio',
         default=[],
     )
+    parser.add_argument('--pose-video', help='Framewise skeleton video for H3 Ref2VA Turbo')
+    parser.add_argument('--pose-strength', type=float, help='H3 Fun ControlNet residual scale')
     parser.add_argument('--duration', type=float, help='Generated duration in seconds')
     parser.add_argument('--max-new-tokens', type=int, default=200)
     parser.add_argument('--height', type=int)
@@ -139,7 +141,7 @@ def _save_audio_video(videos, audio, output: str | None, fps: float, sample_rate
             'videos must have shape [batch, frames, 3, height, width]; '
             f'got {tuple(videos.shape)}'
         )
-    if audio.ndim != 3 or audio.shape[0] < 1 or audio.shape[-1] < 1:
+    if audio is not None and (audio.ndim != 3 or audio.shape[0] < 1 or audio.shape[-1] < 1):
         raise ValueError(
             'audio must have shape [batch, channels, samples] with at least one sample; '
             f'got {tuple(audio.shape)}'
@@ -150,14 +152,15 @@ def _save_audio_video(videos, audio, output: str | None, fps: float, sample_rate
         raise ValueError(f'sample_rate must be positive; got {sample_rate}')
 
     video = videos[0].detach().to(device='cpu', dtype=torch.float32).clamp(0, 1)
-    waveform = audio[0].detach().to(device='cpu', dtype=torch.float32).clamp(-1, 1)
-    if waveform.shape[0] == 1:
-        waveform = waveform.repeat(2, 1)
-    elif waveform.shape[0] != 2:
-        raise ValueError(
-            'MiniMax-H3 MP4 output supports mono or stereo audio; '
-            f'got {waveform.shape[0]} channels'
-        )
+    if audio is not None:
+        waveform = audio[0].detach().to(device='cpu', dtype=torch.float32).clamp(-1, 1)
+        if waveform.shape[0] == 1:
+            waveform = waveform.repeat(2, 1)
+        elif waveform.shape[0] != 2:
+            raise ValueError(
+                'MiniMax-H3 MP4 output supports mono or stereo audio; '
+                f'got {waveform.shape[0]} channels'
+            )
 
     height, width = video.shape[-2:]
     if height % 2 or width % 2:
@@ -187,12 +190,13 @@ def _save_audio_video(videos, audio, output: str | None, fps: float, sample_rate
             'PyAV has no MP4-compatible H.264 or MPEG-4 video encoder. '
             'Install a PyAV/FFmpeg build with libx264, OpenH264, or MPEG-4 encoding support.'
         )
-    try:
-        av.Codec('aac', 'w')
-    except (av.error.FFmpegError, ValueError) as error:
-        raise RuntimeError(
-            'PyAV has no AAC encoder. Install a PyAV/FFmpeg build with AAC encoding support.'
-        ) from error
+    if audio is not None:
+        try:
+            av.Codec('aac', 'w')
+        except (av.error.FFmpegError, ValueError) as error:
+            raise RuntimeError(
+                'PyAV has no AAC encoder. Install a PyAV/FFmpeg build with AAC encoding support.'
+            ) from error
 
     frame_rate = Fraction(str(float(fps))).limit_denominator(100_000)
     video_time_base = Fraction(frame_rate.denominator, frame_rate.numerator)
@@ -204,16 +208,20 @@ def _save_audio_video(videos, audio, output: str | None, fps: float, sample_rate
             video_stream.width = int(width)
             video_stream.height = int(height)
             video_stream.pix_fmt = 'yuv420p'
+            if audio is None and video_codec == 'libx264':
+                video_stream.options = {'crf': '18'}
 
-            audio_stream = container.add_stream('aac', rate=int(sample_rate))
-            audio_stream.codec_context.sample_rate = int(sample_rate)
-            audio_stream.codec_context.layout = 'stereo'
-            audio_stream.codec_context.time_base = audio_time_base
+            if audio is not None:
+                audio_stream = container.add_stream('aac', rate=int(sample_rate))
+                audio_stream.codec_context.sample_rate = int(sample_rate)
+                audio_stream.codec_context.layout = 'stereo'
+                audio_stream.codec_context.time_base = audio_time_base
 
             # Open both codecs before querying AAC's required frame size.
             container.start_encoding()
 
-            frames = (video.permute(0, 2, 3, 1) * 255).round().to(torch.uint8).numpy()
+            pixels = video.permute(0, 2, 3, 1) * 255
+            frames = (pixels.round() if audio is not None else pixels).to(torch.uint8).numpy()
             for index, pixels in enumerate(frames):
                 frame = av.VideoFrame.from_ndarray(pixels, format='rgb24')
                 frame.pts = index
@@ -222,6 +230,9 @@ def _save_audio_video(videos, audio, output: str | None, fps: float, sample_rate
                     container.mux(packet)
             for packet in video_stream.encode():
                 container.mux(packet)
+
+            if audio is None:
+                return str(path.resolve())
 
             audio_frame = av.AudioFrame.from_ndarray(
                 waveform.contiguous().numpy(),
@@ -366,9 +377,10 @@ def _run_multimodal_to_audio_video(pipeline, args):
         MiniMaxH3VideoReference,
     )
 
+    video_loader = getattr(pipeline, 'load_video_reference', MiniMaxH3VideoReference.from_file)
     constructors = {
         'image': MiniMaxH3ImageReference.from_file,
-        'video': MiniMaxH3VideoReference.from_file,
+        'video': video_loader,
         'audio': MiniMaxH3AudioReference.from_file,
     }
     references = [
@@ -390,6 +402,8 @@ def _run_multimodal_to_audio_video(pipeline, args):
         **{
             name: value
             for name, value in {
+                'pose_video': video_loader(args.pose_video) if args.pose_video else None,
+                'pose_strength': args.pose_strength,
                 'mode': args.mode,
                 'first_frame': first_frame,
                 'last_frame': last_frame,
@@ -411,13 +425,8 @@ def _run_multimodal_to_audio_video(pipeline, args):
         result.fps,
         result.sampling_rate,
     )
-    print(f'Saved synchronized audio/video to: {output}')
+    print(f'Saved video to {output}')
     return {'videos': result.videos, 'audio': result.audio, 'output_path': output}
-
-
-def _run_proxy_to_video(pipeline, args):
-    from hftrainer.pipelines.edenlive.media import run_cli
-    return run_cli(pipeline, args)
 
 
 def _run_magi2_preview(pipeline, args):
@@ -443,6 +452,11 @@ def _run_magi2_preview(pipeline, args):
     )
     print(f"Saved synchronized audio/video to: {output}")
     return {"videos": result.videos, "audio": result.audio, "output_path": output}
+
+
+def _run_proxy_to_video(pipeline, args):
+    from hftrainer.pipelines.edenlive.media import run_cli
+    return run_cli(pipeline, args)
 
 
 _TASK_RUNNERS = {

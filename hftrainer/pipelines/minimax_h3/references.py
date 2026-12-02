@@ -67,8 +67,8 @@ class MiniMaxH3VideoReference(MiniMaxH3Reference):
         return self.audio is not None
 
     @classmethod
-    def from_file(cls, media: str | os.PathLike) -> MiniMaxH3VideoReference:
-        frames, fps, audio, sample_rate = _decode_video_file(media)
+    def from_file(cls, media: str | os.PathLike, *, float_rgb: bool = False) -> MiniMaxH3VideoReference:
+        frames, fps, audio, sample_rate = _decode_video_file(media, float_rgb=float_rgb)
         return cls(frames=frames, fps=fps, audio=audio, sample_rate=sample_rate)
 
 
@@ -175,7 +175,7 @@ def _decode_audio_stream(container, stream) -> tuple[torch.Tensor, int]:
 
 
 def _decode_video_file(
-    media: str | os.PathLike,
+    media: str | os.PathLike, *, float_rgb: bool = False
 ) -> tuple[np.ndarray, float, torch.Tensor | None, int | None]:
     av = _import_av()
     # Keep a downloaded URL in one temporary file for both decode passes. The
@@ -192,7 +192,12 @@ def _decode_video_file(
             rotation = 0.0
             for frame in container.decode(video_stream):
                 rotation = float(getattr(frame, "rotation", 0.0) or 0.0)
-                frames.append(frame.to_rgb().to_ndarray())
+                if float_rgb and frame.format.name not in {
+                    "yuvj420p", "yuvj422p", "yuvj444p", "rgb24", "rgba", "pal8",
+                }:
+                    frames.append(frame.to_ndarray(format="gbrpf32le").clip(0, 1))
+                else:
+                    frames.append(frame.to_rgb().to_ndarray())
 
         audio = None
         sample_rate = None

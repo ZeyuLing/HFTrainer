@@ -399,6 +399,12 @@ class Qwen3VLVisionModel(nn.Module):
     def dtype(self) -> torch.dtype:
         return self.patch_embed.proj.weight.dtype
 
+    def _position_embedding(self, grid_thw):
+        indices, weights = _vision_interpolation_indices_and_weights(
+            grid_thw, self.num_grid_per_side, self.spatial_merge_size
+        )
+        return (self.pos_embed(indices) * weights[:, :, None]).sum(1)
+
     def forward(
         self,
         hidden_states: torch.Tensor,
@@ -418,14 +424,10 @@ class Qwen3VLVisionModel(nn.Module):
             raise ValueError(
                 f"pixel patch rows ({hidden_states.shape[0]}) do not match grid_thw ({expected_rows})"
             )
-        indices, weights = _vision_interpolation_indices_and_weights(
-            grid_thw, self.num_grid_per_side, self.spatial_merge_size
-        )
         position_ids = _vision_position_ids(grid_thw, self.spatial_merge_size)
         cu_seqlens = _vision_cu_seqlens(grid_thw)
         hidden_states = self.patch_embed(hidden_states)
-        position = (self.pos_embed(indices) * weights[:, :, None]).sum(1)
-        hidden_states = hidden_states + position.to(hidden_states.dtype)
+        hidden_states = hidden_states + self._position_embedding(grid_thw).to(hidden_states.dtype)
         rotary = self.rotary_pos_emb(position_ids)
         rotary = torch.cat((rotary, rotary), dim=-1)
         position_embeddings = (rotary.cos(), rotary.sin())
@@ -587,6 +589,8 @@ def apply_rotary_pos_emb(
 
 
 class Qwen3VLTextAttention(nn.Module):
+    apply_rotary = staticmethod(apply_rotary_pos_emb)
+
     def __init__(self, config: Qwen3VLTextConfig, layer_idx: int) -> None:
         super().__init__()
         self.config = config
@@ -648,7 +652,7 @@ class Qwen3VLTextAttention(nn.Module):
         query = self.q_norm(query).transpose(1, 2)
         key = self.k_norm(key).transpose(1, 2)
         value = value.transpose(1, 2)
-        query, key = apply_rotary_pos_emb(
+        query, key = self.apply_rotary(
             query, key, position_embeddings[0], position_embeddings[1]
         )
         if past_key_value is not None:

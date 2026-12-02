@@ -228,6 +228,8 @@ class MiniMaxH3AdaLayerNormOut(nn.Module):
 class MiniMaxH3AttnProcessor:
     """Full non-causal self-attention implemented with PyTorch SDPA."""
 
+    apply_rotary = staticmethod(_apply_rotary_emb)
+
     def __call__(
         self,
         attn: MiniMaxH3Attention,
@@ -253,8 +255,8 @@ class MiniMaxH3AttnProcessor:
         query = attn.norm_q(query)
         key = attn.norm_k(key)
         if rotary_emb is not None:
-            query = _apply_rotary_emb(query, *rotary_emb)
-            key = _apply_rotary_emb(key, *rotary_emb)
+            query = self.apply_rotary(query, *rotary_emb)
+            key = self.apply_rotary(key, *rotary_emb)
 
         query = query.transpose(1, 2)
         key = key.transpose(1, 2)

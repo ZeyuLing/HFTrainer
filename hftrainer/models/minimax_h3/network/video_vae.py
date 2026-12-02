@@ -1049,6 +1049,9 @@ class AutoencoderKLMiniMaxH3(LocalMiniMaxH3ModelMixin, nn.Module):
         num_chunks = (num_tokens + pad_tokens) // tokens_chunk_size - int(
             token_drop > 0
         )
+        if num_chunks == 0:
+            num_chunks = 1
+            pad_tokens += tokens_chunk_size
         if pad_tokens > 0:
             z = torch.cat([z, z[:, :, -1:].repeat(1, 1, pad_tokens, 1, 1)], dim=2)
 

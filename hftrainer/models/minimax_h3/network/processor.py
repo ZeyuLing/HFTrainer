@@ -369,6 +369,7 @@ class MiniMaxH3Processor:
         video_processor: _QwenVisionProcessor | Mapping[str, Any] | None = None,
         *,
         video_sample_fps: float = 2.0,
+        pad_short_video: bool = False,
     ) -> None:
         self.tokenizer = tokenizer or MiniMaxH3Tokenizer()
         self.image_processor = (
@@ -382,6 +383,7 @@ class MiniMaxH3Processor:
             else _QwenVisionProcessor(**dict(video_processor or {}), is_video=True)
         )
         self.video_sample_fps = float(video_sample_fps)
+        self.pad_short_video = pad_short_video
         self.image_token = "<|image_pad|>"
         self.video_token = "<|video_pad|>"
         self.vision_start_token = "<|vision_start|>"
@@ -549,7 +551,7 @@ class MiniMaxH3Processor:
                 indices.append(current)
             cursor += stride
         temporal_patch = self.video_processor.temporal_patch_size
-        if len(indices) < temporal_patch:
+        if len(indices) < temporal_patch and not (indices and self.pad_short_video):
             raise ValueError(
                 f"reference video yields {len(indices)} sampled frames, fewer than "
                 f"temporal_patch_size={temporal_patch}"
