@@ -35,6 +35,7 @@ FAMILIES = {
         "unconditional_image_generation",
         "hftrainer.pipelines.stylegan2",
     ),
+    "wan_family": ("WanFamilyBundle", "WanFamilyPipeline", "wan_video", "hftrainer.pipelines.wan.family"),
     "wan": ("WanBundle", "WanPipeline", "text_to_video", "hftrainer.pipelines.wan"),
     "ltx_video": (
         "LTXVideoBundle",
@@ -85,6 +86,20 @@ def config_from_pretrained(model, *, revision=None, device=None):
     import torch
     from mmengine.config import Config
 
+    if str(model).startswith(("Wan-AI/", "ali-vilab/")):
+        from hftrainer.models.wan.releases import RELEASES
+
+        for name, release in RELEASES.items():
+            if str(model) == release.repo:
+                import hftrainer.models.wan.family
+                import hftrainer.pipelines.wan.family
+
+                return Config(dict(
+                    model=dict(type="WanFamilyBundle", release=name, revision=revision),
+                    pipeline=dict(type="WanFamilyPipeline"),
+                    inference=dict(task="wan_video"),
+                ))
+
     root = Path(model).expanduser()
     if not root.is_dir():
         from huggingface_hub import snapshot_download
@@ -126,6 +141,9 @@ def config_from_pretrained(model, *, revision=None, device=None):
     elif family == "stylegan2":
         import hftrainer.models.stylegan2
         import hftrainer.pipelines.stylegan2
+    elif family == "wan_family":
+        import hftrainer.models.wan.family
+        import hftrainer.pipelines.wan.family
     elif family == "wan":
         import hftrainer.models.wan
         import hftrainer.pipelines.wan
@@ -151,6 +169,8 @@ def config_from_pretrained(model, *, revision=None, device=None):
         pipeline_cfg["cpu_offload_device"] = device
     elif family in {"edenlive", "edenlive_14b"}:
         model_cfg = dict(type=bundle, root=str(root), device=device, dtype="bfloat16")
+    elif family == "wan_family":
+        model_cfg = dict(type=bundle, checkpoint_dir=str(root), release=metadata["release"])
     elif family == "wan":
         model_cfg["shared_pretrained_kwargs"] = {"torch_dtype": "bf16"}
     elif family == "ltx_video":

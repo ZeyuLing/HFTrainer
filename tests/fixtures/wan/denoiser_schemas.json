@@ -1,0 +1,269 @@
+{
+  "Wan2.1-T2V-1.3B": {
+    "config": {
+      "dim": 1536,
+      "ffn_dim": 8960,
+      "freq_dim": 256,
+      "in_dim": 16,
+      "num_heads": 12,
+      "num_layers": 30,
+      "out_dim": 16,
+      "eps": 1e-06
+    },
+    "tensors": 825,
+    "sha256": "4fef6a8ec6279a709a7992d47c3bf151823f33793f18408d3beee19f50f73016"
+  },
+  "Wan2.1-T2V-14B": {
+    "config": {
+      "dim": 5120,
+      "ffn_dim": 13824,
+      "freq_dim": 256,
+      "in_dim": 16,
+      "num_heads": 40,
+      "num_layers": 40,
+      "out_dim": 16,
+      "eps": 1e-06
+    },
+    "tensors": 1095,
+    "sha256": "6a1e3f67b95a7c33efc6c62bc88171d84299c1e6906e754d4e16c68d649f8614"
+  },
+  "Wan2.1-I2V-14B-480P": {
+    "config": {
+      "dim": 5120,
+      "ffn_dim": 13824,
+      "freq_dim": 256,
+      "in_dim": 36,
+      "num_heads": 40,
+      "num_layers": 40,
+      "out_dim": 16,
+      "eps": 1e-06
+    },
+    "tensors": 1303,
+    "sha256": "441aebbe1977fa5fecd83a6807035d588d161bafb091ca45ea811a90c1cc46f8"
+  },
+  "Wan2.1-I2V-14B-720P": {
+    "config": {
+      "dim": 5120,
+      "ffn_dim": 13824,
+      "freq_dim": 256,
+      "in_dim": 36,
+      "num_heads": 40,
+      "num_layers": 40,
+      "out_dim": 16,
+      "eps": 1e-06
+    },
+    "tensors": 1303,
+    "sha256": "441aebbe1977fa5fecd83a6807035d588d161bafb091ca45ea811a90c1cc46f8"
+  },
+  "Wan2.1-FLF2V-14B-720P": {
+    "config": {
+      "dim": 5120,
+      "ffn_dim": 13824,
+      "freq_dim": 256,
+      "in_dim": 36,
+      "num_heads": 40,
+      "num_layers": 40,
+      "out_dim": 16,
+      "eps": 1e-06
+    },
+    "tensors": 1304,
+    "sha256": "c5bf07ed308fac4080e0f80e527521ebe519c8bf1765e100608370cbe2513299"
+  },
+  "VACE-Wan2.1-1.3B-Preview": {
+    "config": {
+      "dim": 1536,
+      "ffn_dim": 8960,
+      "freq_dim": 256,
+      "in_dim": 16,
+      "num_heads": 12,
+      "num_layers": 30,
+      "out_dim": 16,
+      "eps": 1e-06,
+      "vace_in_dim": 96,
+      "vace_layers": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28
+      ]
+    },
+    "tensors": 1264,
+    "sha256": "29cccadca1a77e4ac83a4e47aa3bc3c3ff852771c38303f75b9641c019782dd0"
+  },
+  "Wan2.1-VACE-1.3B": {
+    "config": {
+      "dim": 1536,
+      "ffn_dim": 8960,
+      "freq_dim": 256,
+      "in_dim": 16,
+      "num_heads": 12,
+      "num_layers": 30,
+      "out_dim": 16,
+      "eps": 1e-06,
+      "vace_in_dim": 96,
+      "vace_layers": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28
+      ]
+    },
+    "tensors": 1264,
+    "sha256": "29cccadca1a77e4ac83a4e47aa3bc3c3ff852771c38303f75b9641c019782dd0"
+  },
+  "Wan2.1-VACE-14B": {
+    "config": {
+      "dim": 5120,
+      "ffn_dim": 13824,
+      "freq_dim": 256,
+      "in_dim": 16,
+      "num_heads": 40,
+      "num_layers": 40,
+      "out_dim": 16,
+      "eps": 1e-06,
+      "vace_in_dim": 96,
+      "vace_layers": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35
+      ]
+    },
+    "tensors": 1331,
+    "sha256": "fe7715aad05df810f928f66a4a261ed4b56f214e805e1c61284acc9d029d34da"
+  },
+  "Wan2.2-T2V-A14B": {
+    "config": {
+      "dim": 5120,
+      "ffn_dim": 13824,
+      "freq_dim": 256,
+      "in_dim": 16,
+      "num_heads": 40,
+      "num_layers": 40,
+      "out_dim": 16,
+      "eps": 1e-06
+    },
+    "tensors": 1095,
+    "sha256": "6a1e3f67b95a7c33efc6c62bc88171d84299c1e6906e754d4e16c68d649f8614"
+  },
+  "Wan2.2-I2V-A14B": {
+    "config": {
+      "dim": 5120,
+      "ffn_dim": 13824,
+      "freq_dim": 256,
+      "in_dim": 36,
+      "num_heads": 40,
+      "num_layers": 40,
+      "out_dim": 16,
+      "eps": 1e-06
+    },
+    "tensors": 1095,
+    "sha256": "ea38783594f59a0286177eeb590d0cd85ec8c4063163a195c4caa4bd0baa1821"
+  },
+  "Wan2.2-TI2V-5B": {
+    "config": {
+      "dim": 3072,
+      "ffn_dim": 14336,
+      "freq_dim": 256,
+      "in_dim": 48,
+      "num_heads": 24,
+      "num_layers": 30,
+      "out_dim": 48,
+      "eps": 1e-06
+    },
+    "tensors": 825,
+    "sha256": "acbca6440127c847d824f17609e71c3c477f52f2a48000f6f783343126314df6"
+  },
+  "Wan2.2-S2V-14B": {
+    "config": {
+      "dim": 5120,
+      "ffn_dim": 13824,
+      "freq_dim": 256,
+      "in_dim": 16,
+      "num_heads": 40,
+      "num_layers": 40,
+      "out_dim": 16,
+      "eps": 1e-06
+    },
+    "tensors": 1260,
+    "sha256": "2647ae34cbd9674c8f4a1145f13f866e65133395e53de57f0dc609967e4dc792"
+  },
+  "Wan2.2-Animate-14B": {
+    "config": {
+      "dim": 5120,
+      "ffn_dim": 13824,
+      "freq_dim": 256,
+      "in_dim": 36,
+      "num_heads": 40,
+      "num_layers": 40,
+      "out_dim": 16,
+      "eps": 1e-06
+    },
+    "tensors": 1441,
+    "sha256": "f6c9ac68cd8dd630f46e91a0990e38511b42892b420f3bea9f60fc709bf04efb"
+  },
+  "Wan2.2-Animate-2-14B": {
+    "config": {},
+    "tensors": 1303,
+    "sha256": "6b38fabef8376b0f88cc2d3909419ed94137046eb973c2a8348343dd02c80797"
+  },
+  "Wan2.2-Animate-2-14B-Distilled": {
+    "config": {},
+    "tensors": 1303,
+    "sha256": "6b38fabef8376b0f88cc2d3909419ed94137046eb973c2a8348343dd02c80797"
+  },
+  "Wan-Dancer-14B-Global": {
+    "config": {
+      "dim": 5120,
+      "ffn_dim": 13824,
+      "freq_dim": 256,
+      "in_dim": 36,
+      "num_heads": 40,
+      "num_layers": 40,
+      "out_dim": 16,
+      "eps": 1e-06
+    },
+    "tensors": 1424,
+    "sha256": "9cbc58d29b9a62aed1086893343ffebc4331579216aec37294e1a67df016cc06"
+  },
+  "Wan-Dancer-14B-Local": {
+    "config": {
+      "dim": 5120,
+      "ffn_dim": 13824,
+      "freq_dim": 256,
+      "in_dim": 36,
+      "num_heads": 40,
+      "num_layers": 40,
+      "out_dim": 16,
+      "eps": 1e-06
+    },
+    "tensors": 1424,
+    "sha256": "9cbc58d29b9a62aed1086893343ffebc4331579216aec37294e1a67df016cc06"
+  }
+}

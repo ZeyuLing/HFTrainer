@@ -1,4 +1,62 @@
-# Wan 2.1 · T2V 1.3B
+# Wan training and inference
+
+HFTrainer loads the original Wan weights and builds the tokenizer, frozen encoders, VAE, denoiser and task conditions locally. The same release selector drives training and inference. The pinned revisions and exact filenames are in the [release catalog](https://github.com/ZeyuLing/HFTrainer/blob/main/hftrainer/models/wan/releases.py).
+
+| Release selector (`WAN_RELEASE`) | Task inputs in addition to the prompt |
+| --- | --- |
+| `Wan2.1-T2V-1.3B`, `Wan2.1-T2V-14B` | Text. The 14B checkpoint also supports T2I with `num_frames=1` and PNG output. |
+| `Wan2.1-I2V-14B-480P`, `Wan2.1-I2V-14B-720P` | `input_image` |
+| `Wan2.1-FLF2V-14B-720P` | `input_image`, `end_image` |
+| `VACE-Wan2.1-1.3B-Preview`, `Wan2.1-VACE-1.3B`, `Wan2.1-VACE-14B` | Any combination of `vace_video`, `vace_video_mask` and `vace_reference_image`. References accept one image or a list. White mask pixels select the region to edit. |
+| `Wan2.2-T2V-A14B`, `Wan2.2-I2V-A14B` | Text or `input_image`, respectively. Both experts load, and training and sampling route by noise level. |
+| `Wan2.2-TI2V-5B` | Optional `input_image`. The 48-channel VAE uses 16× spatial compression. |
+| `Wan2.2-S2V-14B` | `input_image`, `input_audio`, optional `s2v_pose_video`. The output contains the driven frames and source audio. |
+| `Wan2.2-Animate-14B` | `input_image`, aligned `animate_pose_video` and `animate_face_video`. For replacement add `animate_inpaint_video` and `animate_mask_video`. Set `WAN_RELIGHTING=1` to merge the official replacement LoRA before training or sampling. |
+| `Wan2.2-Animate-2-14B`, `Wan2.2-Animate-2-14B-Distilled` | `animate2_reference_image`, `animate2_reference_video`, optional `animate2_prompt_ref`. The distilled preset uses ten Euler steps and guidance 1. |
+| `Wan-Dancer-14B-Global`, `Wan-Dancer-14B-Local` | `wantodance_reference_image` and `wantodance_music_path`. Global plans keyframes. For local refinement pass the global video as `wantodance_keyframes`. Its frames are placed every fourth frame. Supply a binary `wantodance_keyframes_mask` for custom placement. |
+
+The catalog covers the [Wan-AI public weights](https://huggingface.co/Wan-AI), including separate parameter sets published in the same repository, and the [VACE team's preview](https://huggingface.co/ali-vilab/VACE-Wan2.1-1.3B-Preview). Upstream task references include [Wan2.1](https://github.com/Wan-Video/Wan2.1), [Wan2.2](https://github.com/Wan-Video/Wan2.2), [Animate-2](https://github.com/Wan-Video/Wan-Animate-2) and [Dancer](https://github.com/Wan-Video/Wan-Dancer).
+
+## Train and sample an official checkpoint
+
+```bash
+python -m pip install -e '.[wan]'
+export WAN_RELEASE=Wan2.1-VACE-1.3B
+export WAN_MANIFEST=/datasets/wan/train.jsonl
+python tools/train.py configs/wan/official.py --work-dir work_dirs/vace
+```
+
+Each JSONL row contains a target `video`, a `prompt` and the task fields above. Media paths resolve relative to the manifest. Use frame-aligned clips at the intended frame rate. A video field also accepts an ordered list of image paths. For I2V and FLF2V training, omitted endpoints come from the target clip. TI2V training selects the text-only or image-conditioned objective according to whether the row supplies an image. The trainer fine-tunes the denoiser and its task adapter with a flow-matching loss. Fine-tuning the distilled model uses the same supervised objective.
+
+```json
+{"video":"target.mp4","prompt":"A person walks along a path.","vace_video":"depth.mp4","vace_video_mask":"mask.mp4","vace_reference_image":["subject.png"],"num_frames":17,"height":480,"width":832}
+```
+
+For inference, place the same conditions in a JSON object, omitting the target `video`. The CLI resolves media paths relative to this JSON file. For example, with `request.json` beside the media files:
+
+```json
+{"prompt":"A person walks along a path.","vace_video":"depth.mp4","vace_reference_image":"subject.png","num_frames":17,"height":480,"width":832}
+```
+
+```bash
+python tools/infer.py --config configs/wan/official.py --wan-inputs request.json \
+  --seed 42 --device cuda --output outputs/vace.mp4
+
+python tools/infer.py --config configs/wan/official.py --wan-inputs request.json \
+  --checkpoint work_dirs/vace/checkpoint-iter_1000 --output outputs/vace-tuned.mp4
+```
+
+The config downloads the selected original-format assets at their registered revision. Set `WAN_CHECKPOINT` to a local original-format snapshot to run offline. Unique first-party Hub IDs also work with `tools/infer.py --model`. For the shared Animate-2 and Dancer repositories, the Hub ID selects the base and global models respectively. Select the distilled or local weights through `WAN_RELEASE`. A complete tuned export can be reloaded via `--model`:
+
+```bash
+python tools/export_model.py --config configs/wan/official.py \
+  --checkpoint work_dirs/vace/checkpoint-iter_1000 --output exports/vace
+python tools/infer.py --model exports/vace --wan-inputs request.json --output outputs/exported.mp4
+```
+
+Use dimensions divisible by 16 (32 for TI2V) and a `4k+1` frame count. S2V reserves the first frame for its reference and returns `4k` driven frames. Dancer global uses framewise VAE encoding, so a request of 149 frames supervises or produces 38 keyframes. Use the local stage to produce the 30 fps video. Euler sampling, resolution and device precision can affect results. Memory must accommodate the frozen encoders and VAE, the selected denoiser (both experts for A14B), and optimizer state during training.
+
+## Published Wan 2.1 T2V 1.3B demo
 
 Text-to-video generation with repository-owned model, trainer and inference code.
 
@@ -108,7 +166,7 @@ No held-out perceptual quality metric was measured for this short run.
 
 ## Limitations
 
-The public training run is reduced-resolution and uses only CREMA-D video, not its audio. The preview uses 480 × 832, 17 frames, 50 Euler steps, CFG 5 and flow shift 3. Euler sampling is not the official UniPC/DPM++ solver, so no official quality-parity result is claimed. UMT5 tokenization uses an NFKC approximation of the precompiled SentencePiece normalizer; arbitrary-text parity is unestablished. The 14B and image-to-video variants are not packaged.
+The public training run is reduced-resolution and uses only CREMA-D video, not its audio. The preview uses 480 × 832, 17 frames, 50 Euler steps, CFG 5 and flow shift 3. Euler sampling is not the official UniPC/DPM++ solver, so no official quality-parity result is claimed. UMT5 tokenization uses an NFKC approximation of the precompiled SentencePiece normalizer; arbitrary-text parity is unestablished.
 
 ## Citation
 

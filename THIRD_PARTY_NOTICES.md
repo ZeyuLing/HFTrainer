@@ -54,7 +54,9 @@ Apache-2.0 Transformers implementation at commit
 at runtime. Copyright and license details for the reference project are at
 https://github.com/huggingface/transformers/blob/a08ace4bbd97e721c98751deec37d87b026acadc/LICENSE
 
-## Wan 2.1
+## Wan
+
+The original-format Wan training and inference graphs adapt the Apache-2.0 Wan implementation in ModelScope DiffSynth-Studio. The [Wan provenance](hftrainer/models/wan/UPSTREAM.md) records the revision and local modifications.
 
 The checkpoint-compatible Wan VAE incorporates modified Apache-2.0 source from
 Hugging Face Diffusers and the Wan team. See

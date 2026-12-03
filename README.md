@@ -58,7 +58,7 @@ not only documented as a convention.
 | [Stable Diffusion 1.5](docs/en/models/sd15.md) | Text to image | Smithsonian butterflies | 20-step UNet update, base image demo |
 | [DMD / DMD2 initialization](docs/en/models/dmd.md) | One-step image distillation | Butterfly captions | 20-step generator/fake-score updates |
 | [StyleGAN2-ADA](docs/en/models/stylegan2.md) | Unconditional images | Smithsonian butterflies | 20-step G/D updates; official FFHQ output parity |
-| [Wan 2.1 T2V 1.3B](docs/en/models/wan.md) | Text to video | CREMA-D video | Reduced-resolution training; 480p base preview |
+| [Wan 2.1, 2.2 and Dancer](docs/en/models/wan.md) | Text, image, VACE, speech, animation and music to video | Task-conditioned JSONL | Official checkpoint training and sampling. The published T2V 1.3B demo uses CREMA-D. |
 | [LTX-Video 2.5 Dev](docs/en/models/ltx_video_2_5.md) | Video + audio | CREMA-D audio-video | 20-step LoRA; independent official base comparison |
 | [MiniMax-H3 Base](docs/en/models/minimax_h3.md) | Video + audio | CREMA-D audio-video | 20-step LoRA; independent official T2VA comparison |
 | [EdenLive 5B bidirectional](docs/en/models/edenlive.md) | Proxy and reference to video | CREMA-D video | 20-step fine-tuning, checkpoint reload and 1280 × 704 upstream comparison |
@@ -69,11 +69,7 @@ not only documented as a convention.
 reference packages are not installed as product dependencies and are not
 imported by HFTrainer at runtime.
 
-Wan now uses the complete causal VAE and UMT5 component graph for the published
-Wan 2.1 T2V 1.3B checkpoint. Full-weight component outputs match after native
-export/reload; tiny numerical checks compare against pinned references. This
-does not establish full-resolution video quality or compatibility with every
-Wan release. StyleGAN2 additionally includes the native NVIDIA ADA graph and
+Wan accepts original first-party checkpoints through [one training and inference config](configs/wan/official.py). The published 2.1 T2V 1.3B artifact retains its checkpoint-only entry point and numerical comparison. StyleGAN2 additionally includes the native NVIDIA ADA graph and
 pretrained FFHQ 1024 generator/discriminator; the original compact demo remains
 available separately.
 

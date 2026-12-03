@@ -47,6 +47,7 @@ def parse_args(argv: list[str] | None = None):
     parser.add_argument('--prompt', help='Text prompt for generation tasks')
     parser.add_argument('--input', help='Input image for classification or proxy video for EdenLive')
     parser.add_argument('--output', help='Output image or video path')
+    parser.add_argument('--wan-inputs', help='Wan task fields in a JSON file, with media relative to that file')
     parser.add_argument('--num-steps', type=int, help='Number of denoising steps')
     parser.add_argument('--num-samples', type=int, default=1)
     parser.add_argument('--num-frames', type=int)
@@ -474,7 +475,40 @@ def _run_proxy_to_video(pipeline, args):
     return run_cli(pipeline, args)
 
 
+def _run_wan_video(pipeline, args):
+    import json
+    import torch
+    from hftrainer.datasets.text_to_video.wan_media import waveform
+
+    path = Path(args.wan_inputs).resolve() if args.wan_inputs else None
+    root = path.parent if path else Path.cwd()
+    row = json.loads(path.read_text()) if path else {}
+    if not isinstance(row, dict):
+        raise ValueError('--wan-inputs expects a JSON object')
+    for key, value in (('prompt', args.prompt), ('negative_prompt', args.negative_prompt),
+                       ('seed', args.seed), ('height', args.height), ('width', args.width),
+                       ('num_frames', args.num_frames), ('num_inference_steps', args.num_steps)):
+        if value is not None:
+            row[key] = value
+    row.setdefault('prompt', '')
+    videos = pipeline(row, root)
+    if videos.shape[1] == 1 and args.output and Path(args.output).suffix.lower() in {'.png', '.jpg', '.webp'}:
+        output = _save_images(videos[:, 0], args.output)
+        print(f'Saved Wan image to {output}')
+        return dict(images=videos[:, 0], output_path=output)
+    fps = args.frame_rate or pipeline.bundle.release.fps
+    audio_path = row.get('input_audio') or row.get('wantodance_music_path')
+    audio = None
+    if audio_path is not None:
+        samples = waveform(root / audio_path)[:round(videos.shape[1] * 16000 / fps)]
+        audio = torch.from_numpy(samples)[None, None]
+    output = _save_audio_video(videos, audio, args.output or 'outputs/wan.mp4', fps, 16000)
+    print(f'Saved Wan output to {output}')
+    return dict(videos=videos, output_path=output)
+
+
 _TASK_RUNNERS = {
+    'wan_video': _run_wan_video,
     'proxy_to_video': _run_proxy_to_video,
     'image_classification': _run_image_classification,
     'text_generation': _run_text_generation,
@@ -503,6 +537,8 @@ def run(cfg, args):
 
     from hftrainer.pipelines.builder import build_pipeline_from_cfg
 
+    if task == 'wan_video' and args.device is None:
+        args.device = 'cuda' if torch.cuda.is_available() else 'cpu'
     pipeline = build_pipeline_from_cfg(
         cfg,
         checkpoint_path=args.checkpoint,

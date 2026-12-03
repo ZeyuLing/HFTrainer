@@ -36,7 +36,7 @@ nav:
     - Stable Diffusion 1.5: models/sd15.md
     - DMD: models/dmd.md
     - StyleGAN2: models/stylegan2.md
-    - Wan T2V: models/wan.md
+    - Wan video models: models/wan.md
     - LTX-Video 2.5: models/ltx_video_2_5.md
     - MiniMax-H3: models/minimax_h3.md
     - MAGI-2 Preview (in progress): models/magi2_preview.md

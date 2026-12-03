@@ -9,7 +9,7 @@ Released model settings include a processed Hugging Face checkpoint, public trai
 | [Stable Diffusion · 1.5](sd15.md) | Text to image | Smithsonian butterflies | UNet loss; base image |
 | [DMD · DMD2 SD1.5 initialization](dmd.md) | One-step image distillation | Butterfly captions | Generator/fake-score loss; base image |
 | [StyleGAN2-ADA · FFHQ 1024](stylegan2.md) | Unconditional images | Smithsonian butterflies | G/D losses; official base parity |
-| [Wan 2.1 · T2V 1.3B](wan.md) | Text to video | CREMA-D video | Reduced-resolution loss; 480p base preview |
+| [Wan 2.1, 2.2 and Dancer](wan.md) | Text, image, VACE, speech, pose and music conditioning | Aligned media manifests | Official checkpoint training and inference, published T2V 1.3B demo |
 | [LTX-Video · 2.5 22B Dev](ltx_video_2_5.md) | Video + audio | CREMA-D audio-video | LoRA loss; official base comparison |
 | [MiniMax-H3 · Base FL2VA](minimax_h3.md) | Video + audio | CREMA-D audio-video | LoRA/held-out loss; official T2VA comparison |
 | [EdenLive · 5B bidirectional](edenlive.md) | Proxy and reference to video | CREMA-D video | Held-out velocity MSE, checkpoint reload and 1280 × 704 upstream comparison |

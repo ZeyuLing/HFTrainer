@@ -265,7 +265,12 @@ class AccelerateRunner:
         if hasattr(accel_cfg, 'to_dict'):
             accel_cfg = accel_cfg.to_dict()
 
+        ddp_handlers = []
+        if accel_cfg.get('find_unused_parameters', False):
+            from accelerate.utils import DistributedDataParallelKwargs
+            ddp_handlers.append(DistributedDataParallelKwargs(find_unused_parameters=True))
         accelerator = Accelerator(
+            kwargs_handlers=ddp_handlers,
             mixed_precision=accel_cfg.get('mixed_precision', 'no'),
             gradient_accumulation_steps=accel_cfg.get('gradient_accumulation_steps', 1),
             log_with=accel_cfg.get('log_with', 'tensorboard'),
